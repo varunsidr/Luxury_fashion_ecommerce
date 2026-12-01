@@ -1,8 +1,13 @@
+import { observeResponse } from "@/lib/diagnostics";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { verifyToken } from "@/lib/adminAuth";
 
 export async function PATCH(request: Request) {
+  return observeResponse("admin.stock", () => patchStock(request));
+}
+
+async function patchStock(request: Request) {
   const token = request.headers.get("cookie")?.split(";").map((part) => part.trim()).find((part) => part.startsWith("admin_token="))?.slice("admin_token=".length);
   if (!verifyToken(token ?? "")) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   const body = await request.json().catch(() => ({}));

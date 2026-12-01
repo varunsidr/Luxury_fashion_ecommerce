@@ -1573,5 +1573,320 @@
     ],
     "source_digest": "e3ebd04b7e75ee29f74eb928dbb8dc322706e2b3eeca154cb92649d0fdde60a9",
     "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-11-17T18:44:05.725Z",
+    "summary": "Saved architect handoff in docs/V1_COMPLETION_PLAN.md with phased scope, acceptance gates, evidence limits and deferred v2 work. Inspected against existing BRD/QA/live runbook; planning only, no implemented behavior or requirement contract changed and no test status promoted.",
+    "requirement_ids": [],
+    "no_functional_change": true,
+    "changed_sources": [],
+    "source_digest": "e3ebd04b7e75ee29f74eb928dbb8dc322706e2b3eeca154cb92649d0fdde60a9",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-11-30T12:43:37.687Z",
+    "summary": "Inspected v1 baseline: corrected account-scoped cart architecture, bounded product routes, retired reset contract and server-only catalog/review writes; retained historical test evidence and live gaps.",
+    "requirement_ids": [
+      "CART-01",
+      "CART-04",
+      "PDP-01",
+      "PDP-09",
+      "OPS-02",
+      "PRD-02",
+      "PRD-04",
+      "REV-07"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      "architecture.md"
+    ],
+    "source_digest": "2ff41da1e45f83282a27c8be8bd0ec1d752bdaaf22e002b09bbc84ab14cac51e",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-11-30T12:47:15.509Z",
+    "summary": "Reviewed Node 24 CI coverage, bounded diagnostic handlers and redaction tests, checkout replay indication and restock attempt classifications; local evidence only and no live status promoted.",
+    "requirement_ids": [
+      "OPS-13",
+      "OPS-14",
+      "CHK-09",
+      "CHK-10",
+      "RST-04",
+      "RST-06",
+      "NFR-03"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      ".github/workflows/ci-local.yml",
+      ".github/workflows/requirements.yml",
+      ".github/workflows/storefront.yml",
+      "playwright.config.ts",
+      "scripts/purchase.test.mjs",
+      "src/app/api/admin/orders/route.ts",
+      "src/app/api/admin/stock/route.ts",
+      "src/app/api/checkout/route.ts",
+      "src/lib/adminCatalog.ts",
+      "src/lib/adminReviews.ts",
+      "src/lib/assistant/confirm.ts",
+      "src/lib/assistant/handler.ts",
+      "src/lib/diagnostics.ts",
+      "src/lib/productLookup.ts",
+      "src/lib/restockDelivery.ts",
+      "supabase_purchase_safeguards_migration.sql",
+      "tests/diagnostics.spec.ts"
+    ],
+    "source_digest": "8c126c49a33b2b23c81386955bcd02618da60e5c482542a1a0f175921d973fbb",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-11-30T12:53:45.303Z",
+    "summary": "Inspected extracted admin domain views/shared lifecycle, patched Next.js 16.4.5 and implemented trusted-origin canonicals, opt-in preview-safe discovery and escaped demo product JSON-LD. Added QA scenarios and retained baseline failures/live gaps.",
+    "requirement_ids": [
+      "OPS-15",
+      "PDP-09",
+      "NAV-06",
+      "ADM-03",
+      "ADM-04",
+      "PRD-02",
+      "AOR-03",
+      "USR-02",
+      "NFR-02"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      ".env.example",
+      "architecture.md",
+      "next.config.ts",
+      "package-lock.json",
+      "package.json",
+      "src/app/aksesuar/[slug]/page.tsx",
+      "src/app/aksesuar/page.tsx",
+      "src/app/ayakkabi/[slug]/page.tsx",
+      "src/app/ayakkabi/page.tsx",
+      "src/app/canta/[slug]/page.tsx",
+      "src/app/canta/page.tsx",
+      "src/app/erkek/[slug]/page.tsx",
+      "src/app/erkek/page.tsx",
+      "src/app/kadin/[slug]/page.tsx",
+      "src/app/kadin/page.tsx",
+      "src/app/layout.tsx",
+      "src/app/makyaj/[slug]/page.tsx",
+      "src/app/makyaj/page.tsx",
+      "src/app/page.tsx",
+      "src/app/parfum/[slug]/page.tsx",
+      "src/app/parfum/page.tsx",
+      "src/app/robots.ts",
+      "src/app/sitemap.ts",
+      "src/components/AdminApp.tsx",
+      "src/components/Home.tsx",
+      "src/components/ProductStructuredData.tsx",
+      "src/components/admin/AdminSidebar.tsx",
+      "src/components/admin/Analytics.tsx",
+      "src/components/admin/Customers.tsx",
+      "src/components/admin/Dashboard.tsx",
+      "src/components/admin/Inventory.tsx",
+      "src/components/admin/Orders.tsx",
+      "src/components/admin/ProductForm.tsx",
+      "src/components/admin/Products.tsx",
+      "src/components/admin/Reviews.tsx",
+      "src/components/admin/Settings.tsx",
+      "src/components/admin/useAdminController.tsx",
+      "src/lib/discovery.ts",
+      "src/lib/discoveryCatalog.ts",
+      "src/lib/productMetadata.ts",
+      "tests/discovery.spec.ts"
+    ],
+    "source_digest": "8c59f3efc59ee919544d936516f22f49ee52a5d052210a59cda9e198837669dd",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-11-30T13:08:00.712Z",
+    "summary": "Reviewed staging-only integration scope/preflight/scenarios/redacted evidence and local harness guards; health identity fields remain liveness. Reviewed observed contrast/review labels/file-input overflow and native size-guide fixes with the 18-case local audit. Hosted execution and full runbook coverage remain pending.",
+    "requirement_ids": [
+      "OPS-01",
+      "OPS-16",
+      "OPS-17",
+      "NFR-04",
+      "NFR-05",
+      "NFR-06",
+      "REV-01",
+      "REV-02",
+      "PDP-04",
+      "OPS-13",
+      "OPS-14"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      ".env.example",
+      ".github/workflows/requirements.yml",
+      ".github/workflows/storefront.yml",
+      "next.config.ts",
+      "package-lock.json",
+      "package.json",
+      "playwright.quality.config.ts",
+      "scripts/integration/harness.test.mjs",
+      "scripts/integration/manifest.mjs",
+      "scripts/integration/run.mjs",
+      "scripts/integration/scenarios.mjs",
+      "scripts/integration/scope.mjs",
+      "src/app/api/health/route.ts",
+      "src/app/checkout/page.tsx",
+      "src/app/kullanim-kosullari/layout.tsx",
+      "src/app/privacy/layout.tsx",
+      "src/components/AdminDialog.tsx",
+      "src/components/Footer.tsx",
+      "src/components/ModalDialog.tsx",
+      "src/components/Navbar.tsx",
+      "src/components/ProductDetailView.tsx",
+      "src/components/ProductListing.tsx",
+      "src/components/admin/Analytics.tsx",
+      "src/components/admin/Customers.tsx",
+      "src/components/admin/Dashboard.tsx",
+      "src/components/admin/Inventory.tsx",
+      "src/components/admin/ProductForm.tsx",
+      "src/components/admin/Reviews.tsx",
+      "src/components/admin/useAdminController.tsx",
+      "src/lib/discovery.ts",
+      "src/lib/processRestockAlerts.ts",
+      "src/lib/productMetadata.ts",
+      "tests/quality.spec.ts"
+    ],
+    "source_digest": "51c51486d06556c6b682577e8d10f334158f3878ad0b55047930498fe253a6f4",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-11-30T13:10:55.827Z",
+    "summary": "Reviewed final source and release documentation: Node 24 setup, account-scoped bags, targeted framework patch, admin modules, diagnostics, discovery, native size guide, local quality checks and staging runner guard refinements. README links current candidate captures; full hosted acceptance remains pending.",
+    "requirement_ids": [
+      "OPS-01",
+      "OPS-07",
+      "OPS-13",
+      "OPS-14",
+      "OPS-15",
+      "OPS-16",
+      "OPS-17",
+      "CART-01",
+      "CART-04",
+      "NFR-04",
+      "NFR-05",
+      "NFR-06",
+      "CHK-09",
+      "CHK-10"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      "README.md",
+      "scripts/integration/scenarios.mjs",
+      "scripts/integration/scope.mjs",
+      "src/app/sitemap.ts",
+      "src/components/ProductDetailView.tsx",
+      "src/components/admin/Orders.tsx",
+      "src/lib/discovery.ts",
+      "tests/discovery.spec.ts"
+    ],
+    "source_digest": "cd20e1de479c31e7f49821cbe60598d98aab54fe2267c55895f8719d6911eaec",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-11-30T13:13:57.860Z",
+    "summary": "Reviewed final integration refinements: populated own-versus-cross-account assertions, scoped private-media access and cleanup, restock transient/permanent retry/frozen payload/stale token/unsubscribe checks, final deployment identity and retained interrupted outcomes. External execution remains blocked on INTEGRATION_MANIFEST and hosted-run authorization.",
+    "requirement_ids": [
+      "OPS-16",
+      "REV-02",
+      "REV-04",
+      "RST-05",
+      "RST-06",
+      "NFR-01",
+      "OPS-01"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      "scripts/integration/run.mjs",
+      "scripts/integration/scenarios.mjs",
+      "scripts/integration/scope.mjs"
+    ],
+    "source_digest": "6dbeb2b1897eb6793c9a85b6c0e699b0ff16272833d0c8fae2d119ecf33be680",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-11-30T13:18:36.212Z",
+    "summary": "Reviewed source-attributed desktop product loading shift (footer CLS 0.672), added viewport-height loading reservation and local regression bound; corrected the assistant nonmodal focus test and retained failed-attempt evidence. No field performance claim.",
+    "requirement_ids": [
+      "PDP-01",
+      "NFR-06",
+      "OPS-17"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      "src/components/AdminApp.tsx",
+      "src/components/ProductRouteLoading.tsx",
+      "tests/quality.spec.ts"
+    ],
+    "source_digest": "ba8ce29a4a737eecc2f1a9b75aaafea505931de9b0c28791572eef1b61e0542e",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-11-30T13:23:07.701Z",
+    "summary": "Final release reconciliation: inspected saved screenshots/lab evidence (18 audited cases, observed CLS zero), release report/checklist and unchanged manual matrix fields; clarified settings/cart decisions and validated blank APP_REVISION fallback to Vercel metadata. Staging acceptance remains pending.",
+    "requirement_ids": [
+      "OPS-01",
+      "OPS-17",
+      "OPS-16",
+      "NFR-07",
+      "SET-01",
+      "CART-01"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      "src/app/api/health/route.ts",
+      "tests/discovery.spec.ts"
+    ],
+    "source_digest": "aded1042c5577eb98f7cb18d69ba1f3b5d8ddfa383f3399817633be6eae17abd",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-11-30T13:24:25.651Z",
+    "summary": "Filed final working-tree release evidence, six current captures/checksums, scoped lab observations and source identity. No application contracts changed in this evidence filing; historical failures, manual fields and blocked hosted acceptance are preserved.",
+    "requirement_ids": [
+      "OPS-17",
+      "OPS-16"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [],
+    "source_digest": "aded1042c5577eb98f7cb18d69ba1f3b5d8ddfa383f3399817633be6eae17abd",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-12-01T12:05:43.105Z",
+    "summary": "Reviewed release candidate setup and integration SQL contract: corrected checkout helper argument order against current migration, added persisted per-account replay regression, documented absent staging and ordered setup checklist, and restored restock delivery to README migration sequence. Hosted acceptance remains pending.",
+    "requirement_ids": [
+      "OPS-16",
+      "OPS-09",
+      "RST-06",
+      "CHK-09",
+      "CHK-10"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      "README.md",
+      "scripts/integration/scenarios.mjs",
+      "scripts/purchase.test.mjs"
+    ],
+    "source_digest": "b0a2b7658fa8f3009f099d8aee67a98e8706f76ee612672628cad9807c4699f7",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-12-01T12:07:08.822Z",
+    "summary": "Filed 1 December local candidate revalidation: 243 passing tests, successful TypeScript/build/photo checks, retained lint warnings, original manual fields and screenshot checksums. Reviewed final staging setup references and preserved dated November evidence; no staging exists or hosted acceptance is claimed.",
+    "requirement_ids": [
+      "OPS-13",
+      "OPS-16",
+      "OPS-17",
+      "RST-06"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [],
+    "source_digest": "b0a2b7658fa8f3009f099d8aee67a98e8706f76ee612672628cad9807c4699f7",
+    "evidence": "Documentation/source review; not test execution"
   }
 ]

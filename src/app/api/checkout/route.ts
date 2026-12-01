@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { getClientAddress, isRateLimited } from "@/lib/rateLimit";
+import { observeResponse } from "@/lib/diagnostics";
 
 type CheckoutBody = {
   items?: Array<{ id?: unknown; quantity?: unknown; size?: unknown; color?: unknown }>;
@@ -18,6 +19,10 @@ const text = (value: unknown, maxLength: number) =>
   typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 
 export async function POST(request: Request) {
+  return observeResponse("checkout", () => checkout(request));
+}
+
+async function checkout(request: Request) {
   const limited = await isRateLimited(`checkout:${getClientAddress(request)}`, 10, 60_000);
   if (limited === null) return NextResponse.json({ error: "Checkout is temporarily unavailable." }, { status: 503 });
   if (limited) {
@@ -109,5 +114,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "One or more items are no longer in stock. Update your cart and try again." }, { status: 409 });
   }
   if (orderError || !created?.order_id) return NextResponse.json({ error: "Could not create your order. Check that the purchase safeguards migration is applied and try again." }, { status: 500 });
-  return NextResponse.json({ orderId: created.order_id, total: created.total });
+  return NextResponse.json({ orderId: created.order_id, total: created.total }, {
+    headers: { "Cache-Control": "no-store", "X-Checkout-Replayed": typeof created.replayed === "boolean" ? String(created.replayed) : "unknown" },
+  });
 }

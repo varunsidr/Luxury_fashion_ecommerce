@@ -1,3 +1,4 @@
+import { observeResponse } from "@/lib/diagnostics";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
@@ -63,6 +64,10 @@ async function guard(request: Request, deps: AdminCatalogDeps, mutation: boolean
 }
 
 export async function handleCatalog(request: Request, id: string | null, deps = adminCatalogDeps): Promise<Response> {
+  return observeResponse("admin.catalog", () => catalog(request, id, deps));
+}
+
+async function catalog(request: Request, id: string | null, deps: AdminCatalogDeps): Promise<Response> {
   const method = request.method;
   const denied = await guard(request, deps, method !== "GET");
   if (denied) return denied;
@@ -94,6 +99,10 @@ export function matchesProductImage(bytes: Buffer, type: string) {
 }
 
 export async function handleProductUpload(request: Request, deps = adminCatalogDeps): Promise<Response> {
+  return observeResponse("admin.upload", () => upload(request, deps));
+}
+
+async function upload(request: Request, deps: AdminCatalogDeps): Promise<Response> {
   const denied = await guard(request, deps, true, 10);
   if (denied) return denied;
   if (Number(request.headers.get("content-length")) > 3 * 1024 * 1024) return json({ error: "Upload is too large." }, 413);

@@ -1,3 +1,4 @@
+import { observeResponse } from "@/lib/diagnostics";
 import { NextResponse } from "next/server";
 import { getClientAddress } from "../rateLimit";
 import { availableUnits, cartAction, validVariant } from "./inventory";
@@ -8,6 +9,10 @@ const json = (body: unknown, status = 200) => NextResponse.json(body, { status, 
 
 /** Read-only validation: this endpoint neither invokes a model nor changes/reserves inventory. */
 export async function handleAssistantConfirmation(request: Request, deps: Pick<AssistantDeps, "store" | "verifyToken" | "rateLimit">): Promise<Response> {
+  return observeResponse("assistant.confirm", () => observedConfirmation(request, deps));
+}
+
+async function observedConfirmation(request: Request, deps: Pick<AssistantDeps, "store" | "verifyToken" | "rateLimit">): Promise<Response> {
   try { return await withRequestDeadline(request.signal, CONFIRM_DEADLINE_MS, signal => confirm(request, deps, signal)); }
   catch (error) { return error instanceof Error && error.name === "AbortError"
     ? json({ error: "Stock validation took too long or was cancelled. Please try again." }, 504)

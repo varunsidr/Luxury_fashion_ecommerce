@@ -475,7 +475,7 @@ export default function Navbar() {
       {searchOpen && (
         <div className="fixed inset-0 z-[80] flex flex-col">
           <div ref={searchRef} role="dialog" aria-modal="true" aria-label="Search catalog" tabIndex={-1} className="bg-[#fdfcf9] border-b border-[var(--store-line)] px-6 md:px-10 lg:px-16 py-6 flex items-center gap-4 shadow-sm">
-            <Search size={18} strokeWidth={1.5} className="text-neutral-400 shrink-0" />
+            <Search size={18} strokeWidth={1.5} className="text-neutral-600 shrink-0" />
             <form onSubmit={handleSearchSubmit} className="flex-1" data-testid="navbar-search-form">
               <input
                 ref={searchInputRef}
@@ -483,7 +483,7 @@ export default function Navbar() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Find a piece, explore a category…"
                 aria-label="Search products and categories"
-                className="w-full text-sm tracking-wide outline-none placeholder:text-neutral-400"
+                className="w-full text-sm tracking-wide outline-none placeholder:text-neutral-600"
                 data-testid="navbar-search-input"
               />
             </form>
@@ -527,7 +527,7 @@ export default function Navbar() {
               <div className="flex gap-16 flex-1">
                 {link.mega.columns.map((col) => (
                   <div key={col.title}>
-                    <h4 className="text-[10px] tracking-[0.3em] text-neutral-400 uppercase mb-5 font-medium">
+                    <h4 className="text-[10px] tracking-[0.3em] text-neutral-600 uppercase mb-5 font-medium">
                       {col.title}
                     </h4>
                     <ul className="flex flex-col gap-3">
@@ -558,7 +558,7 @@ export default function Navbar() {
                     className="object-cover object-top"
                   />
                 </div>
-                <p className="text-[10px] tracking-[0.2em] text-neutral-400 uppercase mt-3 text-center">
+                <p className="text-[10px] tracking-[0.2em] text-neutral-600 uppercase mt-3 text-center">
                   {link.mega.imageLabel}
                 </p>
               </div>
@@ -718,7 +718,7 @@ export default function Navbar() {
               </Link>
               <button
                 onClick={() => { handleLogout(); setLoginOpen(false); }}
-                className="mt-4 text-[10px] uppercase tracking-[0.2em] text-neutral-400 hover:text-red-500"
+                className="mt-4 text-[10px] uppercase tracking-[0.2em] text-neutral-600 hover:text-red-500"
               >
                 Sign out
               </button>
@@ -732,7 +732,7 @@ export default function Navbar() {
               data-testid="navbar-auth-tab-login"
               className={`flex-1 py-4 text-[11px] tracking-[0.2em] uppercase font-medium transition-all duration-300 ${authTab === "login"
                   ? "text-black border-b-2 border-black"
-                  : "text-neutral-400 hover:text-neutral-600"
+                  : "text-neutral-600 hover:text-neutral-600"
                 }`}
             >
               Sign In
@@ -742,7 +742,7 @@ export default function Navbar() {
               data-testid="navbar-auth-tab-register"
               className={`flex-1 py-4 text-[11px] tracking-[0.2em] uppercase font-medium transition-all duration-300 ${authTab === "register"
                   ? "text-black border-b-2 border-black"
-                  : "text-neutral-400 hover:text-neutral-600"
+                  : "text-neutral-600 hover:text-neutral-600"
                 }`}
             >
               Register
@@ -758,7 +758,7 @@ export default function Navbar() {
                   <h3 className="text-[24px] md:text-[28px] font-light font-playfair tracking-[0.04em] mb-2">
                     Welcome
                   </h3>
-                  <p className="text-[12px] text-neutral-400 font-light mb-10">
+                  <p className="text-[12px] text-neutral-600 font-light mb-10">
                     Sign in to your zeouf account
                   </p>
 
@@ -833,14 +833,14 @@ export default function Navbar() {
                     </button>
                   </form>
 
-                  <p className="text-[11px] text-neutral-400 font-light mt-4 leading-relaxed">
+                  <p className="text-[11px] text-neutral-600 font-light mt-4 leading-relaxed">
                     By signing in you agree to the{" "}
                     <Link href="/terms" onClick={() => setLoginOpen(false)} className="underline underline-offset-2 hover:text-neutral-700 transition-colors">
                       Terms of Service
                     </Link>.
                   </p>
 
-                  <p className="text-center text-[12px] text-neutral-400 mt-8">
+                  <p className="text-center text-[12px] text-neutral-600 mt-8">
                     Don&apos;t have an account?{" "}
                     <button onClick={() => switchAuthTab("register")} className="text-black font-medium hover:underline">
                       Register
@@ -852,7 +852,7 @@ export default function Navbar() {
                   <h3 className="text-[24px] md:text-[28px] font-light font-playfair tracking-[0.04em] mb-2">
                     Register
                   </h3>
-                  <p className="text-[12px] text-neutral-400 font-light mb-10">
+                  <p className="text-[12px] text-neutral-600 font-light mb-10">
                     Join zeouf
                   </p>
 
@@ -960,14 +960,14 @@ export default function Navbar() {
                     </button>
                   </form>
 
-                  <p className="text-[11px] text-neutral-400 font-light mt-4 leading-relaxed">
+                  <p className="text-[11px] text-neutral-600 font-light mt-4 leading-relaxed">
                     By registering you accept the{" "}
                     <Link href="/terms" onClick={() => setLoginOpen(false)} className="underline underline-offset-2 hover:text-neutral-700 transition-colors">
                       Terms of Service
                     </Link>.
                   </p>
 
-                  <p className="text-center text-[12px] text-neutral-400 mt-8">
+                  <p className="text-center text-[12px] text-neutral-600 mt-8">
                     Already have an account?{" "}
                     <button onClick={() => switchAuthTab("login")} className="text-black font-medium hover:underline">
                       Sign In
@@ -981,7 +981,7 @@ export default function Navbar() {
 
           {/* Bottom */}
           <div className="px-8 py-6 border-t border-neutral-100 text-center">
-            <p className="text-[10px] tracking-[0.1em] text-neutral-400">
+            <p className="text-[10px] tracking-[0.1em] text-neutral-600">
               By signing in you accept the <Link href="/terms" onClick={() => setLoginOpen(false)} className="underline hover:text-black transition-colors">Terms of Service</Link>.
             </p>
           </div>
@@ -1000,7 +1000,7 @@ export default function Navbar() {
           {/* Header */}
           <div className="flex items-center justify-between px-8 py-6 border-b border-neutral-100">
             <h2 className="text-[13px] tracking-[0.25em] font-medium uppercase">
-              My Cart {totalCount > 0 && <span className="text-neutral-400 font-light">({totalCount})</span>}
+              My Cart {totalCount > 0 && <span className="text-neutral-600 font-light">({totalCount})</span>}
             </h2>
             <button onClick={() => setCartOpen(false)} className="p-1.5 transition-transform duration-300 hover:rotate-90" aria-label="Close">
               <X size={20} strokeWidth={1.5} />
@@ -1013,7 +1013,7 @@ export default function Navbar() {
             {items.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full gap-4 text-center px-8">
                 <ShoppingBag size={48} strokeWidth={0.75} className="text-neutral-200" />
-                <p className="text-[13px] font-light text-neutral-400">Your cart is empty</p>
+                <p className="text-[13px] font-light text-neutral-600">Your cart is empty</p>
                 <button
                   onClick={() => setCartOpen(false)}
                   className="mt-2 px-8 py-3 bg-black text-white text-[11px] tracking-[0.2em] uppercase hover:bg-neutral-800 transition-colors"
@@ -1030,12 +1030,12 @@ export default function Navbar() {
                     </div>
                     <div className="flex-1 flex flex-col justify-between">
                       <div>
-                        <p className="text-[10px] tracking-[0.15em] text-neutral-400 uppercase">{item.category}</p>
+                        <p className="text-[10px] tracking-[0.15em] text-neutral-600 uppercase">{item.category}</p>
                         <p className="text-[13px] font-light text-neutral-900 mt-0.5 font-playfair">{item.name}</p>
                         {item.size && (
-                          <p className="text-[11px] text-neutral-400 mt-0.5">Size: {item.size}</p>
+                          <p className="text-[11px] text-neutral-600 mt-0.5">Size: {item.size}</p>
                         )}
-                        {item.color && <p className="text-[11px] text-neutral-400 mt-0.5">Color: {item.color}</p>}
+                        {item.color && <p className="text-[11px] text-neutral-600 mt-0.5">Color: {item.color}</p>}
                       </div>
                       <div className="flex items-center justify-between mt-3">
                         <div className="flex items-center border border-neutral-200">

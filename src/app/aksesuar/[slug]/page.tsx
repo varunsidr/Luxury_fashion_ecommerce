@@ -1,3 +1,4 @@
+import ProductStructuredData from "@/components/ProductStructuredData";
 import { productRouteMetadata } from '@/lib/productMetadata';
 import { findProductByIdOrSlug } from "@/lib/supabase";
 import ProductDetailView from "@/components/ProductDetailView";
@@ -18,7 +19,7 @@ export default async function AksesuarSlugPage({ params }: PageProps) {
 
   const product = await findProductByIdOrSlug(normalizedSlug, "accessories");
 
-  if (product) return <ProductDetailView product={product} mainCategory="Accessories" />;
+  if (product) return <><ProductStructuredData product={product} /><ProductDetailView product={product} mainCategory="Accessories" /></>;
 
   notFound();
 }

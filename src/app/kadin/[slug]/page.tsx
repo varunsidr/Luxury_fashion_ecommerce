@@ -1,3 +1,4 @@
+import ProductStructuredData from "@/components/ProductStructuredData";
 import { productRouteMetadata } from '@/lib/productMetadata';
 import { findProductByIdOrSlug } from "@/lib/supabase";
 import ProductListing from "@/components/ProductListing";
@@ -33,7 +34,7 @@ export default async function KadinSlugPage({ params }: PageProps) {
 
   // 2. Use findProductByIdOrSlug helper
   const product = await findProductByIdOrSlug(normalizedSlug, "women");
-  if (product) return <ProductDetailView product={product} mainCategory="Women" />;
+  if (product) return <><ProductStructuredData product={product} /><ProductDetailView product={product} mainCategory="Women" /></>;
 
   notFound();
 }

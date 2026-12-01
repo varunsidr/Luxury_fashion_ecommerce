@@ -29,12 +29,16 @@
     "local:up": "docker-compose up -d",
     "local:down": "docker-compose down",
     "seed:postgres": "node scripts/seed_postgres.js",
-    "seed:orders": "node scripts/seed_orders.js"
+    "seed:orders": "node scripts/seed_orders.js",
+    "test:integration": "node scripts/integration/run.mjs",
+    "test:integration:harness": "node --test scripts/integration/harness.test.mjs",
+    "integration:manifest": "node scripts/integration/manifest.mjs",
+    "test:quality": "playwright test --config=playwright.quality.config.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.101.1",
     "lucide-react": "^1.7.0",
-    "next": "16.4.3",
+    "next": "16.4.5",
     "openai": "^6.49.0",
     "pg": "^8.11.0",
     "react": "19.2.4",
@@ -49,9 +53,12 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.4.5",
     "sharp": "0.35.5",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=24 <25"
   }
 }

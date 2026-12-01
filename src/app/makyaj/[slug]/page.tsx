@@ -1,3 +1,4 @@
+import ProductStructuredData from "@/components/ProductStructuredData";
 import { productRouteMetadata } from '@/lib/productMetadata';
 import { findProductByIdOrSlug } from "@/lib/supabase";
 import ProductDetailView from "@/components/ProductDetailView";
@@ -17,7 +18,7 @@ export default async function MakyajSlugPage({ params }: PageProps) {
   const normalizedSlug = decodeURIComponent(slug).toLowerCase().trim();
 
   const product = await findProductByIdOrSlug(normalizedSlug, "makeup");
-  if (product) return <ProductDetailView product={product} mainCategory="Makeup" />;
+  if (product) return <><ProductStructuredData product={product} /><ProductDetailView product={product} mainCategory="Makeup" /></>;
 
   notFound();
 }

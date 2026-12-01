@@ -1,10 +1,11 @@
 "use client";
+import ModalDialog from "@/components/ModalDialog";
 
 import { useState, useEffect, FormEvent } from "react";
 import Image from "@/components/CatalogImage";
 import { isIllustrativeProductPhoto } from "@/lib/productPhotos";
 import Link from "next/link";
-import { Heart, Minus, Plus, ChevronDown, X, Star } from "lucide-react";
+import { Heart, Minus, Plus, ChevronDown, Star } from "lucide-react";
 import { useFavorites } from "@/context/FavoritesContext";
 import { useCart } from "@/context/CartContext";
 import { useCurrency } from "@/context/CurrencyContext";
@@ -288,7 +289,7 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
       {/* Breadcrumb */}
       <div className="px-6 md:px-10 lg:px-16 mb-8">
         <div className="max-w-7xl mx-auto">
-          <p className="text-[10px] tracking-[0.35em] text-neutral-400 uppercase">
+          <p className="text-[10px] tracking-[0.35em] text-neutral-600 uppercase">
             <Link href="/" className="hover:text-black transition-colors">Home</Link>
             {" "}&rsaquo;{" "}
             <Link href={`/${mainCategory.toLowerCase().replace(/ı/g, 'i')}`} className="hover:text-black transition-colors">{mainCategory === 'Kadın' ? 'Women' : mainCategory === 'Erkek' ? 'Men' : mainCategory}</Link>
@@ -358,7 +359,7 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
 
             {/* Right: Info */}
             <div className="flex flex-col justify-center">
-              <p className="text-[10px] tracking-[0.3em] text-neutral-400 uppercase mb-3">
+              <p className="text-[10px] tracking-[0.3em] text-neutral-600 uppercase mb-3">
                 {displayCategory}
               </p>
 
@@ -400,7 +401,7 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
                     <span className="text-[10px] tracking-[0.25em] text-neutral-500 uppercase">Size</span>
                     <button
                       onClick={() => setSizeGuideOpen(true)}
-                      className="text-[10px] tracking-[0.15em] text-neutral-400 underline underline-offset-2 hover:text-black transition-colors"
+                      className="text-[10px] tracking-[0.15em] text-neutral-600 underline underline-offset-2 hover:text-black transition-colors"
                     >
                       Size Guide
                     </button>
@@ -487,7 +488,7 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
                   data-testid="product-detail-add-to-cart"
                   className={`flex-1 py-3.5 text-[11px] tracking-[0.25em] uppercase font-medium transition-colors duration-300 ${
                     isOutOfStock || (availableStock !== null && quantity > availableStock) || (sizes.length > 0 && !selectedSize)
-                      ? "bg-neutral-100 text-neutral-400 cursor-not-allowed"
+                      ? "bg-neutral-100 text-neutral-600 cursor-not-allowed"
                       : "bg-black text-white hover:bg-neutral-800"
                   }`}
                 >
@@ -502,7 +503,7 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
                   <Heart
                     size={18}
                     strokeWidth={1.5}
-                    className={`transition-colors duration-300 ${isFav ? "fill-red-500 text-red-500" : "text-neutral-400 group-hover:text-black"}`}
+                    className={`transition-colors duration-300 ${isFav ? "fill-red-500 text-red-500" : "text-neutral-600 group-hover:text-black"}`}
                   />
                 </button>
               </div>
@@ -524,7 +525,7 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
                         <ChevronDown
                           size={16}
                           strokeWidth={1.5}
-                          className={`text-neutral-400 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                          className={`text-neutral-600 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
                         />
                       </button>
                       <div className={`overflow-hidden transition-all duration-400 ${isOpen ? "max-h-[400px] pb-5" : "max-h-0"}`}>
@@ -579,7 +580,7 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
                     />
                   ))}
                 </div>
-                <span className="text-[11px] text-neutral-400 font-light">
+                <span className="text-[11px] text-neutral-600 font-light">
                   {avgRating.toFixed(1)} · {reviews.length} reviews
                 </span>
               </>
@@ -589,8 +590,9 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
           {/* Form — full width on top */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 pb-16 border-b border-neutral-100">
             <div>
-                <label className="text-[10px] tracking-[0.2em] text-neutral-400 uppercase block mb-2">Full Name</label>
+                <label htmlFor="review-name" className="text-[10px] tracking-[0.2em] text-neutral-600 uppercase block mb-2">Full Name</label>
               <input
+                id="review-name"
                 type="text"
                 value={reviewForm.name}
                 maxLength={120}
@@ -602,11 +604,14 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
             </div>
 
             <div>
-              <label className="text-[10px] tracking-[0.2em] text-neutral-400 uppercase block mb-2">Rating</label>
+              <label className="text-[10px] tracking-[0.2em] text-neutral-600 uppercase block mb-2">Rating</label>
               <div className="flex gap-1.5 py-1">
                 {[1,2,3,4,5].map((s) => (
                   <button
                     key={s}
+                    type="button"
+                    aria-label={`Rate ${s} ${s === 1 ? "star" : "stars"}`}
+                    aria-pressed={reviewForm.rating === s}
                     onMouseEnter={() => setHoverRating(s)}
                     onMouseLeave={() => setHoverRating(0)}
                     onClick={() => setReviewForm((f) => ({ ...f, rating: s }))}
@@ -618,7 +623,7 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
                       className={`transition-colors duration-100 ${
                         s <= (hoverRating || reviewForm.rating)
                           ? "fill-neutral-900 text-neutral-900"
-                          : "text-neutral-200 hover:text-neutral-400"
+                          : "text-neutral-200 hover:text-neutral-600"
                       }`}
                     />
                   </button>
@@ -655,8 +660,9 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
             )}
 
             <div className="md:col-span-3">
-              <label className="text-[10px] tracking-[0.2em] text-neutral-400 uppercase block mb-2">Your review</label>
+              <label htmlFor="review-comment" className="text-[10px] tracking-[0.2em] text-neutral-600 uppercase block mb-2">Your review</label>
               <textarea
+                id="review-comment"
                 value={reviewForm.comment}
                 onChange={(e) => setReviewForm((f) => ({ ...f, comment: e.target.value }))}
                 placeholder="Share your thoughts about the product..."
@@ -666,13 +672,13 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
               />
               {/* Image uploads */}
               <div className="mt-4">
-                <label className="text-[10px] tracking-[0.2em] text-neutral-400 uppercase block mb-2">Add images (optional, up to 3, 2MB each)</label>
-                <input type="file" accept="image/*" multiple onChange={handleImageSelect} />
+                <label htmlFor="review-images" className="text-[10px] tracking-[0.2em] text-neutral-600 uppercase block mb-2">Add images (optional, up to 3, 2MB each)</label>
+                <input id="review-images" type="file" accept="image/*" multiple onChange={handleImageSelect} className="min-w-0 w-full max-w-full" />
                 <div className="flex gap-2 mt-3">
                   {imagePreviews.map((p, i) => (
                     <div key={i} className="relative">
                       <img src={p} alt="Selected review image preview" className="w-24 h-24 object-cover border" />
-                      <button onClick={() => removePreview(i)} className="absolute top-0 right-0 bg-white p-1">X</button>
+                      <button type="button" aria-label={`Remove review photo ${i + 1}`} onClick={() => removePreview(i)} className="absolute top-0 right-0 bg-white p-1">X</button>
                     </div>
                   ))}
                 </div>
@@ -708,7 +714,7 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
                 {!!review.displayImages?.length && <div className="mb-4 flex flex-wrap gap-2">{review.displayImages.map((source, index) => <a key={source} href={source} target="_blank" rel="noreferrer" aria-label={`Open customer photo ${index + 1}`}><img src={source} alt={`Customer review photo ${index + 1}`} width={96} height={96} loading="lazy" className="h-24 w-24 object-cover" /></a>)}</div>}
                 {review.admin_reply && (
                   <div className="border-l-2 border-neutral-200 pl-3 mb-3">
-                    <p className="text-[9px] tracking-[0.2em] text-neutral-400 uppercase mb-1">Store Reply</p>
+                    <p className="text-[9px] tracking-[0.2em] text-neutral-600 uppercase mb-1">Store Reply</p>
                     <p className="text-[12px] text-neutral-500 font-light">{review.admin_reply}</p>
                   </div>
                 )}
@@ -724,31 +730,12 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
       </div>
 
       {/* Size Guide Modal */}
-      {sizeGuideOpen && (
-        <>
-          <div
-            className="fixed inset-0 z-[80] bg-black/30 backdrop-blur-sm"
-            onClick={() => setSizeGuideOpen(false)}
-          />
-          <div className="fixed inset-0 z-[90] flex items-center justify-center px-4">
-            <div className="bg-white w-full max-w-lg max-h-[85vh] overflow-y-auto shadow-2xl">
-              <div className="flex items-center justify-between px-6 py-5 border-b border-neutral-100">
-                <h3 className="text-[13px] tracking-[0.25em] font-medium uppercase">Size Guide</h3>
-                <button
-                  onClick={() => setSizeGuideOpen(false)}
-                  aria-label="Close size guide"
-                  className="p-1 hover:rotate-90 transition-transform duration-300"
-                >
-                  <X size={18} strokeWidth={1.5} />
-                </button>
-              </div>
-              <div className="px-6 py-6">
-                <table className="w-full text-[12px] mb-8">
+      {sizeGuideOpen && <ModalDialog title="Size guide" onClose={() => setSizeGuideOpen(false)}><div className="overflow-x-auto"><table className="w-full text-[12px] mb-8">
                   <thead>
                       <tr className="border-b border-neutral-200">
-                      <th className="text-left py-3 text-[10px] tracking-[0.2em] text-neutral-400 uppercase font-medium">Size</th>
-                      <th className="text-center py-3 text-[10px] tracking-[0.2em] text-neutral-400 uppercase font-medium">Chest</th>
-                      <th className="text-center py-3 text-[10px] tracking-[0.2em] text-neutral-400 uppercase font-medium">Waist</th>
+                      <th className="text-left py-3 text-[10px] tracking-[0.2em] text-neutral-600 uppercase font-medium">Size</th>
+                      <th className="text-center py-3 text-[10px] tracking-[0.2em] text-neutral-600 uppercase font-medium">Chest</th>
+                      <th className="text-center py-3 text-[10px] tracking-[0.2em] text-neutral-600 uppercase font-medium">Waist</th>
                     </tr>
                   </thead>
                   <tbody className="text-neutral-600 font-light">
@@ -765,12 +752,8 @@ export default function ProductDetailView({ product, mainCategory }: { product: 
                       </tr>
                     ))}
                   </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </>
-      )}
+                </table></div></ModalDialog>}
+
     </div>
   );
 }

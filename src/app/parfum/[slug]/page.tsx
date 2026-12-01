@@ -1,3 +1,4 @@
+import ProductStructuredData from "@/components/ProductStructuredData";
 import { productRouteMetadata } from '@/lib/productMetadata';
 import { findProductByIdOrSlug } from "@/lib/supabase";
 import ProductDetailView from "@/components/ProductDetailView";
@@ -18,7 +19,7 @@ export default async function ParfumSlugPage({ params }: PageProps) {
 
   // 1. Check as product ID first (support UUIDs by querying directly)
   const product = await findProductByIdOrSlug(normalizedSlug, "perfume");
-  if (product) return <ProductDetailView product={product} mainCategory="Perfume" />;
+  if (product) return <><ProductStructuredData product={product} /><ProductDetailView product={product} mainCategory="Perfume" /></>;
 
   notFound();
 }

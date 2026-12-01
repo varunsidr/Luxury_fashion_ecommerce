@@ -6,9 +6,13 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   build-and-seed:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -16,7 +20,8 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
+          cache: npm
 
       - name: Start local Postgres (Docker Compose)
         run: |
@@ -38,6 +43,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: TypeScript
+        run: npx tsc --noEmit
+
+      - name: ESLint and documentation review
+        run: npm run lint
+
       - name: Seed local Postgres
         run: npm run seed:postgres
 
@@ -46,8 +57,13 @@ jobs:
 
       - name: Start app (background)
         run: |
-          npm run start &
-          npx wait-on http://localhost:3000 || (sleep 3 && npx wait-on http://localhost:3000)
+          npm run start > /tmp/zeouf-start.log 2>&1 &
+          for i in {1..30}; do
+            if curl --fail --silent http://localhost:3000/api/health; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/zeouf-start.log
+          exit 1
 
       - name: Health check
         run: |

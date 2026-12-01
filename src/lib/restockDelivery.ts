@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getStorefrontSlugForCategory } from "@/lib/categories";
+import { beginDiagnostic } from "@/lib/diagnostics";
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
 type Claim = {
@@ -11,9 +12,10 @@ export type RestockMailConfig = { key: string; from: string; siteUrl: string };
 export async function deliverRestockBatch(
   admin: Pick<SupabaseClient, "rpc">, config: RestockMailConfig, productId: string | null = null, send: typeof fetch = fetch,
 ) {
+  const diagnostic = beginDiagnostic("restock.batch");
   const { data, error } = await admin.rpc("claim_restock_notifications", { p_product_id: productId, p_limit: 10 });
-  if (error) throw new Error("Could not claim alerts. Check the restock delivery migration.");
-  let sent = 0, failed = 0, skipped = 0;
+  if (error) { diagnostic.finish("failed"); throw new Error("Could not claim alerts. Check the restock delivery migration."); }
+  let sent = 0, failed = 0, skipped = 0, retry = 0, parked = 0;
   for (const notification of (data ?? []) as Claim[]) {
     const siteUrl = config.siteUrl.replace(/\/$/, "");
     const productUrl = `${siteUrl}/${getStorefrontSlugForCategory(notification.category)}/${notification.product_id}`;
@@ -44,6 +46,7 @@ export async function deliverRestockBatch(
         }
       } catch { failure = "PROVIDER_UNCONFIRMED"; }
     } else skipped++;
+    if (prepared.data && !success) { if (retryable) retry++; else parked++; }
     const finished = await admin.rpc("finish_restock_delivery", {
       p_id: notification.id, p_claim: notification.claim_token, p_success: success, p_error: failure, p_retryable: retryable,
     });
@@ -51,5 +54,6 @@ export async function deliverRestockBatch(
     else if (success) sent++;
     else if (prepared.data) failed++;
   }
+  diagnostic.finish(parked ? "parked" : retry ? "retry" : failed ? "failed" : "ok", { sent, failed, skipped, retry, parked, claimed: (data ?? []).length });
   return { status: "processed", sent, failed, skipped, claimed: (data ?? []).length, configured: true };
 }

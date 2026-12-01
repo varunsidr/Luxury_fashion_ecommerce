@@ -1,3 +1,4 @@
+import { observeResponse } from "@/lib/diagnostics";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import OpenAI from "openai";
@@ -73,6 +74,10 @@ export function parseCart(value: unknown): CartLineInput[] {
 }
 
 export async function handleAssistantRequest(request: Request, deps: AssistantDeps): Promise<Response> {
+  return observeResponse("assistant.chat", () => handleObservedRequest(request, deps));
+}
+
+async function handleObservedRequest(request: Request, deps: AssistantDeps): Promise<Response> {
   try {
     return await withRequestDeadline(request.signal, CHAT_DEADLINE_MS, signal => handleRequest(request, deps, signal));
   } catch (error) {
@@ -123,10 +128,6 @@ async function handleRequest(request: Request, deps: AssistantDeps, signal: Abor
     return json({ ...result, preferences: ctx.preferences });
   } catch (error) {
     if (signal.aborted) return json({ error: "The assistant took too long. Please try again." }, 504);
-    console.error("[assistant] request failed", {
-      name: error instanceof Error ? error.name : "unknown",
-      status: (error as { status?: number })?.status,
-    });
     if ((error as { status?: number })?.status === 429) {
       return json({ error: "The assistant has reached its usage limit. Please try again later or browse the store directly." }, 429);
     }

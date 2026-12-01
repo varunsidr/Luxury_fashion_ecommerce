@@ -123,12 +123,12 @@ export default function CheckoutPage() {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-black text-white">
             <Check size={24} strokeWidth={1.5} />
           </div>
-          <p className="mt-8 text-[10px] uppercase tracking-[0.4em] text-neutral-400">Demo order saved</p>
+          <p className="mt-8 text-[10px] uppercase tracking-[0.4em] text-neutral-600">Demo order saved</p>
           <h1 className="mt-4 font-playfair text-4xl font-light text-neutral-900">Thank you for trying zeouf.</h1>
           <p className="mt-5 text-sm font-light leading-7 text-neutral-500">
             Your simulated order is saved. No payment was charged, no delivery is arranged, and no confirmation email or customer support follow-up will be sent.
           </p>
-          <p className="mt-6 text-xs text-neutral-400">Order ID: {orderId}</p>
+          <p className="mt-6 text-xs text-neutral-600">Order ID: {orderId}</p>
           <Link href="/" className="mt-10 inline-flex bg-black px-8 py-4 text-[10px] font-medium uppercase tracking-[0.25em] text-white transition-colors hover:bg-neutral-800">
             Continue shopping
           </Link>
@@ -145,7 +145,7 @@ export default function CheckoutPage() {
         </Link>
         <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_380px]">
           <section>
-            <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-400">Checkout</p>
+            <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-600">Checkout</p>
             <h1 className="mt-3 font-playfair text-4xl font-light text-neutral-900">Complete your order</h1>
             <p className="mt-3 border border-neutral-200 bg-white p-4 text-sm font-light leading-relaxed text-neutral-600">
               Demo checkout only: no payment is charged and no order is shipped. Orders may be saved in the demo database and reduce demo stock. Use fictional contact and address details.
@@ -189,12 +189,12 @@ export default function CheckoutPage() {
                   <label className={`cursor-pointer border p-4 text-sm transition-colors ${paymentMethod === "card_demo" ? "border-black" : "border-neutral-200"}`}>
                     <input type="radio" name="payment" value="card_demo" checked={paymentMethod === "card_demo"} onChange={() => setPaymentMethod("card_demo")} className="sr-only" />
                     <span className="block font-medium">Demo card</span>
-                    <span className="mt-1 block text-xs font-light text-neutral-400">Simulated successful payment; no charge</span>
+                    <span className="mt-1 block text-xs font-light text-neutral-600">Simulated successful payment; no charge</span>
                   </label>
                   <label className={`cursor-pointer border p-4 text-sm transition-colors ${paymentMethod === "cash_on_delivery" ? "border-black" : "border-neutral-200"}`}>
                     <input type="radio" name="payment" value="cash_on_delivery" checked={paymentMethod === "cash_on_delivery"} onChange={() => setPaymentMethod("cash_on_delivery")} className="sr-only" />
                     <span className="block font-medium">Simulated cash on delivery</span>
-                    <span className="mt-1 block text-xs font-light text-neutral-400">Demo order only; no delivery is arranged</span>
+                    <span className="mt-1 block text-xs font-light text-neutral-600">Demo order only; no delivery is arranged</span>
                   </label>
                 </div>
                 {paymentMethod === "card_demo" && (
@@ -222,13 +222,13 @@ export default function CheckoutPage() {
                 <div key={`${item.id}-${item.size}-${item.color ?? ""}`} className="flex justify-between gap-4 py-5 text-sm">
                   <div>
                     <p className="font-playfair text-base text-neutral-900">{item.name}</p>
-                    <p className="mt-1 text-xs text-neutral-400">{item.size ? `Size ${item.size} · ` : ""}{item.color ? `Color ${item.color} · ` : ""}Qty {item.quantity}</p>
+                    <p className="mt-1 text-xs text-neutral-600">{item.size ? `Size ${item.size} · ` : ""}{item.color ? `Color ${item.color} · ` : ""}Qty {item.quantity}</p>
                   </div>
                   <span className="whitespace-nowrap text-sm">{formatPrice(item.price * item.quantity)}</span>
                 </div>
               ))}
             </div>
-            {items.length === 0 && <p className="py-8 text-center text-sm font-light text-neutral-400">Your cart is empty.</p>}
+            {items.length === 0 && <p className="py-8 text-center text-sm font-light text-neutral-600">Your cart is empty.</p>}
             <div className="mt-3 flex items-center justify-between border-t border-neutral-200 pt-5 text-sm font-medium">
               <span>Total</span>
               <span>{formatPrice(totalPrice)}</span>

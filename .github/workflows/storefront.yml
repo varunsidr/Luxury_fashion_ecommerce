@@ -12,12 +12,12 @@ permissions:
 jobs:
   storefront:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
@@ -26,6 +26,8 @@ jobs:
       - run: npm run audit:product-photos
       - run: npm run test:ui
       - run: npm run test:catalog
+      - run: npm run test:assistant
+      - run: npm run test:quality
       - uses: actions/upload-artifact@v4
         if: always()
         with:

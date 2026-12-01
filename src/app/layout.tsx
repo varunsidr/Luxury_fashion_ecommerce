@@ -6,6 +6,7 @@ import { CartProvider } from "@/context/CartContext";
 import { AuthPromptProvider } from "@/context/AuthPromptContext";
 import { CurrencyProvider } from "@/context/CurrencyContext";
 import SiteShell from "@/components/SiteShell";
+import { indexingEnabled, siteOrigin } from "@/lib/discovery";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -20,7 +21,8 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
+  metadataBase: siteOrigin() ? new URL(siteOrigin()!) : undefined,
+  robots: indexingEnabled() ? { index: true, follow: true } : { index: false, follow: false },
   title: { default: "zeouf | Luxury Fashion & Lifestyle", template: "%s | zeouf" },
   openGraph: { type: "website", siteName: "zeouf", title: "zeouf | Luxury Fashion & Lifestyle", description: "Discover timeless fashion, accessories, and lifestyle pieces." },
   description:

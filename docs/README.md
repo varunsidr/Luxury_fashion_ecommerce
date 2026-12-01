@@ -4,7 +4,7 @@ Start with [BRD.md](BRD.md) for the complete customer/admin feature inventory, r
 
 For implementation boundaries and runtime setup, read [architecture.md](../architecture.md), [README.md](../README.md) and [SECURITY.md](../SECURITY.md). The 2 November 2026 review includes grounded assistant questions, factual comparisons, conversation-only preferences, relevance and chat-image fixes. Earlier recovery/admin and execution records remain historical; the snapshot/review log identify current inspected inputs.
 
-The BRD maps 138 requirements across 20 modules and records 26 source-level gaps separately from implemented behavior.
+The BRD maps 143 requirements across 20 modules and records 26 source-level gaps separately from implemented behavior.
 
 - [QA_TESTING_GUIDE.md](QA_TESTING_GUIDE.md): fixture catalog, coverage checklist, test-case format, scenario seeds and a ready-to-use test-generation prompt.
 - [LIVE_ACCEPTANCE.md](LIVE_ACCEPTANCE.md): deployed-site preflight, 17 integration scenario families, real-account/cart/order/stock/permission/mail/scheduler checks, evidence format and a framework prompt. Added 8 November 2026; specification only, with execution pending. Public smoke remains separate from configured integration acceptance.

@@ -7,6 +7,7 @@ import { inspectAdminCatalog } from './admin_security_inventory.mjs';
 import { seedCatalog } from './catalog-seed.mjs';
 import seedData from './products-data.js';
 import { demoEmail, seedAdminFixtures } from './admin-fixtures.mjs';
+import { sqlCheckout } from './integration/scenarios.mjs';
 
 // Real PostgreSQL in memory, with no URL, network, or shared database cleanup.
 // Single connection: this does not establish multi-session concurrency safety.
@@ -43,6 +44,24 @@ beforeEach(async () => {
   await db.query(`INSERT INTO product_size_stock(product_id,size,stock) VALUES($1,'S',0),($1,'M',3),($2,'M',2)`, [sized, demo]);
 });
 after(() => db.close());
+
+test('staging SQL checkout helper matches the applied migration and replays per account', async () => {
+  const context = { manifest: { runId: 'local-sql-contract', users: { a: user, b: otherUser } }, attempts: new Set() };
+  const key = randomUUID();
+  await db.query('UPDATE products SET stock=2 WHERE id=$1', [unsized]);
+  const original = await sqlCheckout(context, db, unsized, 'a', key);
+  const replay = await sqlCheckout(context, db, unsized, 'a', key);
+  const other = await sqlCheckout(context, db, unsized, 'b', key);
+  assert.equal(original.replayed, false);
+  assert.deepEqual(replay, { ...original, replayed: true });
+  assert.notEqual(other.order_id, original.order_id);
+  assert.equal(Number(original.total), 999.5);
+  assert.equal((await db.query('SELECT stock FROM products WHERE id=$1', [unsized])).rows[0].stock, 0);
+  const orders = (await db.query('SELECT user_id,shipping_address,payment_method FROM orders ORDER BY user_id')).rows;
+  assert.deepEqual(orders.map(row => row.user_id), [user, otherUser]);
+  assert.ok(orders.every(row => row.shipping_address.address === context.manifest.runId && row.payment_method === 'cash_on_delivery'));
+  assert.equal((await db.query('SELECT id FROM order_items WHERE product_id=$1', [unsized])).rows.length, 2);
+});
 
 test('catalog seed is repeatable and preserves existing orders and sold inventory', async () => {
   const products = seedData.allProducts.filter(product => product.size_stock?.length).slice(0, 2);
@@ -236,7 +255,8 @@ test('identical replay returns the original order even after the last unit is go
   const first = await checkout(items, key);
   assert.equal(Number(first.total), 999.5);
   const saved = await state();
-  assert.deepEqual(await checkout(items, key), first);
+  assert.equal(first.replayed, false);
+  assert.deepEqual(await checkout(items, key), { ...first, replayed: true });
   assert.deepEqual(await state(), saved);
   assert.equal(saved.orders, 1);
   assert.equal(saved.attempts, 1);

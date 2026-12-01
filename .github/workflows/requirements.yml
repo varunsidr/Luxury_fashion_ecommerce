@@ -10,12 +10,15 @@ permissions:
 jobs:
   requirements:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - name: Test documentation synchronization
         run: npm run docs:test
+      - name: Validate integration harness without services
+        run: npm run test:integration:harness
       - name: Check requirements and reviewed website baseline
         run: npm run docs:check

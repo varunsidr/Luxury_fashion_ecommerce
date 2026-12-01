@@ -14546,5 +14546,1638 @@
       "owner": "",
       "notes": ""
     }
+  },
+  {
+    "archived_at": "2026-11-30T12:43:37.687Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "PDP-01",
+      "module": "Product cards and details",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Cards/detail shall present name, price, image, optional brand/tag/category and product links; detail uses applicable gallery thumbnails. Cards and galleries use complete-photo contain framing with no forced zoom; demo detail frames are 2:3 portraits and cards retain their 3:4 layout. Responsive sizes cover detail and thumbnail placements. Cards show loading placeholders and retain readable product information with Image unavailable feedback after photo failure. Shared photo-source mapping applies to catalog/detail, saved bags, order/admin previews, assistant cards and Open Graph images. All seven dynamic families enforce category ownership, show route loading and offer Retry product after service errors. Configured lookup has an eight-second whole-operation deadline and never substitutes numeric demo IDs or scans the catalog.",
+      "source_codes": "CARD, DETAIL, DETAILROUTE, PRODUCTMETA, DBCLIENT",
+      "qa_focus": "Exact card destination, seven category families/wrong category, service error/deadline/retry, missing/remote images and photo framing",
+      "known_gap_ids": "G-08",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:43:37.687Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "PDP-09",
+      "module": "Product cards and details",
+      "priority": "P2",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Dynamic routes in all seven category families shall generate product-specific titles identifying name/category with the root zeouf suffix, demo descriptions and Open Graph title/description/image when supplied. Recognized clothing subcategories get collection metadata; missing or category-mismatched products request no indexing/following. Metadata and page share a category-scoped memoized lookup per server render. Configured service failures propagate to route recovery rather than a fabricated product or successful missing result.",
+      "source_codes": "PRODUCTMETA, DETAILROUTE, DBCLIENT, SHELL",
+      "qa_focus": "Seven families, wrong category/noindex, collection slugs, absent product, Open Graph, shared bounded lookup",
+      "known_gap_ids": "G-08",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:43:37.687Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "CART-01",
+      "module": "Cart",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Add shall require a current customer session; a visitor receives an account prompt without addition. CartContext returns whether an addition was accepted, rejects an optional expected-account mismatch and invalid/overflowing quantities, and opens the drawer only on success. The interrupted action is not automatically replayed after login.",
+      "source_codes": "CART, NAV, ASSIST",
+      "qa_focus": "Guest/customer, stale account, accepted/refused outcome, quantity overflow, post-login retry",
+      "known_gap_ids": "G-10",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:43:37.687Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "CART-04",
+      "module": "Cart",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Cart persistence shall use els-cart:{encoded customer ID}, restore only after auth resolution and write with the owner captured at mutation time. Sign-out clears visible items and closes the drawer; account switch restores the new owner only. The unowned legacy els-cart key is removed with a re-add notice and never assigned to an account. Malformed JSON/nonarrays recover to empty; invalid rows are discarded with feedback while valid rows and normalized variants survive. Restored fields require supported photo URLs, finite nonnegative numeric prices and positive safe-integer quantities. Storage failures preserve separate in-memory account bags with a persistence notice. No database or cross-device cart sync and no automatic guest-action replay exist.",
+      "source_codes": "CART, CARTSTORE, NAV, UITEST",
+      "qa_focus": "Auth startup, A/sign-out/B/A, refresh, legacy bag, malformed rows, quota/read failure, writes during auth changes",
+      "known_gap_ids": "G-10",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:43:37.687Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "REV-07",
+      "module": "Reviews and moderation",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Admins shall save trimmed replies of 1–2000 characters or remove them with null through cookie-protected PATCH. Server records replied_at or clears it; approval/reply are the only accepted fields. Failed saves retain drafts and report failure; only persisted updates show success. Public replies appear only with approved reviews. Workflow migration supplies name/admin_reply/replied_at; applied environment remains unverified.",
+      "source_codes": "ADMIN, DETAIL, MODAPI, REVIEWFLOW",
+      "qa_focus": "Whitespace/length/unknown fields, save/remove/reload, failed draft retention, public approval boundary",
+      "known_gap_ids": "G-03; G-05; G-06",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:43:37.687Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "PRD-02",
+      "module": "Admin product management",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Add/edit shall persist validated name/category/price/description/sizes/main image/image list through server-only catalog routes and save_admin_product. Initial unsized stock can be supplied on create; existing quantities are changed only on Stock Management. Failed writes keep the form and values, release saving state and show a safe error.",
+      "source_codes": "ADMIN, ADMINCAT",
+      "qa_focus": "Create/edit/reload, denied writes, retained fields, retry, stale metadata form versus checkout",
+      "known_gap_ids": "G-06; G-15",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:43:37.687Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "PRD-04",
+      "module": "Admin product management",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Product image upload shall use signed-cookie, same-origin server POST /api/admin/products/upload with shared limit 10/admin/minute; choose one 1-byte to 2-MiB JPEG/PNG/WebP file with matching signature. Declared Content-Length above 3 MiB gives 413. Server generates a UUID path in public product-images; storage bucket has matching size/type limits and restrictive browser-write guards. Upload failures show feedback; Save/Upload are disabled during upload. Removing a URL or abandoning a form does not delete stored objects.",
+      "source_codes": "ADMIN, ADMINCAT",
+      "qa_focus": "Anonymous/cross-site denial, size/type/signature, failed upload, public URL, max images, signature-not-full-decode and multipart limits",
+      "known_gap_ids": "G-06",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:43:37.687Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-02",
+      "module": "Content and operational utilities",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "The unsafe HTTP database reset helper is retired: production returns 404; nonproduction requires a nonblank TEST_API_SECRET matching x-test-api-secret, then returns 410 with isolated-fixture guidance and performs no service/database calls. Purchase/restock suites rebuild in-memory SQL fixtures; browser state uses a fresh context. No endpoint promises a full hosted database/Auth/Storage/browser reset.",
+      "source_codes": "TESTAPI",
+      "qa_focus": "Production 404, missing/wrong secret 401, authorized 410, zero service calls, isolated fixture/browser cleanup",
+      "known_gap_ids": "G-23",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:47:15.509Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "CHK-09",
+      "module": "Demo checkout",
+      "priority": "P0",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Purchase safeguards transaction shall enforce configured size and color: sized products require a listed size; unsized products reject size; non-demo products with color options require a listed color; demo-photo/no-color products reject color. A UUID Idempotency-Key is required. The same customer/key/normalized payload returns the original order and total before stock checks; changed payload returns 409 without writes. Different customers cannot replay each other's order. Applied/live behavior remains unverified (G-08, G-14).",
+      "source_codes": "CHECKOUT, PURCHASEMIG, PURCHASETEST",
+      "qa_focus": "Missing/invented option, absent/malformed key, exact replay after depletion, changed items/address/payment, cross-customer keys",
+      "known_gap_ids": "G-08; G-14",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:47:15.509Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "CHK-10",
+      "module": "Demo checkout",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Browser checkout shall retain a random attempt UUID and SHA-256 digest of customer/items/address/method under zeouf-checkout-attempt in sessionStorage, storing no raw contact fields there. Same details after a lost response/reload reuse the key; changed fingerprint generates a new key. Success removes it; unavailable storage permits in-memory retry only. Reload requires re-entering the same form details, and a new tab/session is not a guaranteed replay.",
+      "source_codes": "CHECKOUTUI, UITEST",
+      "qa_focus": "Both methods, lost response/reload, unchanged/changed details, account switch, blocked storage, success cleanup, no raw contact storage",
+      "known_gap_ids": "G-14",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:47:15.509Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "RST-04",
+      "module": "Restock alerts",
+      "priority": "P0",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Database triggers shall queue pending alerts only on genuine zero-to-positive stock changes: exact configured size, whole-product when any configured size first returns, or unsized stock. Repeated positive saves and obsolete rows do not create eligibility. Service-only workers claim up to ten due eligible alerts with product-first locking, SKIP LOCKED and a ten-minute lease. Claim and preparation both recheck live size/color/inventory and unsubscribe deletion; successful provider acceptance marks notified only for the matching claim token. No stock is reserved and availability may change after preparation.",
+      "source_codes": "ADMIN, NOTIFY, DEMOMIG, RESTOCKFLOW",
+      "qa_focus": "Exact/whole size, missing/retired options, repeated saves, depletion before send, over-100 backlog, lease recovery/stale completion, cancellation restoration",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:47:15.509Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "RST-06",
+      "module": "Restock alerts",
+      "priority": "P0",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Delivery shall persist the exact first payload and use stable restock/request-ID provider idempotency. Transient failures retry with 60-second exponential backoff capped at one hour; leases recover crashes and missing acknowledgements. Permanent provider errors and attempts older than 23 hours park for operator reconciliation before Resend's 24-hour deduplication expires. Signed-admin processing or a bearer-protected scheduler POST drains ten due alerts per call; no live scheduler is provisioned by application code. A valid separate RESTOCK_CRON_SECRET of at least 32 characters is required. Provider acceptance is not proof of inbox delivery.",
+      "source_codes": "RESTOCKFLOW, NOTIFY, ADMIN",
+      "qa_focus": "Fake timeout/429/5xx/permanent error, frozen payload, duplicate key, failed acknowledgement, expired retry window, scheduler auth, disabled config and staging delivery",
+      "known_gap_ids": "G-12",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:47:15.509Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-03",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "Failed services shall show actionable feedback, preserve recoverable user state and avoid false success/partial inventory writes; fallback browsing must be distinguishable from working commerce in acceptance evidence.",
+      "source_codes": "NAV, CART, LIST, DETAIL, ADMIN, CHECKOUTUI, STOCKAPI",
+      "qa_focus": "Offline/timeout/DB/upload/provider/storage errors, retry, pending product navigation with exact destination and browser/server timing correlation",
+      "known_gap_ids": "G-15",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:47:15.509Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-13",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Pull-request CI shall run documentation tooling/review, TypeScript, ESLint, SQL purchase/restock, product photos, storefront/catalog/assistant regressions and production build. Browser suites run sequentially per checkout, use fictional services without secrets and retain failure artifacts. Jobs have bounded timeouts; Node 24 is the supported CI runtime.",
+      "source_codes": "VONE",
+      "qa_focus": "Deliberate suite failure fails CI, isolated fixture configuration, artifacts, timeout, build and checks; remote status recorded only when observed",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:47:15.509Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-14",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Server checkout, admin mutations, restock batches, assistant chat/confirmation and catalog lookup failures emit bounded diagnostic events with generated correlation ID, outcome, duration and approved aggregate counts. Response handlers return X-Correlation-ID; no sensitive request data/raw errors/URLs are logged and a throwing sink cannot affect transactions. Checkout RPC returns a replay flag for successful replay logging; older applied functions report unknown until updated. Health remains liveness only.",
+      "source_codes": "VONE",
+      "qa_focus": "Redaction/extra-field rejection, throwing sink, failure/deadline categories, replay flag versus unknown, retry/parked counts versus durable queue state",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:53:45.303Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NAV-06",
+      "module": "Home, navigation, and routes",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "English URLs and their legacy redirects/rewrites shall resolve to the intended page, including mapped legacy clothing slugs.",
+      "source_codes": "ROUTE",
+      "qa_focus": "Direct URL, encoded query, redirect destination",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:53:45.303Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "PDP-09",
+      "module": "Product cards and details",
+      "priority": "P2",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Dynamic routes in all seven category families shall generate product-specific titles identifying name/category with the root zeouf suffix, demo descriptions and Open Graph title/description/image when supplied. Recognized clothing subcategories get collection metadata; missing or category-mismatched products request no indexing/following. Metadata and page share a category-scoped memoized lookup per server render. Configured service failures propagate to route recovery rather than a fabricated product or successful missing result.",
+      "source_codes": "PRODUCTMETA, DETAILROUTE, DBCLIENT, SHELL",
+      "qa_focus": "Seven families, wrong category/noindex, collection slugs, absent product, Open Graph, shared bounded lookup",
+      "known_gap_ids": "G-08",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:53:45.303Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "ADM-03",
+      "module": "Admin access and dashboard",
+      "priority": "P0",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Sidebar logout shall POST the cookie-clearing endpoint and wait for success before removing the local flag and replacing the route with /admin. Failed requests preserve the session and display retry feedback. After successful logout the same browser's protected APIs deny access. This clears the browser cookie; copied signed tokens retain their original expiry.",
+      "source_codes": "ADMIN, ADMINLOGOUT",
+      "qa_focus": "Cookie/flag after sidebar logout, API rejection, request failure/retry, endpoint contracts",
+      "known_gap_ids": "G-13",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:53:45.303Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "ADM-04",
+      "module": "Admin access and dashboard",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Dashboard shall show product/configured-stock/out-of-stock/low-stock counts including unsized low stock, up to five newest orders, inventory warning and quick links. Refresh/retry shall reload catalog/stock and orders; failed/loading inventory metrics show an unavailable dash and failed order reads do not show a successful empty state. Add a product shall open its form. Catalog, order, profile and analytics-review reads have eight-second whole-response deadlines; newer loads supersede older responses, failures clear stale rows and show retry feedback.",
+      "source_codes": "ADMIN, ADMINCAT, ADMINAPIS",
+      "qa_focus": "Known sized/unsized counts, newest five, failed reads versus empty, refresh, working Add product",
+      "known_gap_ids": "G-15",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:53:45.303Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "PRD-02",
+      "module": "Admin product management",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Add/edit shall persist validated name/category/price/description/sizes/main image/image list through server-only catalog routes and save_admin_product. Initial unsized stock can be supplied on create; existing quantities are changed only on Stock Management. Failed writes keep the form and values, release saving state and show a safe error.",
+      "source_codes": "ADMIN, ADMINCAT",
+      "qa_focus": "Create/edit/reload, denied writes, retained fields, retry, stale metadata form versus checkout",
+      "known_gap_ids": "G-06; G-15",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:53:45.303Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "AOR-03",
+      "module": "Admin orders and users",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "View shall open a native modal dialog showing customer, products, quantities, saved size/color, totals, saved shipping/contact address and demo payment method. Escape/Close restores trigger focus. Only current and permitted next statuses are offered, terminal selectors are disabled and updates block duplicates. Failed status changes remain visible without claiming success; successful cancellation refreshes inventory.",
+      "source_codes": "ADMIN, ADMINAPIS, HISTORY, ORDERFLOW",
+      "qa_focus": "Keyboard/focus, present/missing fields, allowed statuses, failed update, cancellation inventory refresh",
+      "known_gap_ids": "G-07",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:53:45.303Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "USR-02",
+      "module": "Admin orders and users",
+      "priority": "P2",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "User View shall open a read-only native modal with full name, ID and profile update time. Escape/Close restores focus; View customer orders closes the dialog and selects Orders with that exact customer ID in search. Profile failures clear stale rows/dialog and show Retry users. Email/edit/disable/delete are unsupported.",
+      "source_codes": "ADMIN, ORDERFLOW",
+      "qa_focus": "Dialog focus/keyboard/fallbacks, customer search, failed reads/retry, read-only boundary",
+      "known_gap_ids": "G-15; G-20",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:53:45.303Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-02",
+      "module": "Nonfunctional requirements",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Service-role, per-admin password hashes, signing/rate-limit secrets, mail and test secrets stay server-side; QA utilities stay blocked in production. Production admin sessions use a separate signing secret and secure cookie attributes. Live environment/secret provisioning and MFA are unverified.",
+      "source_codes": "ADMINAUTH, ADMINLOGIN, TESTAPI, DEVUSER, CHECKOUT",
+      "qa_focus": "Client bundle/network/log exposure, production guards, secret separation/rotation, MFA gap",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T12:53:45.303Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-15",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Public discovery shall use a configured trusted origin, English canonical routes, robots and a bounded sitemap of at most 1000 real public products. Indexing requires SITE_INDEXING=enabled and is always disabled for Vercel previews; private/account/recovery/search/API routes send noindex headers. Unconfigured or failed catalog reads omit product/collection sitemap entries; demo fallback products receive noindex and no product JSON-LD. Real product structured data is safely escaped and has no offers or invented ratings.",
+      "source_codes": "DISCOVERY",
+      "qa_focus": "Canonicals across seven families, preview/invalid origin, private headers, bounded read failure, fallback exclusion, JSON-LD script escaping and truthful demo facts",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.158Z",
+    "reason": "requirement_changed",
+    "changed_fields": [
+      "requirement_and_acceptance",
+      "qa_focus"
+    ],
+    "row": {
+      "requirement_id": "OPS-01",
+      "module": "Content and operational utilities",
+      "priority": "P2",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "GET health shall return status ok and timestamp; it is application liveness, not a database/service readiness proof.",
+      "source_codes": "HEALTH",
+      "qa_focus": "JSON and timestamp, no inferred DB health",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.158Z",
+    "reason": "requirement_changed",
+    "changed_fields": [
+      "requirement_and_acceptance"
+    ],
+    "row": {
+      "requirement_id": "NFR-05",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "T",
+      "requirement_and_acceptance": "Proposed accessibility target is WCAG 2.2 AA; assess keyboard operation, meaningful labels, focus placement/trapping/restoration, contrast, announcements and reduced motion. Storefront shell supplies one main landmark, with listing/detail/search/favorites/checkout/history/privacy using div containers to avoid nested main elements; newsletter has an explicit field label/description. Assistant close is immediately inert and reduced-motion preference disables its animated feedback. Scoped landmark/label/motion checks do not prove conformance.",
+      "source_codes": "NAV, DETAIL, HOME, LIST, SHELL, SEARCH, FAVORITESPAGE, CHECKOUTUI, HISTORY, INFO, FOOTER, ASSIST",
+      "qa_focus": "One nonnested main, labelled preview, assistant inert close/focus/reduced motion, full keyboard/screen-reader/contrast audits, modal focus",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.712Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "PDP-04",
+      "module": "Product cards and details",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Detail quantity shall start at one, not decrease below one, clamp to known positive available stock, and disable add/increase when the known limit is reached.",
+      "source_codes": "DETAIL",
+      "qa_focus": "1, stock limit, size change, unknown stock",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.712Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "REV-01",
+      "module": "Reviews and moderation",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Review form requires a nonblank display name of at most 120 trimmed characters, comment and integer stars 1–5. Verified bearer server creation stores the trimmed supplied name with pending product/user/rating/comment and optional owned private image paths. Workflow migration adds missing name/reply columns; historical names cannot be reconstructed. Direct customer writes remain denied.",
+      "source_codes": "DETAIL, REVIEWSAPI, SECURITYMIG, REVIEWFLOW",
+      "qa_focus": "Blank/oversized name, guest, rating bounds, owned paths, pending stored name, missing migration",
+      "known_gap_ids": "G-03",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.712Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "REV-02",
+      "module": "Reviews and moderation",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Review upload accepts 1–3 JPEG/PNG/WebP files of 1 byte–2 MiB each for an authenticated user and existing product, checks signatures, and limits each account to ten upload requests/day. New private review-images paths are validated against product/user ownership before ten-minute signed URLs are returned to moderators or public approved-review readers. Historical public files, signed-link access until expiry after unpublishing and orphan cleanup remain limits.",
+      "source_codes": "DETAIL, REVIEWUPLOAD, REVIEWFLOW, SECURITYMIG, RATELIMIT",
+      "qa_focus": "File boundaries, ownership, private bucket, signed expiry, unpublish/deletion access window, historical cleanup",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.712Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-01",
+      "module": "Content and operational utilities",
+      "priority": "P2",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "GET health shall return status ok/time plus a validated 40-character APP_REVISION or Vercel commit (otherwise null), bounded environment label and configured public Supabase project identity (otherwise null), with no-store. These are nonsecret configured identity fields; health remains liveness, not database/service readiness.",
+      "source_codes": "HEALTH",
+      "qa_focus": "JSON/time, invalid or missing revision/project, staging label, no-store, no secrets or inferred DB health",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.712Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-04",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "T",
+      "requirement_and_acceptance": "Agree and verify responsive support at 375px mobile, 768px tablet and 1440px desktop, with no clipped essential controls; proposed browsers are current Chromium, Firefox and WebKit. Assistant-specific 320px/390px and keyboard viewport behavior follows AST-11; Chromium emulation does not establish all-device support.",
+      "source_codes": "NAV, LIST, DETAIL, ADMIN, ASSIST",
+      "qa_focus": "Touch/hover differences, drawers, tables, horizontal scroll, assistant keyboard/viewport emulation versus real devices",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.712Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-05",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "T",
+      "requirement_and_acceptance": "Proposed accessibility target is WCAG 2.2 AA; assess keyboard operation, meaningful labels, focus placement/trapping/restoration, contrast, announcements and reduced motion. Storefront shell supplies one main landmark, with listing/detail/search/favorites/checkout/history/privacy using div containers to avoid nested main elements; newsletter has an explicit field label/description. Assistant close is immediately inert and reduced-motion preference disables its animated feedback. Observed contrast, review-label/file-input and size-guide keyboard defects are corrected with local axe/keyboard/overflow regressions at 320/390/1440px (OPS-17). These scoped checks do not prove conformance.",
+      "source_codes": "NAV, DETAIL, HOME, LIST, SHELL, SEARCH, FAVORITESPAGE, CHECKOUTUI, HISTORY, INFO, FOOTER, ASSIST",
+      "qa_focus": "One nonnested main, labelled preview, assistant inert close/focus/reduced motion, full keyboard/screen-reader/contrast audits, modal focus",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.712Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-06",
+      "module": "Nonfunctional requirements",
+      "priority": "P2",
+      "implementation_state": "T",
+      "requirement_and_acceptance": "Agree measurable performance targets and dataset/network conditions before benchmarking; evaluate initial rendering, campaign-media weight, large catalogs and admin full-dataset reads. No current SLA is supplied.",
+      "source_codes": "HOME, LIST, ADMIN, REGION",
+      "qa_focus": "Representative load, slow network, long lists, image sizes",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.712Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-13",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Pull-request CI shall run documentation tooling/review, TypeScript, ESLint, SQL purchase/restock, product photos, storefront/catalog/assistant regressions and production build. Browser suites run sequentially per checkout, use fictional services without secrets and retain failure artifacts. Jobs have bounded timeouts; Node 24 is the supported CI runtime.",
+      "source_codes": "VONE",
+      "qa_focus": "Deliberate suite failure fails CI, isolated fixture configuration, artifacts, timeout, build and checks; remote status recorded only when observed",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.712Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-14",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Server checkout, admin mutations, restock batches, assistant chat/confirmation and catalog lookup failures emit bounded diagnostic events with generated correlation ID, outcome, duration and approved aggregate counts. Response handlers return X-Correlation-ID; no sensitive request data/raw errors/URLs are logged and a throwing sink cannot affect transactions. Checkout RPC returns a replay flag for successful replay logging; older applied functions report unknown until updated. Health remains liveness only.",
+      "source_codes": "VONE",
+      "qa_focus": "Redaction/extra-field rejection, throwing sink, failure/deadline categories, replay flag versus unknown, retry/parked counts versus durable queue state",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.712Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-16",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "A separate opt-in staging runner shall require an explicit HTTPS origin, immutable revision, project/database identity, dedicated accounts, run-owned UUIDs, local migration checksums and reviewed installed-function hashes before writes. Cases report independent Passed/Failed/Blocked outcomes in unique retained directories; missing mail/provider inputs block only dependent cases. Cleanup verifies exact fixture/order ownership and never resets shared data. Local unit checks establish runner guard behavior only; configured execution and remaining runbook coverage are pending.",
+      "source_codes": "INTEGRATION",
+      "qa_focus": "No default production target, mismatched identity/scope denial, independent DB sessions, redacted incremental reports, cleanup failure, explicit external authorization; see runbook coverage limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:08:00.712Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-17",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Local quality regression shall scan home/collection/product/empty bag/guest checkout/assistant welcome at 320, 390 and 1440 pixels with reduced motion, keyboard focus, overflow and axe WCAG-tagged checks. Review controls have labels/pressed ratings and constrained file input; size guide uses a native modal with Escape/focus restoration. Contrast fixes apply to observed storefront/footer text. Capture candidate screenshots and unthrottled development lab observations separately from field/device/conformance evidence.",
+      "source_codes": "QUALITYLOCAL",
+      "qa_focus": "18 view/width combinations, failed attempts retained, review labels, size-guide keyboard dismissal/restoration, 320px file input, zero axe findings without claiming full WCAG or field CWV",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "CART-01",
+      "module": "Cart",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Add shall require a current customer session; a visitor receives an account prompt without addition. CartContext returns whether an addition was accepted, rejects an optional expected-account mismatch and invalid/overflowing quantities, and opens the drawer only on success. The interrupted action is not automatically replayed after login.",
+      "source_codes": "CART, NAV, ASSIST",
+      "qa_focus": "Guest/customer, stale account, accepted/refused outcome, quantity overflow, post-login retry",
+      "known_gap_ids": "G-10",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "CART-04",
+      "module": "Cart",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Cart persistence shall use els-cart:{encoded customer ID}, restore only after auth resolution and write with the owner captured at mutation time. Sign-out clears visible items and closes the drawer; account switch restores the new owner only. The unowned legacy els-cart key is removed with a re-add notice and never assigned to an account. Malformed JSON/nonarrays recover to empty; invalid rows are discarded with feedback while valid rows and normalized variants survive. Restored fields require supported photo URLs, finite nonnegative numeric prices and positive safe-integer quantities. Storage failures preserve separate in-memory account bags with a persistence notice. No database or cross-device cart sync and no automatic guest-action replay exist.",
+      "source_codes": "CART, CARTSTORE, NAV, UITEST",
+      "qa_focus": "Auth startup, A/sign-out/B/A, refresh, legacy bag, malformed rows, quota/read failure, writes during auth changes",
+      "known_gap_ids": "G-10",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "CHK-09",
+      "module": "Demo checkout",
+      "priority": "P0",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Purchase safeguards transaction shall enforce configured size and color: sized products require a listed size; unsized products reject size; non-demo products with color options require a listed color; demo-photo/no-color products reject color. A UUID Idempotency-Key is required. The same customer/key/normalized payload returns the original order and total before stock checks; changed payload returns 409 without writes. Different customers cannot replay each other's order. Applied/live behavior remains unverified (G-08, G-14).",
+      "source_codes": "CHECKOUT, PURCHASEMIG, PURCHASETEST",
+      "qa_focus": "Missing/invented option, absent/malformed key, exact replay after depletion, changed items/address/payment, cross-customer keys",
+      "known_gap_ids": "G-08; G-14",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "CHK-10",
+      "module": "Demo checkout",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Browser checkout shall retain a random attempt UUID and SHA-256 digest of customer/items/address/method under zeouf-checkout-attempt in sessionStorage, storing no raw contact fields there. Same details after a lost response/reload reuse the key; changed fingerprint generates a new key. Success removes it; unavailable storage permits in-memory retry only. Reload requires re-entering the same form details, and a new tab/session is not a guaranteed replay.",
+      "source_codes": "CHECKOUTUI, UITEST",
+      "qa_focus": "Both methods, lost response/reload, unchanged/changed details, account switch, blocked storage, success cleanup, no raw contact storage",
+      "known_gap_ids": "G-14",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-01",
+      "module": "Content and operational utilities",
+      "priority": "P2",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "GET health shall return status ok/time plus a validated 40-character APP_REVISION or Vercel commit (otherwise null), bounded environment label and configured public Supabase project identity (otherwise null), with no-store. These are nonsecret configured identity fields; health remains liveness, not database/service readiness.",
+      "source_codes": "HEALTH",
+      "qa_focus": "JSON/time, invalid or missing revision/project, staging label, no-store, no secrets or inferred DB health",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-07",
+      "module": "Content and operational utilities",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "UI/admin, catalog and assistant Chromium suites run sequentially on dedicated servers with disabled live Supabase service-role/mail/model credentials, no server reuse, separate artifacts and isolated compilation output. ISOLATED_BROWSER_TESTS=1 disables persistent Turbopack development caching to avoid stale HMR output across changed fixture configurations/source; ordinary development and production cache settings retain defaults. Catalog/assistant browser fixtures intercept reserved .invalid Supabase domains; tool tests use injected stores or fallback data. Fictional sessions exercise auth notifications without real accounts. Mocks/local cookies are not live acceptance.",
+      "source_codes": "UITEST, REQTOOLS, ADMINCAT, ASSIST, ROUTE",
+      "qa_focus": "Disabled live services, fresh fixture compilation after source/config change, sequential suites, artifacts/review",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-04",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "T",
+      "requirement_and_acceptance": "Agree and verify responsive support at 375px mobile, 768px tablet and 1440px desktop, with no clipped essential controls; proposed browsers are current Chromium, Firefox and WebKit. Assistant-specific 320px/390px and keyboard viewport behavior follows AST-11; Chromium emulation does not establish all-device support.",
+      "source_codes": "NAV, LIST, DETAIL, ADMIN, ASSIST",
+      "qa_focus": "Touch/hover differences, drawers, tables, horizontal scroll, assistant keyboard/viewport emulation versus real devices",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-05",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "T",
+      "requirement_and_acceptance": "Proposed accessibility target is WCAG 2.2 AA; assess keyboard operation, meaningful labels, focus placement/trapping/restoration, contrast, announcements and reduced motion. Storefront shell supplies one main landmark, with listing/detail/search/favorites/checkout/history/privacy using div containers to avoid nested main elements; newsletter has an explicit field label/description. Assistant close is immediately inert and reduced-motion preference disables its animated feedback. Observed contrast, review-label/file-input and size-guide keyboard defects are corrected with local axe/keyboard/overflow regressions at 320/390/1440px (OPS-17). These scoped checks do not prove conformance.",
+      "source_codes": "NAV, DETAIL, HOME, LIST, SHELL, SEARCH, FAVORITESPAGE, CHECKOUTUI, HISTORY, INFO, FOOTER, ASSIST",
+      "qa_focus": "One nonnested main, labelled preview, assistant inert close/focus/reduced motion, full keyboard/screen-reader/contrast audits, modal focus",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-06",
+      "module": "Nonfunctional requirements",
+      "priority": "P2",
+      "implementation_state": "T",
+      "requirement_and_acceptance": "Agree measurable performance targets and dataset/network conditions before benchmarking; evaluate initial rendering, campaign-media weight, large catalogs and admin full-dataset reads. No current SLA is supplied.",
+      "source_codes": "HOME, LIST, ADMIN, REGION",
+      "qa_focus": "Representative load, slow network, long lists, image sizes",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-13",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Pull-request CI shall run documentation tooling/review, TypeScript, ESLint, SQL purchase/restock, product photos, storefront/catalog/assistant regressions and production build. Browser suites run sequentially per checkout, use fictional services without secrets and retain failure artifacts. Jobs have bounded timeouts; Node 24 is the supported CI runtime.",
+      "source_codes": "VONE",
+      "qa_focus": "Deliberate suite failure fails CI, isolated fixture configuration, artifacts, timeout, build and checks; remote status recorded only when observed",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-14",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Server checkout, admin mutations, restock batches, assistant chat/confirmation and catalog lookup failures emit bounded diagnostic events with generated correlation ID, outcome, duration and approved aggregate counts. Response handlers return X-Correlation-ID; no sensitive request data/raw errors/URLs are logged and a throwing sink cannot affect transactions. Checkout RPC returns a replay flag for successful replay logging; older applied functions report unknown until updated. Health remains liveness only.",
+      "source_codes": "VONE",
+      "qa_focus": "Redaction/extra-field rejection, throwing sink, failure/deadline categories, replay flag versus unknown, retry/parked counts versus durable queue state",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-15",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Public discovery shall use a configured trusted origin, English canonical routes, robots and a bounded sitemap of at most 1000 real public products. Indexing requires SITE_INDEXING=enabled and is always disabled for Vercel previews; private/account/recovery/search/API routes send noindex headers. Unconfigured or failed catalog reads omit product/collection sitemap entries; demo fallback products receive noindex and no product JSON-LD. Real product structured data is safely escaped and has no offers or invented ratings.",
+      "source_codes": "DISCOVERY",
+      "qa_focus": "Canonicals across seven families, preview/invalid origin, private headers, bounded read failure, fallback exclusion, JSON-LD script escaping and truthful demo facts",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-16",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "A separate opt-in staging runner shall require an explicit HTTPS origin, immutable revision, project/database identity, dedicated accounts, run-owned UUIDs, local migration checksums and reviewed installed-function hashes before writes. Cases report independent Passed/Failed/Blocked outcomes in unique retained directories; missing mail/provider inputs block only dependent cases. Cleanup verifies exact fixture/order ownership and never resets shared data. Local unit checks establish runner guard behavior only; configured execution and remaining runbook coverage are pending.",
+      "source_codes": "INTEGRATION",
+      "qa_focus": "No default production target, mismatched identity/scope denial, independent DB sessions, redacted incremental reports, cleanup failure, explicit external authorization; see runbook coverage limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:10:55.827Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-17",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Local quality regression shall scan home/collection/product/empty bag/guest checkout/assistant welcome at 320, 390 and 1440 pixels with reduced motion, keyboard focus, overflow and axe WCAG-tagged checks. Review controls have labels/pressed ratings and constrained file input; size guide uses a native modal with Escape/focus restoration. Contrast fixes apply to observed storefront/footer text. Capture candidate screenshots and unthrottled development lab observations separately from field/device/conformance evidence.",
+      "source_codes": "QUALITYLOCAL",
+      "qa_focus": "18 view/width combinations, failed attempts retained, review labels, size-guide keyboard dismissal/restoration, 320px file input, zero axe findings without claiming full WCAG or field CWV",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:13:57.860Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "REV-02",
+      "module": "Reviews and moderation",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Review upload accepts 1–3 JPEG/PNG/WebP files of 1 byte–2 MiB each for an authenticated user and existing product, checks signatures, and limits each account to ten upload requests/day. New private review-images paths are validated against product/user ownership before ten-minute signed URLs are returned to moderators or public approved-review readers. Historical public files, signed-link access until expiry after unpublishing and orphan cleanup remain limits.",
+      "source_codes": "DETAIL, REVIEWUPLOAD, REVIEWFLOW, SECURITYMIG, RATELIMIT",
+      "qa_focus": "File boundaries, ownership, private bucket, signed expiry, unpublish/deletion access window, historical cleanup",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:13:57.860Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "REV-04",
+      "module": "Reviews and moderation",
+      "priority": "P0",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Public GET /api/reviews and product detail show up to 100 newest approved rows only, including saved names/replies and signed owned photos when service-role signing is configured. Public responses omit user IDs and raw stored paths; without a service role displayImages is empty. Detail uses an eight-second request limit and Retry reviews feedback on failure. Database allows approved reads or author-owned pending reads and denies customer writes; live migration/visibility remain G-04.",
+      "source_codes": "DETAIL, REVIEWSAPI, SECURITYMIG, REVIEWFLOW",
+      "qa_focus": "Approved-only, safe public fields, 100-row cap, no-service photos, failure/retry/timeout, live role checks",
+      "known_gap_ids": "G-04",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:13:57.860Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "RST-05",
+      "module": "Restock alerts",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "GET/POST token unsubscribe shall delete the matching alert and return plain confirmation; malformed token fails, well-formed already-removed token is still successful; public clients cannot directly read the alert table. Deletion cancels an unsent queue claim, but cannot recall an email already in flight.",
+      "source_codes": "UNSUB, DEMOMIG",
+      "qa_focus": "Valid/repeated/malformed token, privacy/RLS",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:13:57.860Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "RST-06",
+      "module": "Restock alerts",
+      "priority": "P0",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Delivery shall persist the exact first payload and use stable restock/request-ID provider idempotency. Transient failures retry with 60-second exponential backoff capped at one hour; leases recover crashes and missing acknowledgements. Permanent provider errors and attempts older than 23 hours park for operator reconciliation before Resend's 24-hour deduplication expires. Signed-admin processing or a bearer-protected scheduler POST drains ten due alerts per call; no live scheduler is provisioned by application code. A valid separate RESTOCK_CRON_SECRET of at least 32 characters is required. Provider acceptance is not proof of inbox delivery.",
+      "source_codes": "RESTOCKFLOW, NOTIFY, ADMIN",
+      "qa_focus": "Fake timeout/429/5xx/permanent error, frozen payload, duplicate key, failed acknowledgement, expired retry window, scheduler auth, disabled config and staging delivery",
+      "known_gap_ids": "G-12",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:13:57.860Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-01",
+      "module": "Content and operational utilities",
+      "priority": "P2",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "GET health shall return status ok/time plus a validated 40-character APP_REVISION or Vercel commit (otherwise null), bounded environment label and configured public Supabase project identity (otherwise null), with no-store. These are nonsecret configured identity fields; health remains liveness, not database/service readiness.",
+      "source_codes": "HEALTH",
+      "qa_focus": "JSON/time, invalid or missing revision/project, staging label, no-store, no secrets or inferred DB health",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:13:57.860Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-01",
+      "module": "Nonfunctional requirements",
+      "priority": "P0",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "Customer-owned data/admin actions shall enforce ownership/authority server-side or in RLS. Checkout/stock/catalog RPCs deny browser execution; catalog routes verify signed admin identity and use service role, with restrictive table/storage write guards in migration. Current inspector checks these contracts. Applied live permissions, remaining review workflow and other role acceptance still require verification.",
+      "source_codes": "ADMINCAT, SCHEMA, SECURITYMIG, CHECKOUTSEC, PURCHASEMIG, ADMINAUTH, SECCHECK",
+      "qa_focus": "Forged identities, public/customer write denial, service-only RPCs, applied migrations, live cross-role checks",
+      "known_gap_ids": "G-04; G-24; G-25",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:13:57.860Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-16",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "A separate opt-in staging runner shall require an explicit HTTPS origin, immutable revision, project/database identity, dedicated accounts, run-owned UUIDs, local migration checksums and reviewed installed-function hashes before writes. Cases report independent Passed/Failed/Blocked outcomes in unique retained directories; missing mail/provider inputs block only dependent cases. Cleanup verifies exact fixture/order ownership and never resets shared data. Local unit checks establish runner guard behavior only; configured execution and remaining runbook coverage are pending.",
+      "source_codes": "INTEGRATION",
+      "qa_focus": "No default production target, mismatched identity/scope denial, independent DB sessions, redacted incremental reports, cleanup failure, explicit external authorization; see runbook coverage limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:18:35.831Z",
+    "reason": "requirement_changed",
+    "changed_fields": [
+      "requirement_and_acceptance"
+    ],
+    "row": {
+      "requirement_id": "PDP-01",
+      "module": "Product cards and details",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Cards/detail shall present name, price, image, optional brand/tag/category and product links; detail uses applicable gallery thumbnails. Cards and galleries use complete-photo contain framing with no forced zoom; demo detail frames are 2:3 portraits and cards retain their 3:4 layout. Responsive sizes cover detail and thumbnail placements. Cards show loading placeholders and retain readable product information with Image unavailable feedback after photo failure. Shared photo-source mapping applies to catalog/detail, saved bags, order/admin previews, assistant cards and Open Graph images. All seven dynamic families enforce category ownership, show route loading and offer Retry product after service errors. Configured lookup has an eight-second whole-operation deadline and never substitutes numeric demo IDs or scans the catalog.",
+      "source_codes": "CARD, DETAIL, DETAILROUTE, PRODUCTMETA, DBCLIENT",
+      "qa_focus": "Exact card destination, seven category families/wrong category, service error/deadline/retry, missing/remote images and photo framing",
+      "known_gap_ids": "G-08",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:18:36.212Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "PDP-01",
+      "module": "Product cards and details",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Cards/detail shall present name, price, image, optional brand/tag/category and product links; detail uses applicable gallery thumbnails. Cards and galleries use complete-photo contain framing with no forced zoom; demo detail frames are 2:3 portraits and cards retain their 3:4 layout. Responsive sizes cover detail and thumbnail placements. Cards show loading placeholders and retain readable product information with Image unavailable feedback after photo failure. Shared photo-source mapping applies to catalog/detail, saved bags, order/admin previews, assistant cards and Open Graph images. All seven dynamic families enforce category ownership, show route loading that reserves at least viewport height to prevent footer displacement, and offer Retry product after service errors. Configured lookup has an eight-second whole-operation deadline and never substitutes numeric demo IDs or scans the catalog.",
+      "source_codes": "CARD, DETAIL, DETAILROUTE, PRODUCTMETA, DBCLIENT",
+      "qa_focus": "Exact card destination, seven category families/wrong category, service error/deadline/retry, missing/remote images and photo framing",
+      "known_gap_ids": "G-08",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:18:36.212Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-06",
+      "module": "Nonfunctional requirements",
+      "priority": "P2",
+      "implementation_state": "T",
+      "requirement_and_acceptance": "Agree measurable performance targets and dataset/network conditions before benchmarking; evaluate initial rendering, campaign-media weight, large catalogs and admin full-dataset reads. No current SLA is supplied.",
+      "source_codes": "HOME, LIST, ADMIN, REGION",
+      "qa_focus": "Representative load, slow network, long lists, image sizes",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:18:36.212Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-17",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Local quality regression shall scan home/collection/product/empty bag/guest checkout/assistant welcome at 320, 390 and 1440 pixels with reduced motion, keyboard focus, overflow and axe WCAG-tagged checks. Review controls have labels/pressed ratings and constrained file input; size guide uses a native modal with Escape/focus restoration. Contrast fixes apply to observed storefront/footer text. Capture candidate screenshots and unthrottled development lab observations separately from field/device/conformance evidence.",
+      "source_codes": "QUALITYLOCAL",
+      "qa_focus": "18 view/width combinations, failed attempts retained, review labels, size-guide keyboard dismissal/restoration, 320px file input, zero axe findings without claiming full WCAG or field CWV",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:23:07.347Z",
+    "reason": "requirement_changed",
+    "changed_fields": [
+      "requirement_and_acceptance"
+    ],
+    "row": {
+      "requirement_id": "NFR-07",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "User-facing claims shall match demo capability; storefront denies fulfillment/support/newsletter delivery and admin order values are labelled demo, excluding cancelled orders; approved-only rating metrics and unsized low stock are corrected. Settings connection label and live restock concurrency verification remain open. Transaction locks require live multi-session verification.",
+      "source_codes": "INFO, FOOTER, DETAIL, CHECKOUTUI, HISTORY, ADMIN, NOTIFY, PURCHASEMIG, ADMINCAT",
+      "qa_focus": "Demo copy, metric definitions, settings label, live permissions/concurrency, retained limits",
+      "known_gap_ids": "G-24",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:23:07.701Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "CART-01",
+      "module": "Cart",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Add shall require a current customer session; a visitor receives an account prompt without addition. CartContext returns whether an addition was accepted, rejects an optional expected-account mismatch and invalid/overflowing quantities, and opens the drawer only on success. The interrupted action is not automatically replayed after login.",
+      "source_codes": "CART, NAV, ASSIST",
+      "qa_focus": "Guest/customer, stale account, accepted/refused outcome, quantity overflow, post-login retry",
+      "known_gap_ids": "G-10",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:23:07.701Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "SET-01",
+      "module": "Analytics and settings",
+      "priority": "P2",
+      "implementation_state": "D",
+      "requirement_and_acceptance": "Settings shall show a read-only identity/catalog summary and status of the latest protected catalog request: checking, succeeded or unavailable with dashboard retry guidance. This is not a database-wide health probe; no configuration save or feature toggles exist.",
+      "source_codes": "ADMIN",
+      "qa_focus": "[Bounded admin reads](../src/lib/adminRead.ts), Successful/failed/loading protected request, honest read-only/status copy",
+      "known_gap_ids": "G-21",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:23:07.701Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-01",
+      "module": "Content and operational utilities",
+      "priority": "P2",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "GET health shall return status ok/time plus a validated 40-character APP_REVISION or Vercel commit (otherwise null), bounded environment label and configured public Supabase project identity (otherwise null), with no-store. These are nonsecret configured identity fields; health remains liveness, not database/service readiness.",
+      "source_codes": "HEALTH",
+      "qa_focus": "JSON/time, invalid or missing revision/project, staging label, no-store, no secrets or inferred DB health",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:23:07.701Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-07",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "User-facing claims shall match demo capability; storefront denies fulfillment/support/newsletter delivery and admin order values are labelled demo, excluding cancelled orders; approved-only rating metrics and unsized low stock are corrected. Settings remains a read-only summary rather than a complete connectivity probe; live restock concurrency verification remains open. Transaction locks require live multi-session verification.",
+      "source_codes": "INFO, FOOTER, DETAIL, CHECKOUTUI, HISTORY, ADMIN, NOTIFY, PURCHASEMIG, ADMINCAT",
+      "qa_focus": "Demo copy, metric definitions, settings label, live permissions/concurrency, retained limits",
+      "known_gap_ids": "G-24",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:23:07.701Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-16",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "A separate opt-in staging runner shall require an explicit HTTPS origin, immutable revision, project/database identity, dedicated accounts, run-owned UUIDs, local migration checksums and reviewed installed-function hashes before writes. Cases report independent Passed/Failed/Blocked outcomes in unique retained directories; missing mail/provider inputs block only dependent cases. Cleanup verifies exact fixture/order ownership and never resets shared data. Local unit checks establish runner guard behavior only; configured execution and remaining runbook coverage are pending.",
+      "source_codes": "INTEGRATION",
+      "qa_focus": "No default production target, mismatched identity/scope denial, independent DB sessions, redacted incremental reports, cleanup failure, explicit external authorization; see runbook coverage limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:23:07.701Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-17",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Local quality regression shall scan home/collection/product/empty bag/guest checkout/assistant welcome at 320, 390 and 1440 pixels with reduced motion, keyboard focus, overflow and axe WCAG-tagged checks. Review controls have labels/pressed ratings and constrained file input; size guide uses a native modal with Escape/focus restoration. Contrast fixes apply to observed storefront/footer text. Capture candidate screenshots and unthrottled development lab observations separately from field/device/conformance evidence.",
+      "source_codes": "QUALITYLOCAL",
+      "qa_focus": "18 view/width combinations, failed attempts retained, review labels, size-guide keyboard dismissal/restoration, 320px file input, zero axe findings without claiming full WCAG or field CWV",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:24:25.651Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-16",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "A separate opt-in staging runner shall require an explicit HTTPS origin, immutable revision, project/database identity, dedicated accounts, run-owned UUIDs, local migration checksums and reviewed installed-function hashes before writes. Cases report independent Passed/Failed/Blocked outcomes in unique retained directories; missing mail/provider inputs block only dependent cases. Cleanup verifies exact fixture/order ownership and never resets shared data. Local unit checks establish runner guard behavior only; configured execution and remaining runbook coverage are pending.",
+      "source_codes": "INTEGRATION",
+      "qa_focus": "No default production target, mismatched identity/scope denial, independent DB sessions, redacted incremental reports, cleanup failure, explicit external authorization; see runbook coverage limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-11-30T13:24:25.651Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-17",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Local quality regression shall scan home/collection/product/empty bag/guest checkout/assistant welcome at 320, 390 and 1440 pixels with reduced motion, keyboard focus, overflow and axe WCAG-tagged checks. Review controls have labels/pressed ratings and constrained file input; size guide uses a native modal with Escape/focus restoration. Contrast fixes apply to observed storefront/footer text. Capture candidate screenshots and unthrottled development lab observations separately from field/device/conformance evidence.",
+      "source_codes": "QUALITYLOCAL",
+      "qa_focus": "18 view/width combinations, failed attempts retained, review labels, size-guide keyboard dismissal/restoration, 320px file input, zero axe findings without claiming full WCAG or field CWV",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T12:05:42.645Z",
+    "reason": "requirement_changed",
+    "changed_fields": [
+      "requirement_and_acceptance",
+      "source_codes",
+      "qa_focus"
+    ],
+    "row": {
+      "requirement_id": "OPS-16",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "A separate opt-in staging runner shall require an explicit HTTPS origin, immutable revision, project/database identity, dedicated accounts, run-owned UUIDs, local migration checksums and reviewed installed-function hashes before writes. Cases report independent Passed/Failed/Blocked outcomes in unique retained directories; missing mail/provider inputs block only dependent cases. Cleanup verifies exact fixture/order ownership and never resets shared data. Local unit checks establish runner guard behavior only; configured execution and remaining runbook coverage are pending.",
+      "source_codes": "INTEGRATION",
+      "qa_focus": "No default production target, mismatched identity/scope denial, independent DB sessions, redacted incremental reports, cleanup failure, explicit external authorization; see runbook coverage limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T12:05:43.105Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "CHK-09",
+      "module": "Demo checkout",
+      "priority": "P0",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Purchase safeguards transaction shall enforce configured size and color: sized products require a listed size; unsized products reject size; non-demo products with color options require a listed color; demo-photo/no-color products reject color. A UUID Idempotency-Key is required. The same customer/key/normalized payload returns the original order and total before stock checks; changed payload returns 409 without writes. Different customers cannot replay each other's order. Applied/live behavior remains unverified (G-08, G-14).",
+      "source_codes": "CHECKOUT, PURCHASEMIG, PURCHASETEST",
+      "qa_focus": "Missing/invented option, absent/malformed key, exact replay after depletion, changed items/address/payment, cross-customer keys",
+      "known_gap_ids": "G-08; G-14",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T12:05:43.105Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "CHK-10",
+      "module": "Demo checkout",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Browser checkout shall retain a random attempt UUID and SHA-256 digest of customer/items/address/method under zeouf-checkout-attempt in sessionStorage, storing no raw contact fields there. Same details after a lost response/reload reuse the key; changed fingerprint generates a new key. Success removes it; unavailable storage permits in-memory retry only. Reload requires re-entering the same form details, and a new tab/session is not a guaranteed replay.",
+      "source_codes": "CHECKOUTUI, UITEST",
+      "qa_focus": "Both methods, lost response/reload, unchanged/changed details, account switch, blocked storage, success cleanup, no raw contact storage",
+      "known_gap_ids": "G-14",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T12:05:43.105Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "RST-06",
+      "module": "Restock alerts",
+      "priority": "P0",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Delivery shall persist the exact first payload and use stable restock/request-ID provider idempotency. Transient failures retry with 60-second exponential backoff capped at one hour; leases recover crashes and missing acknowledgements. Permanent provider errors and attempts older than 23 hours park for operator reconciliation before Resend's 24-hour deduplication expires. Signed-admin processing or a bearer-protected scheduler POST drains ten due alerts per call; no live scheduler is provisioned by application code. A valid separate RESTOCK_CRON_SECRET of at least 32 characters is required. Provider acceptance is not proof of inbox delivery.",
+      "source_codes": "RESTOCKFLOW, NOTIFY, ADMIN",
+      "qa_focus": "Fake timeout/429/5xx/permanent error, frozen payload, duplicate key, failed acknowledgement, expired retry window, scheduler auth, disabled config and staging delivery",
+      "known_gap_ids": "G-12",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T12:05:43.105Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-09",
+      "module": "Content and operational utilities",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Read-only npm run security:check-db with explicit DATABASE_URL shall inspect review/order/limiter RLS/grants plus current five-argument checkout, stock/catalog service-only RPCs, removed legacy RPC, private attempts, browser catalog write denial, product-image bucket/guards and legacy invalid price/stock rows. Shared catalog-inspector queries are exercised in isolated PostgreSQL, including a permission regression. Full applied Supabase verification remains pending; G-25 history is retained.",
+      "source_codes": "SECCHECK, SECURITYMIG, CHECKOUTSEC, PURCHASEMIG, ADMINCAT",
+      "qa_focus": "Missing URL/migrations, current signatures, private attempts, table/column grants, storage guards, legacy invalid rows, no writes",
+      "known_gap_ids": "G-25",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T12:05:43.105Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-16",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "A separate opt-in staging runner shall require an explicit HTTPS origin, immutable revision, project/database identity, dedicated accounts, run-owned UUIDs, local migration checksums and reviewed installed-function hashes before writes. Cases report independent Passed/Failed/Blocked outcomes in unique retained directories; missing mail/provider inputs block only dependent cases. Cleanup verifies exact fixture/order ownership and never resets shared data. Direct SQL checkout shall use the current user/items/address/payment/attempt-key signature; isolated migration tests verify persisted snapshots and account-scoped replay through the same helper. Local checks establish guard/SQL contract behavior only; configured execution and remaining runbook coverage are pending.",
+      "source_codes": "INTEGRATION, PURCHASEMIG",
+      "qa_focus": "No default production target, mismatched identity/scope denial, current checkout SQL signature and per-account replay, independent DB sessions, redacted incremental reports, cleanup failure, explicit external authorization; see runbook coverage limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T12:07:08.822Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "RST-06",
+      "module": "Restock alerts",
+      "priority": "P0",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Delivery shall persist the exact first payload and use stable restock/request-ID provider idempotency. Transient failures retry with 60-second exponential backoff capped at one hour; leases recover crashes and missing acknowledgements. Permanent provider errors and attempts older than 23 hours park for operator reconciliation before Resend's 24-hour deduplication expires. Signed-admin processing or a bearer-protected scheduler POST drains ten due alerts per call; no live scheduler is provisioned by application code. A valid separate RESTOCK_CRON_SECRET of at least 32 characters is required. Provider acceptance is not proof of inbox delivery.",
+      "source_codes": "RESTOCKFLOW, NOTIFY, ADMIN",
+      "qa_focus": "Fake timeout/429/5xx/permanent error, frozen payload, duplicate key, failed acknowledgement, expired retry window, scheduler auth, disabled config and staging delivery",
+      "known_gap_ids": "G-12",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T12:07:08.822Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-13",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Pull-request CI shall run documentation tooling/review, TypeScript, ESLint, SQL purchase/restock, product photos, storefront/catalog/assistant regressions and production build. Browser suites run sequentially per checkout, use fictional services without secrets and retain failure artifacts. Jobs have bounded timeouts; Node 24 is the supported CI runtime.",
+      "source_codes": "VONE",
+      "qa_focus": "Deliberate suite failure fails CI, isolated fixture configuration, artifacts, timeout, build and checks; remote status recorded only when observed",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T12:07:08.822Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-16",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "A separate opt-in staging runner shall require an explicit HTTPS origin, immutable revision, project/database identity, dedicated accounts, run-owned UUIDs, local migration checksums and reviewed installed-function hashes before writes. Cases report independent Passed/Failed/Blocked outcomes in unique retained directories; missing mail/provider inputs block only dependent cases. Cleanup verifies exact fixture/order ownership and never resets shared data. Direct SQL checkout shall use the current user/items/address/payment/attempt-key signature; isolated migration tests verify persisted snapshots and account-scoped replay through the same helper. Local checks establish guard/SQL contract behavior only; configured execution and remaining runbook coverage are pending.",
+      "source_codes": "INTEGRATION, PURCHASEMIG",
+      "qa_focus": "No default production target, mismatched identity/scope denial, current checkout SQL signature and per-account replay, independent DB sessions, redacted incremental reports, cleanup failure, explicit external authorization; see runbook coverage limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T12:07:08.822Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-17",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Local quality regression shall scan home/collection/product/empty bag/guest checkout/assistant welcome at 320, 390 and 1440 pixels with reduced motion, keyboard focus, overflow and axe WCAG-tagged checks. Review controls have labels/pressed ratings and constrained file input; size guide uses a native modal with Escape/focus restoration. Contrast fixes apply to observed storefront/footer text. Capture candidate screenshots and unthrottled development lab observations separately from field/device/conformance evidence.",
+      "source_codes": "QUALITYLOCAL",
+      "qa_focus": "18 view/width combinations, failed attempts retained, review labels, size-guide keyboard dismissal/restoration, 320px file input, zero axe findings without claiming full WCAG or field CWV",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
   }
 ]

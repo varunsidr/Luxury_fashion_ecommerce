@@ -32,12 +32,12 @@ Public URLs use English category names. Legacy App Router directory names are ma
 
 ## Browser state and catalog reads
 
-- [CartContext](src/context/CartContext.tsx) and [cartStorage](src/lib/cartStorage.ts) restore validated `els-cart` lines and provide recovery feedback. Adding requires a customer session. The bag remains browser-wide across account changes; the `cart_items` table is not used for storefront persistence (G-10).
+- [CartContext](src/context/CartContext.tsx) and [cartStorage](src/lib/cartStorage.ts) restore validated lines under account-scoped `els-cart:encoded-user-ID` keys and provide recovery feedback. Adding requires a customer session. Sign-out clears the visible bag; switching accounts restores only the selected account's browser bag. Unowned legacy bags are removed with feedback. The `cart_items` table is not used; cross-device synchronization is outside v1 (G-10).
 - [FavoritesContext](src/context/FavoritesContext.tsx) uses account-owned Supabase favorites. [AuthPromptContext](src/context/AuthPromptContext.tsx) opens the login prompt for gated actions.
 - [CurrencyContext](src/context/CurrencyContext.tsx) uses `/api/storefront/region` for INR/USD display context. US display uses an INR-to-USD rate; failures fall back to INR. Display amounts round to whole units; catalog, proposal and order values remain INR.
 - Checkout retains an attempt UUID and payload digest in same-tab sessionStorage for retry/reload recovery. The stored digest does not contain raw contact fields; the shopper must re-enter the same details after reload.
 - Assistant conversations, ordered product references, comparison selections, proposals and confirmation flags live only in widget memory. Reset/account changes clear them; closing and reopening the panel preserves the conversation.
-- Product detail server lookup and its known navigation limits are described in [the product-navigation investigation](docs/PRODUCT_NAVIGATION_INVESTIGATION.md). The assistant's request deadlines do not add a deadline or loading boundary to those product routes.
+- Product detail server lookup uses an eight-second whole-operation deadline and category ownership checks in all seven families, with route loading/error/retry boundaries. [The product-navigation investigation](docs/PRODUCT_NAVIGATION_INVESTIGATION.md) retains historical observations; configured deployed navigation remains separate acceptance.
 
 ## Shopping assistant
 
@@ -181,3 +181,7 @@ The [BRD gaps](docs/BRD.md#12-known-gaps-and-business-decisions) remain authorit
 - Account ownership of the browser bag, historical review names/public files/orphan cleanup, notification eligibility, changed-inventory cancellation reconciliation and real recovery email/redirect completion remain open. Source now provides stored replies, forward lifecycle/one-time cancellation restoration and a verified-session recovery screen.
 - Native phone keyboards, full browser/screen-reader/contrast coverage and agreed performance targets remain separate from scoped Chromium presentation tests.
 - Recommendation caching, model intent/ordinal/currency tool choice and provider retention require their own checks. Successful public-chat browsing smoke does not establish private mutation acceptance.
+
+## V1 admin module boundaries
+
+AdminApp now composes the sidebar and domain views in src/components/admin: Dashboard, Products/ProductForm, Inventory, Orders, Customers, Analytics, Reviews and Settings. useAdminController retains the shared authentication, navigation, form state, request generations/deadlines and mutation/retry orchestration. The moderation domain continues to use AdminReviewQueue. This bounded extraction preserves in-progress state and API contracts; it introduces no global state dependency.

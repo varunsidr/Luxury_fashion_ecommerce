@@ -1,3 +1,4 @@
+import { observeResponse } from "@/lib/diagnostics";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { adminCatalogDeps } from "./adminCatalog";
@@ -18,6 +19,10 @@ export interface AdminReviewDeps {
 }
 
 export async function handleAdminReviews(request: Request, id: string | null, deps = adminReviewDeps, override?: "PUT" | "DELETE"): Promise<Response> {
+  return observeResponse("admin.review", () => reviews(request, id, deps, override));
+}
+
+async function reviews(request: Request, id: string | null, deps: typeof adminReviewDeps, override?: "PUT" | "DELETE"): Promise<Response> {
   const adminId = deps.authorize(request);
   if (!adminId) return json({ error: "Unauthorized." }, 401);
   const method = override ?? request.method;

@@ -18,29 +18,15 @@ Orders and payments are simulated: no payment is charged and no order is shipped
 
 ## Screenshots
 
-Historical storefront/admin captures from 4 October 2026 at 1440px desktop width, using the local fallback catalog and INR prices. They predate the current assistant refresh. The hero uses its reduced-motion poster; the dashboard uses local catalog data and an empty order fixture. These previews do not demonstrate live database operations.
+Current candidate captures from 30 November 2026. Local Chromium, illustrative fallback catalog, guest states and reduced-motion hero; these do not demonstrate live authentication, database writes, email or provider answers. The assistant capture shows its current welcome interface. Earlier captures remain in screenshots/ as historical artifacts.
 
-### Storefront — Home Page
-![Home Page](screenshots/home.png)
+![Current desktop homepage](screenshots/v1/home-desktop.png)
 
-<details>
-<summary>View the complete homepage</summary>
+| Mobile product | Mobile assistant |
+|---|---|
+| ![Product at 390px](screenshots/v1/product-mobile.png) | ![Assistant at 390px](screenshots/v1/assistant-mobile.png) |
 
-![Complete homepage with collection panels and all editorial images loaded](screenshots/home-full.png)
-
-</details>
-
-### Storefront — Category Page (Women's)
-![Women's Category](screenshots/kadin.png)
-
-### Storefront — Perfume Category
-![Perfume Category](screenshots/parfum.png)
-
-### Admin Panel — Login
-![Admin Login](screenshots/admin-login.png)
-
-### Admin Panel — Dashboard
-![Admin Dashboard](screenshots/admin-dashboard.png)
+[Current collection](screenshots/v1/collection-desktop.png) ? [Desktop assistant](screenshots/v1/assistant-desktop.png)
 
 ### New demo catalog photography
 
@@ -96,7 +82,7 @@ zeouf is split into **two distinct sections**:
 - Category-based product listing: **Women, Men, Perfume, Shoes, Accessories, Bags, Makeup**
 - Dynamic subcategories (e.g. `/women/dress`, `/men/suits`)
 - Case-insensitive product name/category substring search
-- Signed-in add to bag, with validated localStorage restoration and recovery feedback; the cart is shared across accounts in the same browser
+- Signed-in add to bag, with validated localStorage restoration and recovery feedback; bags use account-scoped browser storage, clear visibly on sign-out and do not synchronize across devices
 - Favorites / wishlist (synced with Supabase for signed-in users)
 - Product detail page with size selection, image gallery, "Complete Your Look" cross-sell, and reviews
 - Color swatches for products with verified color-specific photography
@@ -201,8 +187,9 @@ Apply these SQL files in order in a dedicated Supabase demo project:
 8. [supabase_admin_catalog_migration.sql](supabase_admin_catalog_migration.sql) - protected catalog save RPC, atomic size-row synchronization, future-write price/stock checks, and restrictive browser catalog/product-image write guards. Apply after purchase safeguards in isolated staging, then deploy the matching admin app. Product images use a public 2 MiB JPEG/PNG/WebP bucket; uploads require a verified server admin session. Existing invalid rows are retained for explicit repair.
 9. [supabase_order_lifecycle_migration.sql](supabase_order_lifecycle_migration.sql) — service-only forward status transitions and transactional one-time pre-shipment cancellation stock restoration. Historical cancellations are unchanged; changed size configurations require reconciliation.
 10. [supabase_review_workflow_migration.sql](supabase_review_workflow_migration.sql) — stored display names/replies and reply-length checks, retaining denied browser review writes. Existing missing author names cannot be reconstructed.
+11. [supabase_restock_delivery_migration.sql](supabase_restock_delivery_migration.sql) — service-only subscription, eligibility triggers, leased claims, durable retry payloads and delivery completion. Apply after order lifecycle/review workflow before testing restock subscriptions or workers.
 
-Apply steps 9–10 before deploying the corresponding order/review code. Configure Supabase Auth's redirect allowlist for `/reset-password` on each intended origin, then verify real reset-email completion. Local fixture tests do not apply these migrations to your hosted database.
+Apply steps 9–11 before deploying the corresponding order/review/restock code. Configure Supabase Auth's redirect allowlist for `/reset-password` on each intended origin, then verify real reset-email completion. Local fixture tests do not apply these migrations to your hosted database. Follow the [staging setup checklist](docs/INTEGRATION_TESTING.md#staging-setup-checklist) to prepare the isolated acceptance environment.
 
 The read-only `npm run security:check-db` inspector now recognizes the five-argument checkout RPC, stock/catalog RPCs and private checkout attempts; it checks browser catalog writes, product-image guards and legacy invalid product values. Configure DATABASE_URL explicitly for an isolated staging database after all migrations. The catalog queries have isolated PostgreSQL regression coverage, but no full live Supabase inspector run or multi-session stock/replay test has been performed. Earlier checker results are historical (BRD G-25).
 
@@ -228,7 +215,7 @@ If users were created before the profile trigger was installed, run
 
 ### Requirements
 
-- Node.js 20.9+ (required by Next.js 16)
+- Node.js 24 LTS (the tested CI/runtime line; Next.js 16.4.5)
 - npm
 - A [Supabase](https://supabase.com) project for authentication and database-backed features; fallback browsing works without one
 
@@ -559,3 +546,13 @@ Product pages and metadata enforce the category family, share an eight-second se
 Catalog seeds now require current migrations and use one transaction; `seed:postgres` retains its localhost default but no longer truncates customer data. `seed:admin-data` requires `DATABASE_URL` alongside matching Supabase settings, retains stock, rejects unrelated fixed IDs and commits application fixtures together. A newly provisioned demo Auth user may remain if the SQL fixture transaction fails. No hosted seed or migration runs during build. Standalone `seed:orders` remains a sample-data generator and now rolls back partial orders/lines.
 
 For deployed verification and remaining real-service prerequisites, use [docs/LIVE_ACCEPTANCE.md](docs/LIVE_ACCEPTANCE.md). Local checks do not certify production migrations, scheduler/email delivery, real-model quality or independent database-session races.
+
+## V1 engineering and verification
+
+Start with Node 24, `npm ci`, the configuration template, then `npm run dev`. Missing public Supabase settings allow identified demo browsing; they do not enable customer accounts or checkout. Before production-mode preview, configure the server role, named admin hashes, separate session/limiter secrets and current migrations. `APP_REVISION` (or Vercel commit metadata) identifies the candidate; `APP_ENVIRONMENT=staging` is required for configured staging acceptance. Health is liveness only.
+
+Indexing is disabled by default. Only the intended canonical production origin should set `SITE_INDEXING=enabled`; Vercel previews remain noindex. Public English canonicals, robots and the bounded real-catalog sitemap share `NEXT_PUBLIC_SITE_URL`. Failed/unconfigured catalog reads never substitute demo products into the sitemap. Product JSON-LD describes a demo and contains no commercial offers or invented ratings.
+
+CI runs documentation/review checks, local harness guard tests, TypeScript/lint, SQL purchase/restock regressions, photo integrity, sequential storefront/catalog/assistant/quality suites and a production build. `npm run test:quality` covers local keyboard/axe/overflow and development lab observations; these do not establish field performance, all-device support or full WCAG conformance. `npm run test:integration:harness` validates staging safety gates without services. Real staging execution uses the separate opt-in runner and explicit reviewed scope; no hosted writes or email run as part of ordinary CI.
+
+See the [architecture](architecture.md), [engineering case study](docs/ENGINEERING_CASE_STUDY.md), [operations guide](docs/OPERATIONS.md), [staging integration guide](docs/INTEGRATION_TESTING.md), [release report](docs/V1_RELEASE_REPORT.md) and [remaining completion checklist](docs/V1_COMPLETION_PLAN.md). Payments and fulfillment remain simulated; cross-device carts and payment-provider integration are deferred.

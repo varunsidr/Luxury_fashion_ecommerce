@@ -53,7 +53,7 @@ BEGIN
   SELECT * INTO v_attempt FROM public.checkout_attempts WHERE user_id = p_user_id AND attempt_key = p_idempotency_key;
   IF FOUND THEN
     IF v_attempt.payload <> v_payload THEN RAISE EXCEPTION 'IDEMPOTENCY_CONFLICT'; END IF;
-    RETURN jsonb_build_object('order_id', v_attempt.order_id, 'total', v_attempt.total);
+    RETURN jsonb_build_object('order_id', v_attempt.order_id, 'total', v_attempt.total, 'replayed', true);
   END IF;
   -- Shared product locks in UUID order avoid crossed multi-product checkout deadlocks.
   -- Stock edits below lock the product before its size rows as well.
@@ -97,7 +97,7 @@ BEGIN
   UPDATE public.orders SET total = v_total WHERE id = v_order_id;
   INSERT INTO public.checkout_attempts(user_id, attempt_key, payload, order_id, total)
     VALUES(p_user_id, p_idempotency_key, v_payload, v_order_id, v_total);
-  RETURN jsonb_build_object('order_id', v_order_id, 'total', v_total);
+  RETURN jsonb_build_object('order_id', v_order_id, 'total', v_total, 'replayed', false);
 END;
 $$;
 REVOKE ALL ON FUNCTION public.create_checkout_order(UUID, JSONB, JSONB, TEXT, UUID) FROM PUBLIC, anon, authenticated;

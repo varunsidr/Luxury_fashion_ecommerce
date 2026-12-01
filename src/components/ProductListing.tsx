@@ -240,7 +240,7 @@ export default function ProductListing({ mainCategory, subCategory, subCategoryS
       <div className="px-6 md:px-10 lg:px-16 mb-12">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col gap-2 mb-4">
-             <div className="flex items-center gap-2 text-[10px] tracking-[0.35em] text-neutral-400 uppercase">
+             <div className="flex items-center gap-2 text-[10px] tracking-[0.35em] text-neutral-600 uppercase">
                 <Link href="/" className="hover:text-black transition-colors font-medium">Home</Link>
                 <ChevronRight size={10} strokeWidth={3} />
                 {subCategorySlug ? (
@@ -260,13 +260,13 @@ export default function ProductListing({ mainCategory, subCategory, subCategoryS
                   <h1 className="text-[24px] md:text-[36px] font-light font-playfair tracking-[0.04em] text-neutral-900 mt-2">
                 {displayTitleText}
               </h1>
-              <p className="text-[12px] text-neutral-400 mt-1">
+              <p className="text-[12px] text-neutral-600 mt-1">
                 {loading ? "Loading..." : `Showing ${visibleProducts.length} of ${sortedProducts.length} products`}
               </p>
             </div>
 
             <div className="flex items-center gap-2">
-              <label htmlFor="product-sort" className="text-[11px] tracking-[0.15em] text-neutral-400 uppercase hidden sm:block">Sort</label>
+              <label htmlFor="product-sort" className="text-[11px] tracking-[0.15em] text-neutral-600 uppercase hidden sm:block">Sort</label>
               <select
                 id="product-sort"
                 aria-label="Sort products"
@@ -289,10 +289,10 @@ export default function ProductListing({ mainCategory, subCategory, subCategoryS
               {(brand || size || minPrice || maxPrice || inStockOnly) && <button type="button" onClick={() => { setBrand(""); setSize(""); setMinPrice(""); setMaxPrice(""); setInStockOnly(false); }} className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.15em] text-neutral-500 transition hover:text-neutral-900"><X size={12} /> Clear all</button>}
             </div>
             <div className="flex flex-wrap items-end gap-x-7 gap-y-4">
-              {brandOptions.length > 0 && <label className="flex min-w-[155px] flex-col gap-1.5 text-[9px] font-medium uppercase tracking-[0.18em] text-neutral-400">Brand<select aria-label="Filter by brand" value={brand} onChange={(e) => setBrand(e.target.value)} className="h-9 min-w-0 border-b border-neutral-300 bg-transparent pr-6 text-[12px] normal-case tracking-normal text-neutral-800 outline-none transition focus:border-neutral-900"><option value="">All brands</option>{brandOptions.map((b) => <option key={b}>{b}</option>)}</select></label>}
-              {sizeOptions.length > 0 && <label className="flex min-w-[110px] flex-col gap-1.5 text-[9px] font-medium uppercase tracking-[0.18em] text-neutral-400">Size<select aria-label="Filter by size" value={size} onChange={(e) => setSize(e.target.value)} className="h-9 min-w-0 border-b border-neutral-300 bg-transparent pr-6 text-[12px] normal-case tracking-normal text-neutral-800 outline-none transition focus:border-neutral-900"><option value="">All sizes</option>{sizeOptions.map((s) => <option key={s}>{s}</option>)}</select></label>}
+              {brandOptions.length > 0 && <label className="flex min-w-[155px] flex-col gap-1.5 text-[9px] font-medium uppercase tracking-[0.18em] text-neutral-600">Brand<select aria-label="Filter by brand" value={brand} onChange={(e) => setBrand(e.target.value)} className="h-9 min-w-0 border-b border-neutral-300 bg-transparent pr-6 text-[12px] normal-case tracking-normal text-neutral-800 outline-none transition focus:border-neutral-900"><option value="">All brands</option>{brandOptions.map((b) => <option key={b}>{b}</option>)}</select></label>}
+              {sizeOptions.length > 0 && <label className="flex min-w-[110px] flex-col gap-1.5 text-[9px] font-medium uppercase tracking-[0.18em] text-neutral-600">Size<select aria-label="Filter by size" value={size} onChange={(e) => setSize(e.target.value)} className="h-9 min-w-0 border-b border-neutral-300 bg-transparent pr-6 text-[12px] normal-case tracking-normal text-neutral-800 outline-none transition focus:border-neutral-900"><option value="">All sizes</option>{sizeOptions.map((s) => <option key={s}>{s}</option>)}</select></label>}
               <fieldset className="basis-full min-w-0 flex-1 pt-1 md:basis-auto md:min-w-[320px] md:max-w-[480px]">
-                <legend className="text-[9px] font-medium uppercase tracking-[0.18em] text-neutral-400">Price range · {currency}</legend>
+                <legend className="text-[9px] font-medium uppercase tracking-[0.18em] text-neutral-600">Price range · {currency}</legend>
                 <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
                   <span className="text-[11px] tabular-nums text-neutral-700">{formatDisplayPrice(selectedMin)} – {formatDisplayPrice(selectedMax)}</span>
                 </div>
@@ -323,7 +323,7 @@ export default function ProductListing({ mainCategory, subCategory, subCategoryS
           {loading ? (
             <div className="flex flex-col items-center justify-center py-32 gap-6" data-testid="product-listing-loading">
               <Loader2 className="animate-spin text-neutral-200" size={48} />
-              <p role="status" className="text-[9px] tracking-[0.4em] text-neutral-400 uppercase font-light">Loading collection…</p>
+              <p role="status" className="text-[9px] tracking-[0.4em] text-neutral-600 uppercase font-light">Loading collection…</p>
             </div>
           ) : sortedProducts.length > 0 ? (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-12 animate-in fade-in slide-in-from-bottom-2 duration-1000" data-testid="product-listing-grid">
@@ -334,7 +334,7 @@ export default function ProductListing({ mainCategory, subCategory, subCategoryS
           ) : (
             <div className="text-center py-32 border border-dashed border-neutral-100 rounded-lg" data-testid="product-listing-empty">
               <p className="text-neutral-700 font-playfair text-xl">{products.length === 0 ? "The collection is on its way." : "No pieces match these filters."}</p>
-              <p className="mt-2 text-sm text-neutral-400">{products.length === 0 ? "Please check back soon." : "Try adjusting your selection to see more of the collection."}</p>
+              <p className="mt-2 text-sm text-neutral-600">{products.length === 0 ? "Please check back soon." : "Try adjusting your selection to see more of the collection."}</p>
               {products.length > 0 && <button type="button" onClick={() => { setBrand(""); setSize(""); setMinPrice(""); setMaxPrice(""); setInStockOnly(false); }} className="mt-5 border-b border-neutral-500 pb-1 text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-700 transition hover:border-neutral-900 hover:text-neutral-900">Clear filters</button>}
             </div>
           )}

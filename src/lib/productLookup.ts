@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Product } from "@/lib/productTypes";
 import { productBelongsToRoute } from "@/lib/categories";
+import { beginDiagnostic } from "@/lib/diagnostics";
 
 export async function lookupProduct(value: string, category: string | undefined, deps: {
   configured: boolean;
@@ -23,6 +24,7 @@ export async function lookupProduct(value: string, category: string | undefined,
       reject(new Error("Product lookup timed out. Please retry."));
     }, deps.timeoutMs ?? 8_000);
   });
+  const diagnostic = beginDiagnostic("catalog.lookup");
   try {
     return await Promise.race([deadline, (async () => {
       const field = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(normalized) ? "id" : "slug";
@@ -34,6 +36,9 @@ export async function lookupProduct(value: string, category: string | undefined,
       }
       return accept(data as Product | null);
     })()]);
+  } catch (error) {
+    diagnostic.finish(controller.signal.aborted ? "deadline" : "failed");
+    throw error;
   } finally {
     clearTimeout(timer);
   }

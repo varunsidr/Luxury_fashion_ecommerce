@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  devIndicators: process.env.ISOLATED_BROWSER_TESTS === "1" ? false : undefined,
   distDir: process.env.ISOLATED_BROWSER_TESTS === "1" ? ".next-browser-tests" : ".next",
   turbopack: { root: process.cwd() },
   // Fixture servers vary public configuration between suites. Compile fresh so
@@ -15,6 +16,12 @@ const nextConfig: NextConfig = {
         hostname: "xiunlqsyghlmiedespim.supabase.co",
       },
     ],
+  },
+  async headers() {
+    const paths = process.env.SITE_INDEXING !== "enabled" || process.env.VERCEL_ENV === "preview"
+      ? ["/:path*"]
+      : ["/admin/:path*", "/api/:path*", "/checkout", "/orders", "/favorites", "/favorilerim", "/search", "/arama", "/reset-password"];
+    return paths.map(source => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }));
   },
   async redirects() {
     return [

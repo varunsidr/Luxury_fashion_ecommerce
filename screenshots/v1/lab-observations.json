@@ -1,0 +1,219 @@
+{
+  "methodology": "Unthrottled local development server, mixed cold/warm compilation, Chromium, reduced motion, fallback catalog and guest states. One observation per view/width; not field CWV percentiles, production benchmark or INP evidence.",
+  "reviewedSourceDigest": "ba8ce29a4a737eecc2f1a9b75aaafea505931de9b0c28791572eef1b61e0542e",
+  "cases": [
+    {
+      "case": "quality-assistant-at-1440p-8d144-ow-axe-and-lab-observations",
+      "width": 1440,
+      "lcp": 252,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-assistant-at-320px-b4206-ow-axe-and-lab-observations",
+      "width": 320,
+      "lcp": 272,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-assistant-at-390px-6e322-ow-axe-and-lab-observations",
+      "width": 390,
+      "lcp": 212,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-bag-at-1440px-keyb-0e34c-ow-axe-and-lab-observations",
+      "width": 1440,
+      "lcp": 288,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-bag-at-320px-keybo-663b7-ow-axe-and-lab-observations",
+      "width": 320,
+      "lcp": 208,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-bag-at-390px-keybo-e0390-ow-axe-and-lab-observations",
+      "width": 390,
+      "lcp": 220,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-checkout-at-1440px-f8a89-ow-axe-and-lab-observations",
+      "width": 1440,
+      "lcp": 472,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": []
+    },
+    {
+      "case": "quality-checkout-at-320px--1b264-ow-axe-and-lab-observations",
+      "width": 320,
+      "lcp": 180,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": []
+    },
+    {
+      "case": "quality-checkout-at-390px--73e1a-ow-axe-and-lab-observations",
+      "width": 390,
+      "lcp": 184,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": []
+    },
+    {
+      "case": "quality-collection-at-1440-9393d-ow-axe-and-lab-observations",
+      "width": 1440,
+      "lcp": 736,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-collection-at-320p-79035-ow-axe-and-lab-observations",
+      "width": 320,
+      "lcp": 188,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-collection-at-390p-ff905-ow-axe-and-lab-observations",
+      "width": 390,
+      "lcp": 184,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-home-at-1440px-key-a462f-ow-axe-and-lab-observations",
+      "width": 1440,
+      "lcp": 2768,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-home-at-320px-keyb-de7e4-ow-axe-and-lab-observations",
+      "width": 320,
+      "lcp": 220,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-home-at-390px-keyb-deac5-ow-axe-and-lab-observations",
+      "width": 390,
+      "lcp": 192,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-product-at-1440px--10e83-ow-axe-and-lab-observations",
+      "width": 1440,
+      "lcp": 1056,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-product-at-320px-k-bd91d-ow-axe-and-lab-observations",
+      "width": 320,
+      "lcp": 496,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "case": "quality-product-at-390px-k-629d6-ow-axe-and-lab-observations",
+      "width": 390,
+      "lcp": 236,
+      "cls": 0,
+      "shifts": [],
+      "overflow": 0,
+      "violations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    }
+  ]
+}

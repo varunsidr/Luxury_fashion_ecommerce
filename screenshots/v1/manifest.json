@@ -1,0 +1,47 @@
+{
+  "scope": "Local Chromium fallback catalog/guest/reduced-motion; no live auth, provider, database write or mail evidence.",
+  "baseCommit": "4c4b7975f27a88a51c4d7121a69ea7424d9ab22d",
+  "reviewedSourceDigest": "ba8ce29a4a737eecc2f1a9b75aaafea505931de9b0c28791572eef1b61e0542e",
+  "files": [
+    {
+      "file": "home-desktop.png",
+      "source": "test-results/quality-local/quality-home-at-1440px-key-a462f-ow-axe-and-lab-observations/home-1440.png",
+      "capturedAt": "2026-11-30T13:20:09.579Z",
+      "sha256": "3a7f9361c4119c97b83c8dc27bd155e23428d54d10c916fd90ddfb6eac35b577"
+    },
+    {
+      "file": "home-mobile.png",
+      "source": "test-results/quality-local/quality-home-at-390px-keyb-deac5-ow-axe-and-lab-observations/home-390.png",
+      "capturedAt": "2026-11-30T13:20:24.631Z",
+      "sha256": "98870415ee3ef8fd4f52d8045d22a6a7b94402e4d154afde639aa62f82fe0940"
+    },
+    {
+      "file": "collection-desktop.png",
+      "source": "test-results/quality-local/quality-collection-at-1440-9393d-ow-axe-and-lab-observations/collection-1440.png",
+      "capturedAt": "2026-11-30T13:20:12.969Z",
+      "sha256": "4fe4c628547e9cabbf65bc336d13087a3485897565bd306998929461b15afdce"
+    },
+    {
+      "file": "product-mobile.png",
+      "source": "test-results/quality-local/quality-product-at-390px-k-629d6-ow-axe-and-lab-observations/product-390.png",
+      "capturedAt": "2026-11-30T13:20:28.900Z",
+      "sha256": "322eda0b28342692aeaa8df57ae5772223a5ee4d8c79d663dd9f11a5fd42b2d6"
+    },
+    {
+      "file": "assistant-mobile.png",
+      "source": "test-results/assistant/assistant-chat-widget-mode-464cc-iewport-and-quick-reopening/mobile-welcome.png",
+      "capturedAt": "2026-11-30T13:13:37.699Z",
+      "sha256": "43ef52b408592aa7e94b7da3a7f2f8167990599daf127d2a7aa5e2e011f23f4d",
+      "scope": "Widget-only screenshot from the current isolated assistant fixture suite; welcome state, no live provider evidence."
+    },
+    {
+      "file": "assistant-desktop.png",
+      "source": "test-results/assistant/assistant-chat-widget-mode-464cc-iewport-and-quick-reopening/desktop-welcome.png",
+      "capturedAt": "2026-11-30T13:13:37.334Z",
+      "sha256": "8d79142571d5202bc9d27a07c5729f276edc7491a2c3942504df01c4c1d75bc5",
+      "scope": "Widget-only screenshot from the current isolated assistant fixture suite; welcome state, no live provider evidence."
+    }
+  ],
+  "finalCandidateSourceDigest": "aded1042c5577eb98f7cb18d69ba1f3b5d8ddfa383f3399817633be6eae17abd",
+  "changesAfterQualityCapture": "Health revision fallback/test only; captured UI unchanged."
+}

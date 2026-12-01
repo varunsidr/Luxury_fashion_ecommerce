@@ -1,3 +1,4 @@
+import { observeResponse } from "@/lib/diagnostics";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { verifyToken } from "@/lib/adminAuth";
@@ -35,6 +36,10 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  return observeResponse("admin.order", () => patchOrder(request));
+}
+
+async function patchOrder(request: Request) {
   const admin = isAdmin(request);
   if (!admin) return unauthorized();
   const origin = request.headers.get("origin");
