@@ -1,3 +1,4 @@
+import { getPublicSupabaseConfig } from "@/lib/supabaseConfig";
 import { observeResponse } from "@/lib/diagnostics";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -136,8 +137,8 @@ async function handleRequest(request: Request, deps: AssistantDeps, signal: Abor
 }
 
 async function verifySupabaseToken(token: string, signal?: AbortSignal): Promise<boolean> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = getPublicSupabaseConfig().url;
+  const anonKey = getPublicSupabaseConfig().anonKey;
   if (!url || !anonKey) return false;
   const { data, error } = await createClient(url, anonKey, {
     auth: { persistSession: false },

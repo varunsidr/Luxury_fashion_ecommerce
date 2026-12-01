@@ -1,10 +1,11 @@
+import { getPublicSupabaseConfig } from "@/lib/supabaseConfig";
 import { cache } from "react";
 import { lookupProduct } from "@/lib/productLookup";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { localProducts } from "@/lib/localProducts";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const supabaseUrl = getPublicSupabaseConfig().url;
+const supabaseAnonKey = getPublicSupabaseConfig().anonKey;
 
 export const isSupabaseConfigured = Boolean(
   supabaseUrl &&

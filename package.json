@@ -33,7 +33,8 @@
     "test:integration": "node scripts/integration/run.mjs",
     "test:integration:harness": "node --test scripts/integration/harness.test.mjs",
     "integration:manifest": "node scripts/integration/manifest.mjs",
-    "test:quality": "playwright test --config=playwright.quality.config.ts"
+    "test:quality": "playwright test --config=playwright.quality.config.ts",
+    "test:preview-config": "playwright test --config=playwright.preview.config.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.101.1",

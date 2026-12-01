@@ -16179,5 +16179,309 @@
       "owner": "",
       "notes": ""
     }
+  },
+  {
+    "archived_at": "2026-12-01T14:30:40.834Z",
+    "reason": "requirement_changed",
+    "changed_fields": [
+      "requirement_and_acceptance",
+      "source_codes",
+      "qa_focus"
+    ],
+    "row": {
+      "requirement_id": "OPS-01",
+      "module": "Content and operational utilities",
+      "priority": "P2",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "GET health shall return status ok/time plus a validated 40-character APP_REVISION or Vercel commit (otherwise null), bounded environment label and configured public Supabase project identity (otherwise null), with no-store. These are nonsecret configured identity fields; health remains liveness, not database/service readiness.",
+      "source_codes": "HEALTH",
+      "qa_focus": "JSON/time, invalid or missing revision/project, staging label, no-store, no secrets or inferred DB health",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:30:41.638Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "CHK-05",
+      "module": "Demo checkout",
+      "priority": "P0",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "The authoritative database transaction shall use current database price snapshots and available inventory, ignoring browser-supplied prices/totals. Sized products require configured size stock; colors share that stock. There is no separate API inventory precheck.",
+      "source_codes": "CHECKOUT, PURCHASEMIG",
+      "qa_focus": "Price tampering, stale price, removed product, missing stock row",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:30:41.638Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "PRD-04",
+      "module": "Admin product management",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Product image upload shall use signed-cookie, same-origin server POST /api/admin/products/upload with shared limit 10/admin/minute; choose one 1-byte to 2-MiB JPEG/PNG/WebP file with matching signature. Declared Content-Length above 3 MiB gives 413. Server generates a UUID path in public product-images; storage bucket has matching size/type limits and restrictive browser-write guards. Upload failures show feedback; Save/Upload are disabled during upload. Removing a URL or abandoning a form does not delete stored objects.",
+      "source_codes": "ADMIN, ADMINCAT",
+      "qa_focus": "Anonymous/cross-site denial, size/type/signature, failed upload, public URL, max images, signature-not-full-decode and multipart limits",
+      "known_gap_ids": "G-06",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:30:41.638Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-01",
+      "module": "Content and operational utilities",
+      "priority": "P2",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "GET health shall return status ok/time plus a validated 40-character APP_REVISION or Vercel commit (otherwise null), bounded environment label and selected public Supabase project identity (otherwise null), with no-store. Preview identity follows OPS-18 configuration selection. These are nonsecret configured identity fields; health remains liveness, not database/service readiness.",
+      "source_codes": "HEALTH, SUPACONFIG",
+      "qa_focus": "JSON/time, invalid or missing revision/project, staging label, selected Preview project, no-store, no secrets or inferred DB health",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:30:41.638Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-01",
+      "module": "Nonfunctional requirements",
+      "priority": "P0",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "Customer-owned data/admin actions shall enforce ownership/authority server-side or in RLS. Checkout/stock/catalog RPCs deny browser execution; catalog routes verify signed admin identity and use service role, with restrictive table/storage write guards in migration. Current inspector checks these contracts. Applied live permissions, remaining review workflow and other role acceptance still require verification.",
+      "source_codes": "ADMINCAT, SCHEMA, SECURITYMIG, CHECKOUTSEC, PURCHASEMIG, ADMINAUTH, SECCHECK",
+      "qa_focus": "Forged identities, public/customer write denial, service-only RPCs, applied migrations, live cross-role checks",
+      "known_gap_ids": "G-04; G-24; G-25",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:30:41.638Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "NFR-02",
+      "module": "Nonfunctional requirements",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Service-role, per-admin password hashes, signing/rate-limit secrets, mail and test secrets stay server-side; QA utilities stay blocked in production. Production admin sessions use a separate signing secret and secure cookie attributes. Live environment/secret provisioning and MFA are unverified.",
+      "source_codes": "ADMINAUTH, ADMINLOGIN, TESTAPI, DEVUSER, CHECKOUT",
+      "qa_focus": "Client bundle/network/log exposure, production guards, secret separation/rotation, MFA gap",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:30:41.638Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-13",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Pull-request CI shall run documentation tooling/review, TypeScript, ESLint, SQL purchase/restock, product photos, storefront/catalog/assistant regressions and production build. Browser suites run sequentially per checkout, use fictional services without secrets and retain failure artifacts. Jobs have bounded timeouts; Node 24 is the supported CI runtime.",
+      "source_codes": "VONE",
+      "qa_focus": "Deliberate suite failure fails CI, isolated fixture configuration, artifacts, timeout, build and checks; remote status recorded only when observed",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:30:41.638Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-15",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Public discovery shall use a configured trusted origin, English canonical routes, robots and a bounded sitemap of at most 1000 real public products. Indexing requires SITE_INDEXING=enabled and is always disabled for Vercel previews; private/account/recovery/search/API routes send noindex headers. Unconfigured or failed catalog reads omit product/collection sitemap entries; demo fallback products receive noindex and no product JSON-LD. Real product structured data is safely escaped and has no offers or invented ratings.",
+      "source_codes": "DISCOVERY",
+      "qa_focus": "Canonicals across seven families, preview/invalid origin, private headers, bounded read failure, fallback exclusion, JSON-LD script escaping and truthful demo facts",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:30:41.638Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-16",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "A separate opt-in staging runner shall require an explicit HTTPS origin, immutable revision, project/database identity, dedicated accounts, run-owned UUIDs, local migration checksums and reviewed installed-function hashes before writes. Cases report independent Passed/Failed/Blocked outcomes in unique retained directories; missing mail/provider inputs block only dependent cases. Cleanup verifies exact fixture/order ownership and never resets shared data. Direct SQL checkout shall use the current user/items/address/payment/attempt-key signature; isolated migration tests verify persisted snapshots and account-scoped replay through the same helper. Local checks establish guard/SQL contract behavior only; configured execution and remaining runbook coverage are pending.",
+      "source_codes": "INTEGRATION, PURCHASEMIG",
+      "qa_focus": "No default production target, mismatched identity/scope denial, current checkout SQL signature and per-account replay, independent DB sessions, redacted incremental reports, cleanup failure, explicit external authorization; see runbook coverage limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:30:41.638Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-18",
+      "module": "Nonfunctional requirements",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Builds with VERCEL_ENV=preview or APP_ENVIRONMENT=staging shall use only NEXT_PUBLIC_SUPABASE_PREVIEW_URL, NEXT_PUBLIC_SUPABASE_PREVIEW_ANON_KEY and server-only SUPABASE_PREVIEW_SERVICE_ROLE_KEY. Browser catalog/auth, server authentication/checkout/admin/reviews/restock/limiter/helpers, discovery, health identity and image validation shall share this selection. Missing Preview settings never fall back to default credentials; existing unavailable responses or illustrative local catalog apply. Other builds retain the original variable names and ignore Preview values. The image optimizer shall allow the selected HTTPS origin; Preview excludes the historical production image host. Selection and public values are fixed at build time and require rebuilding after changes. Service keys shall not enter client bundles.",
+      "source_codes": "SUPACONFIG",
+      "qa_focus": "Mixed namespaces, missing URL/anon/service key, customer/admin unavailable, checkout auth/limiter/RPC routing, compiled browser selection, secret exclusion, production image rejection, default regression and rebuild boundary",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:37:03.422Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-01",
+      "module": "Content and operational utilities",
+      "priority": "P2",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "GET health shall return status ok/time plus a validated 40-character APP_REVISION or Vercel commit (otherwise null), bounded environment label and selected public Supabase project identity (otherwise null), with no-store. Preview identity follows OPS-18 configuration selection. These are nonsecret configured identity fields; health remains liveness, not database/service readiness.",
+      "source_codes": "HEALTH, SUPACONFIG",
+      "qa_focus": "JSON/time, invalid or missing revision/project, staging label, selected Preview project, no-store, no secrets or inferred DB health",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:37:03.422Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-13",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Pull-request CI shall run documentation tooling/review, TypeScript, ESLint, SQL purchase/restock, product photos, storefront/catalog/assistant regressions and production build. Browser suites run sequentially per checkout, use fictional services without secrets and retain failure artifacts. Jobs have bounded timeouts; Node 24 is the supported CI runtime.",
+      "source_codes": "VONE",
+      "qa_focus": "Deliberate suite failure fails CI, isolated fixture configuration, artifacts, timeout, build and checks; remote status recorded only when observed",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:37:03.422Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-15",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Public discovery shall use a configured trusted origin, English canonical routes, robots and a bounded sitemap of at most 1000 real public products. Indexing requires SITE_INDEXING=enabled and is always disabled for Vercel previews; private/account/recovery/search/API routes send noindex headers. Unconfigured or failed catalog reads omit product/collection sitemap entries; demo fallback products receive noindex and no product JSON-LD. Real product structured data is safely escaped and has no offers or invented ratings.",
+      "source_codes": "DISCOVERY",
+      "qa_focus": "Canonicals across seven families, preview/invalid origin, private headers, bounded read failure, fallback exclusion, JSON-LD script escaping and truthful demo facts",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:37:03.422Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-16",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "A separate opt-in staging runner shall require an explicit HTTPS origin, immutable revision, project/database identity, dedicated accounts, run-owned UUIDs, local migration checksums and reviewed installed-function hashes before writes. Cases report independent Passed/Failed/Blocked outcomes in unique retained directories; missing mail/provider inputs block only dependent cases. Cleanup verifies exact fixture/order ownership and never resets shared data. Direct SQL checkout shall use the current user/items/address/payment/attempt-key signature; isolated migration tests verify persisted snapshots and account-scoped replay through the same helper. Local checks establish guard/SQL contract behavior only; configured execution and remaining runbook coverage are pending.",
+      "source_codes": "INTEGRATION, PURCHASEMIG",
+      "qa_focus": "No default production target, mismatched identity/scope denial, current checkout SQL signature and per-account replay, independent DB sessions, redacted incremental reports, cleanup failure, explicit external authorization; see runbook coverage limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-01T14:37:03.422Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-18",
+      "module": "Nonfunctional requirements",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Builds with VERCEL_ENV=preview or APP_ENVIRONMENT=staging shall use only NEXT_PUBLIC_SUPABASE_PREVIEW_URL, NEXT_PUBLIC_SUPABASE_PREVIEW_ANON_KEY and server-only SUPABASE_PREVIEW_SERVICE_ROLE_KEY. Browser catalog/auth, server authentication/checkout/admin/reviews/restock/limiter/helpers, discovery, health identity and image validation shall share this selection. Missing Preview settings never fall back to default credentials; existing unavailable responses or illustrative local catalog apply. Other builds retain the original variable names and ignore Preview values. The image optimizer shall allow the selected HTTPS origin; Preview excludes the historical production image host. Selection and public values are fixed at build time and require rebuilding after changes. Service keys shall not enter client bundles.",
+      "source_codes": "SUPACONFIG",
+      "qa_focus": "Mixed namespaces, missing URL/anon/service key, customer/admin unavailable, checkout auth/limiter/RPC routing, compiled browser selection, secret exclusion, production image rejection, default regression and rebuild boundary",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
   }
 ]

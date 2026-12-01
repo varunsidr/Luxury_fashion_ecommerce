@@ -1,11 +1,13 @@
+import { getPublicSupabaseConfig } from "@/lib/supabaseConfig";
+import { getSupabaseServiceRoleKey } from "@/lib/supabaseServerConfig";
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getClientAddress, isRateLimited } from '@/lib/rateLimit';
 import { reviewImageUrls } from '@/lib/reviewImages';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-const svc = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const supabaseUrl = getPublicSupabaseConfig().url;
+const anonKey = getPublicSupabaseConfig().anonKey;
+const svc = getSupabaseServiceRoleKey();
 
 export async function POST(req: Request) {
   const limited = await isRateLimited(`review:${getClientAddress(req)}`, 5, 60_000);

@@ -1,3 +1,5 @@
+import { getPublicSupabaseConfig } from "@/lib/supabaseConfig";
+import { getSupabaseServiceRoleKey } from "@/lib/supabaseServerConfig";
 import { observeResponse } from "@/lib/diagnostics";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -15,8 +17,8 @@ function unauthorized() {
 }
 
 function adminClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = getPublicSupabaseConfig().url;
+  const serviceRoleKey = getSupabaseServiceRoleKey();
   if (!url || !serviceRoleKey) return null;
   return createClient(url, serviceRoleKey, { auth: { persistSession: false } });
 }

@@ -4,6 +4,8 @@ Server operations emit JSON events to hosting logs using `src/lib/diagnostics.ts
 
 ## Checkout failure
 
+For Preview/staging, first verify the deployment was built with `NEXT_PUBLIC_SUPABASE_PREVIEW_URL`, `NEXT_PUBLIC_SUPABASE_PREVIEW_ANON_KEY` and server-only `SUPABASE_PREVIEW_SERVICE_ROLE_KEY` from the isolated project. `VERCEL_ENV=preview` or `APP_ENVIRONMENT=staging` selects that namespace for browser and application server clients. Missing values do not use inherited default credentials. Health reports the selected project only, never dependency readiness. Rebuild after configuration changes and use the latest candidate revision; a build cannot switch its public project through a runtime-only edit. Operator `DATABASE_URL` and runner `INTEGRATION_*` values remain separate explicit targets.
+
 Find the response correlation ID, then the `checkout` event. `invalid`, `conflict`, `limited` and `denied` distinguish request/stock/replay conflicts, quota and identity denial; `unavailable` or `failed` needs configuration/RPC investigation. Preserve the shopper's same attempt key and unchanged details for retry; never invent another attempt to recover an ambiguous response. Logs do not contain attempt keys or prove whether a commit occurred. Check the scoped order/attempt records using an operator connection; identical successful replays return the original order. `security:check-db` checks applied signatures/grants but is not transaction acceptance.
 
 ## Restock delivery failure

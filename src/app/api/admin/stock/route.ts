@@ -1,3 +1,5 @@
+import { getPublicSupabaseConfig } from "@/lib/supabaseConfig";
+import { getSupabaseServiceRoleKey } from "@/lib/supabaseServerConfig";
 import { observeResponse } from "@/lib/diagnostics";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -16,8 +18,8 @@ async function patchStock(request: Request) {
   const stock = Number(body.stock);
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(productId) || !Number.isInteger(stock) || stock < 0 || stock > 2147483647 || (body.size != null && typeof body.size !== "string")) return NextResponse.json({ error: "Invalid stock update." }, { status: 400 });
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = getPublicSupabaseConfig().url;
+  const key = getSupabaseServiceRoleKey();
   if (!url || !key) return NextResponse.json({ error: "Stock management is not configured." }, { status: 503 });
   const admin = createClient(url, key, { auth: { persistSession: false } });
   const { data: productStock, error } = await admin.rpc('set_product_stock', {

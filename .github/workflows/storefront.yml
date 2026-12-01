@@ -28,6 +28,7 @@ jobs:
       - run: npm run test:catalog
       - run: npm run test:assistant
       - run: npm run test:quality
+      - run: npm run test:preview-config
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
+const previewSupabase = process.env.VERCEL_ENV === "preview" || process.env.APP_ENVIRONMENT === "staging";
+const imageHosts = new Set(previewSupabase ? [] : ["xiunlqsyghlmiedespim.supabase.co"]);
+try {
+  const url = new URL((previewSupabase ? process.env.NEXT_PUBLIC_SUPABASE_PREVIEW_URL : process.env.NEXT_PUBLIC_SUPABASE_URL) ?? "");
+  if (url.protocol === "https:" && !url.username && !url.password && url.pathname === "/" && !url.search && !url.hash && !url.port) imageHosts.add(url.hostname);
+} catch { /* Missing configuration does not authorize another environment's images. */ }
+
 const nextConfig: NextConfig = {
+  // Expose only this nonsecret build selector. Service credentials stay server-only.
+  env: { NEXT_PUBLIC_SUPABASE_TARGET: previewSupabase ? "preview" : "default" },
   devIndicators: process.env.ISOLATED_BROWSER_TESTS === "1" ? false : undefined,
   distDir: process.env.ISOLATED_BROWSER_TESTS === "1" ? ".next-browser-tests" : ".next",
   turbopack: { root: process.cwd() },
@@ -10,12 +19,7 @@ const nextConfig: NextConfig = {
     turbopackFileSystemCacheForDev: process.env.ISOLATED_BROWSER_TESTS !== "1",
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "xiunlqsyghlmiedespim.supabase.co",
-      },
-    ],
+    remotePatterns: [...imageHosts].map(hostname => ({ protocol: "https" as const, hostname, port: "" })),
   },
   async headers() {
     const paths = process.env.SITE_INDEXING !== "enabled" || process.env.VERCEL_ENV === "preview"

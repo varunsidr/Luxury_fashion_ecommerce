@@ -1888,5 +1888,69 @@
     "changed_sources": [],
     "source_digest": "b0a2b7658fa8f3009f099d8aee67a98e8706f76ee612672628cad9807c4699f7",
     "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-12-01T14:30:41.638Z",
+    "summary": "Implemented explicitly approved separate Preview Supabase configuration across browser and server clients, storage/image validation, health and discovery. Added OPS-18, missing-credential denial and checkout-routing regressions, compiled Preview fixture suite and CI coverage. Updated setup docs; live staging migrations/deployment remain unverified.",
+    "requirement_ids": [
+      "OPS-18",
+      "OPS-01",
+      "OPS-13",
+      "OPS-15",
+      "OPS-16",
+      "NFR-01",
+      "NFR-02",
+      "PRD-04",
+      "CHK-05"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      ".env.example",
+      ".github/workflows/storefront.yml",
+      "README.md",
+      "next.config.ts",
+      "package.json",
+      "playwright.config.ts",
+      "playwright.preview.config.ts",
+      "src/app/api/admin/orders/route.ts",
+      "src/app/api/admin/stock/route.ts",
+      "src/app/api/admin/users/route.ts",
+      "src/app/api/checkout/route.ts",
+      "src/app/api/dev/create-user/route.ts",
+      "src/app/api/health/route.ts",
+      "src/app/api/restock-notifications/route.ts",
+      "src/app/api/restock-notifications/unsubscribe/route.ts",
+      "src/app/api/reviews/route.ts",
+      "src/app/api/reviews/upload/route.ts",
+      "src/app/api/test/seed-user/route.ts",
+      "src/lib/adminCatalog.ts",
+      "src/lib/adminReviews.ts",
+      "src/lib/assistant/handler.ts",
+      "src/lib/discoveryCatalog.ts",
+      "src/lib/processRestockAlerts.ts",
+      "src/lib/rateLimit.ts",
+      "src/lib/supabase.ts",
+      "src/lib/supabaseConfig.ts",
+      "src/lib/supabaseServerConfig.ts",
+      "tests/preview-config.spec.ts",
+      "tests/supabase-config.spec.ts"
+    ],
+    "source_digest": "ae56a55af706a48e22ea569f311f68af732bbb4e2c6a5bdec876bfec94c5cbf9",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-12-01T14:37:03.422Z",
+    "summary": "Filed final Preview-support evidence: 250 passing local tests, default/Preview production builds, 40 client JavaScript files without service-key sentinels, Preview production-runtime missing-key denial, and preserved manual fields. Updated release identity and staging readiness without claiming hosted acceptance.",
+    "requirement_ids": [
+      "OPS-18",
+      "OPS-01",
+      "OPS-13",
+      "OPS-15",
+      "OPS-16"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [],
+    "source_digest": "ae56a55af706a48e22ea569f311f68af732bbb4e2c6a5bdec876bfec94c5cbf9",
+    "evidence": "Documentation/source review; not test execution"
   }
 ]

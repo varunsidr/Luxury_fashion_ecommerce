@@ -4,7 +4,7 @@ import { defineConfig } from "@playwright/test";
 // Never reuse a server that might be connected to the user's actual database.
 export default defineConfig({
   testDir: "./tests",
-  testMatch: ["storefront.spec.ts", "admin.spec.ts", "workflows.spec.ts", "restock-delivery.spec.ts", "product-photos.spec.ts", "diagnostics.spec.ts", "discovery.spec.ts"],
+  testMatch: ["storefront.spec.ts", "admin.spec.ts", "workflows.spec.ts", "restock-delivery.spec.ts", "product-photos.spec.ts", "diagnostics.spec.ts", "discovery.spec.ts", "supabase-config.spec.ts"],
   timeout: 30_000,
   workers: 1,
   retries: 0,
@@ -24,6 +24,11 @@ export default defineConfig({
     timeout: 60_000,
     env: {
       ISOLATED_BROWSER_TESTS: "1",
+      APP_ENVIRONMENT: "development",
+      VERCEL_ENV: "",
+      NEXT_PUBLIC_SUPABASE_PREVIEW_URL: "",
+      NEXT_PUBLIC_SUPABASE_PREVIEW_ANON_KEY: "",
+      SUPABASE_PREVIEW_SERVICE_ROLE_KEY: "",
       NEXT_PUBLIC_SUPABASE_URL: "https://your-project.supabase.co",
       NEXT_PUBLIC_SUPABASE_ANON_KEY: "your-anon-key",
       NEXT_PUBLIC_SITE_URL: "http://localhost:3100",

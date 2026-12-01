@@ -1,9 +1,11 @@
+import { getPublicSupabaseConfig } from "@/lib/supabaseConfig";
+import { getSupabaseServiceRoleKey } from "@/lib/supabaseServerConfig";
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getClientAddress, isRateLimited } from '@/lib/rateLimit';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const svc = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const supabaseUrl = getPublicSupabaseConfig().url!;
+const svc = getSupabaseServiceRoleKey();
 const imageTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
 function matchesImageBytes(bytes: Buffer, type: string) {

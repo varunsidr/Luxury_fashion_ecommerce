@@ -1,3 +1,5 @@
+import { getPublicSupabaseConfig } from "@/lib/supabaseConfig";
+import { getSupabaseServiceRoleKey } from "@/lib/supabaseServerConfig";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { deliverRestockBatch } from "@/lib/restockDelivery";
@@ -8,8 +10,8 @@ export async function processRestockAlerts(productId: string | null = null) {
 }
 
 async function processAlerts(productId: string | null) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = getPublicSupabaseConfig().url;
+  const serviceKey = getSupabaseServiceRoleKey();
   if (!url || !serviceKey) return NextResponse.json({ error: "Restock alerts are not configured." }, { status: 503 });
   const key = process.env.RESEND_API_KEY;
   const from = process.env.RESTOCK_FROM_EMAIL;

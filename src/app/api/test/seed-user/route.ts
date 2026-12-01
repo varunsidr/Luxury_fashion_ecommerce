@@ -1,3 +1,5 @@
+import { getPublicSupabaseConfig } from "@/lib/supabaseConfig";
+import { getSupabaseServiceRoleKey } from "@/lib/supabaseServerConfig";
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
@@ -11,12 +13,12 @@ export async function POST(req: Request) {
   }
   const provided = req.headers.get('x-test-api-secret');
   const testSecret = process.env.TEST_API_SECRET;
-  const svc = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const svc = getSupabaseServiceRoleKey();
   if (!testSecret || provided !== testSecret) {
     return NextResponse.json({ error: 'missing or invalid test API secret' }, { status: 401 });
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseUrl = getPublicSupabaseConfig().url;
   if (!supabaseUrl) {
     return NextResponse.json({ error: 'missing NEXT_PUBLIC_SUPABASE_URL' }, { status: 500 });
   }

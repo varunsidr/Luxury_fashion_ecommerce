@@ -547,6 +547,22 @@ Catalog seeds now require current migrations and use one transaction; `seed:post
 
 For deployed verification and remaining real-service prerequisites, use [docs/LIVE_ACCEPTANCE.md](docs/LIVE_ACCEPTANCE.md). Local checks do not certify production migrations, scheduler/email delivery, real-model quality or independent database-session races.
 
+## Isolated Preview Supabase configuration
+
+Vercel Preview builds (`VERCEL_ENV=preview`) and builds with `APP_ENVIRONMENT=staging` read these separate variables, configured for Preview only:
+
+| Variable | Value |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_PREVIEW_URL` | Isolated staging project's HTTPS URL |
+| `NEXT_PUBLIC_SUPABASE_PREVIEW_ANON_KEY` | The same staging project's public anon/publishable key |
+| `SUPABASE_PREVIEW_SERVICE_ROLE_KEY` | The same staging project's server-only service-role/secret key |
+
+The original `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` continue to serve other builds. Preview never substitutes them for missing Preview values, even when inherited values exist. Browser auth/catalog and all application server clients use the selected project. Missing configuration retains documented unavailable/illustrative fallback behavior; it does not establish staging readiness. The image optimizer allows the selected HTTPS image origin and excludes the historical production host in Preview.
+
+Keep service credentials private. Rebuild after changing configuration: public values and target selection are fixed at build time. A Preview build must not be promoted as a differently configured production build. Leave `SITE_INDEXING=disabled`, set `APP_ENVIRONMENT=staging`, and set `APP_REVISION` to the current candidate commit. Admin/session/limiter secrets, recovery redirects, migrations and dedicated accounts remain necessary. `DATABASE_URL` used by operator scripts and the `INTEGRATION_*` runner variables remain explicit, separate configuration; Preview aliases do not retarget those tools.
+
+Run `npm run test:preview-config` sequentially with the other browser suites. It uses fictional credentials, intercepted browser requests and a dedicated local Preview server; it does not connect to the staging project. See the [setup checklist](docs/INTEGRATION_TESTING.md#staging-setup-checklist).
+
 ## V1 engineering and verification
 
 Start with Node 24, `npm ci`, the configuration template, then `npm run dev`. Missing public Supabase settings allow identified demo browsing; they do not enable customer accounts or checkout. Before production-mode preview, configure the server role, named admin hashes, separate session/limiter secrets and current migrations. `APP_REVISION` (or Vercel commit metadata) identifies the candidate; `APP_ENVIRONMENT=staging` is required for configured staging acceptance. Health is liveness only.

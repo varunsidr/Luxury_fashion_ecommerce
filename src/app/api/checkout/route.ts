@@ -1,3 +1,5 @@
+import { getPublicSupabaseConfig } from "@/lib/supabaseConfig";
+import { getSupabaseServiceRoleKey } from "@/lib/supabaseServerConfig";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { getClientAddress, isRateLimited } from "@/lib/rateLimit";
@@ -28,9 +30,9 @@ async function checkout(request: Request) {
   if (limited) {
     return NextResponse.json({ error: "Too many checkout attempts. Please try again shortly." }, { status: 429 });
   }
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseUrl = getPublicSupabaseConfig().url;
+  const anonKey = getPublicSupabaseConfig().anonKey;
+  const serviceRoleKey = getSupabaseServiceRoleKey();
   if (!supabaseUrl || !anonKey || !serviceRoleKey) {
     return NextResponse.json({ error: "Checkout is not configured." }, { status: 503 });
   }

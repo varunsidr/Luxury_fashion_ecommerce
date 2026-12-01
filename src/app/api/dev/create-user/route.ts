@@ -1,3 +1,5 @@
+import { getPublicSupabaseConfig } from "@/lib/supabaseConfig";
+import { getSupabaseServiceRoleKey } from "@/lib/supabaseServerConfig";
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
@@ -13,8 +15,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'dev create-user endpoint disabled in production' }, { status: 403 });
     }
 
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const svc = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const supabaseUrl = getPublicSupabaseConfig().url;
+    const svc = getSupabaseServiceRoleKey();
     const devKey = process.env.DEV_CREATE_USER_KEY?.trim();
 
     if (!devKey) {

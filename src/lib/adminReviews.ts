@@ -1,3 +1,5 @@
+import { getPublicSupabaseConfig } from "@/lib/supabaseConfig";
+import { getSupabaseServiceRoleKey } from "@/lib/supabaseServerConfig";
 import { observeResponse } from "@/lib/diagnostics";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -71,7 +73,7 @@ export const adminReviewDeps: AdminReviewDeps = {
   authorize: adminCatalogDeps.authorize,
   rateLimit: key => isRateLimited(key, 60, 60_000),
   store() {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const url = getPublicSupabaseConfig().url, key = getSupabaseServiceRoleKey();
     if (!url || !key) return null;
     const client = createClient(url, key, { auth: { persistSession: false } });
     async function attachImages(review: Record<string, unknown>) {

@@ -1,3 +1,5 @@
+import { getPublicSupabaseConfig } from "@/lib/supabaseConfig";
+import { getSupabaseServiceRoleKey } from "@/lib/supabaseServerConfig";
 import { observeResponse } from "@/lib/diagnostics";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -31,7 +33,7 @@ function validImage(value: string): boolean {
   if (value.startsWith("/") && !value.startsWith("//")) return true;
   try {
     const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password && url.origin === new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").origin;
+    return url.protocol === "https:" && !url.username && !url.password && url.origin === new URL(getPublicSupabaseConfig().url ?? "").origin;
   } catch { return false; }
 }
 
@@ -125,8 +127,8 @@ export const adminCatalogDeps: AdminCatalogDeps = {
   },
   rateLimit: (key, limit) => isRateLimited(key, limit, 60_000),
   store: () => {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const url = getPublicSupabaseConfig().url;
+    const key = getSupabaseServiceRoleKey();
     if (!url || !key) return null;
     const client = createClient(url, key, { auth: { persistSession: false } });
     return {
