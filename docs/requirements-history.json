@@ -16483,5 +16483,148 @@
       "owner": "",
       "notes": ""
     }
+  },
+  {
+    "archived_at": "2026-12-02T11:09:05.087Z",
+    "reason": "requirement_changed",
+    "changed_fields": [
+      "requirement_and_acceptance",
+      "qa_focus"
+    ],
+    "row": {
+      "requirement_id": "OPS-13",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Pull-request CI shall run documentation tooling/review, TypeScript, ESLint, SQL purchase/restock, product photos, storefront/catalog/assistant regressions and production build. Browser suites run sequentially per checkout, use fictional services without secrets and retain failure artifacts. Jobs have bounded timeouts; Node 24 is the supported CI runtime.",
+      "source_codes": "VONE",
+      "qa_focus": "Deliberate suite failure fails CI, isolated fixture configuration, artifacts, timeout, build and checks; remote status recorded only when observed",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-02T11:09:16.580Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-01",
+      "module": "Content and operational utilities",
+      "priority": "P2",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "GET health shall return status ok/time plus a validated 40-character APP_REVISION or Vercel commit (otherwise null), bounded environment label and selected public Supabase project identity (otherwise null), with no-store. Preview identity follows OPS-18 configuration selection. These are nonsecret configured identity fields; health remains liveness, not database/service readiness.",
+      "source_codes": "HEALTH, SUPACONFIG",
+      "qa_focus": "JSON/time, invalid or missing revision/project, staging label, selected Preview project, no-store, no secrets or inferred DB health",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-02T11:09:16.580Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-08",
+      "module": "Content and operational utilities",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "npm run test:live shall run optional Chromium public-browsing checks against the deployed Vercel origin, with PLAYWRIGHT_BASE_URL accepting another HTTP(S) origin without credentials/path/query/fragment. No local server is launched or authenticated storage reused. The suite checks homepage, seven populated collections without fallback warnings, search, product detail, mobile navigation, information pages and admin login rendering. It blocks mutating HTTP methods and known helper/logout paths, and fails attempted writes. It does not authenticate, submit commerce/customer/admin changes or establish their acceptance. Artifacts use test-results/live; live checks remain separate from deployment-racing push CI. The live-acceptance runbook separately specifies configured-service, permission, mail and independent-session concurrency cases with revision/configuration evidence; it is a specification, not an implemented integration runner or passing result. Public smoke blocks data-changing GET unsubscribe links as well as mutating methods and helper/logout paths.",
+      "source_codes": "LIVETEST, LIVEACCEPT, REQTOOLS",
+      "qa_focus": "Correct target, no local startup, public data available, state-changing requests blocked, separate artifacts, runbook coverage and acceptance limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-02T11:09:16.580Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-09",
+      "module": "Content and operational utilities",
+      "priority": "P1",
+      "implementation_state": "C",
+      "requirement_and_acceptance": "Read-only npm run security:check-db with explicit DATABASE_URL shall inspect review/order/limiter RLS/grants plus current five-argument checkout, stock/catalog service-only RPCs, removed legacy RPC, private attempts, browser catalog write denial, product-image bucket/guards and legacy invalid price/stock rows. Shared catalog-inspector queries are exercised in isolated PostgreSQL, including a permission regression. Full applied Supabase verification remains pending; G-25 history is retained.",
+      "source_codes": "SECCHECK, SECURITYMIG, CHECKOUTSEC, PURCHASEMIG, ADMINCAT",
+      "qa_focus": "Missing URL/migrations, current signatures, private attempts, table/column grants, storage guards, legacy invalid rows, no writes",
+      "known_gap_ids": "G-25",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-02T11:09:16.580Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-13",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "CI shall run documentation tooling/review, TypeScript, ESLint, SQL purchase/restock, product photos, storefront/catalog/assistant/quality/Preview regressions and production build on pushes to main or release/**, pull requests targeting main, and manual dispatch of the build/storefront workflows. Requirements checks also run on other branch pushes and pull requests. Browser suites run sequentially per checkout, use fictional services without secrets and retain failure artifacts. Jobs have bounded timeouts; Node 24 is the supported CI runtime. Hosted acceptance and the separate testing framework remain explicit independent runs.",
+      "source_codes": "VONE",
+      "qa_focus": "Main/release push, main-target PR and manual triggers; deliberate suite failure fails CI, isolated fixture configuration, artifacts, timeout, build and checks; remote status recorded only when observed",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-02T11:09:16.580Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-16",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "A separate opt-in staging runner shall require an explicit HTTPS origin, immutable revision, project/database identity, dedicated accounts, run-owned UUIDs, local migration checksums and reviewed installed-function hashes before writes. Cases report independent Passed/Failed/Blocked outcomes in unique retained directories; missing mail/provider inputs block only dependent cases. Cleanup verifies exact fixture/order ownership and never resets shared data. Direct SQL checkout shall use the current user/items/address/payment/attempt-key signature; isolated migration tests verify persisted snapshots and account-scoped replay through the same helper. Local checks establish guard/SQL contract behavior only; configured execution and remaining runbook coverage are pending.",
+      "source_codes": "INTEGRATION, PURCHASEMIG",
+      "qa_focus": "No default production target, mismatched identity/scope denial, current checkout SQL signature and per-account replay, independent DB sessions, redacted incremental reports, cleanup failure, explicit external authorization; see runbook coverage limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-02T11:09:16.580Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-18",
+      "module": "Nonfunctional requirements",
+      "priority": "P0",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Builds with VERCEL_ENV=preview or APP_ENVIRONMENT=staging shall use only NEXT_PUBLIC_SUPABASE_PREVIEW_URL, NEXT_PUBLIC_SUPABASE_PREVIEW_ANON_KEY and server-only SUPABASE_PREVIEW_SERVICE_ROLE_KEY. Browser catalog/auth, server authentication/checkout/admin/reviews/restock/limiter/helpers, discovery, health identity and image validation shall share this selection. Missing Preview settings never fall back to default credentials; existing unavailable responses or illustrative local catalog apply. Other builds retain the original variable names and ignore Preview values. The image optimizer shall allow the selected HTTPS origin; Preview excludes the historical production image host. Selection and public values are fixed at build time and require rebuilding after changes. Service keys shall not enter client bundles.",
+      "source_codes": "SUPACONFIG",
+      "qa_focus": "Mixed namespaces, missing URL/anon/service key, customer/admin unavailable, checkout auth/limiter/RPC routing, compiled browser selection, secret exclusion, production image rejection, default regression and rebuild boundary",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
   }
 ]

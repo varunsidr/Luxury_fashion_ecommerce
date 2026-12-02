@@ -1,6 +1,12 @@
 # V1 release report — revalidated 1 December 2026
 
-**Local portfolio candidate; integration acceptance pending.** No deployment, push, hosted migration, real email or live-provider acceptance was performed.
+**Staging candidate deployed; integration acceptance pending.** The current handoff below supersedes the initial local-only status. Earlier sections retain their dated execution scope.
+
+## Framework handoff — 2 December 2026
+
+The [framework handoff](TEST_FRAMEWORK_HANDOFF.md) records application revision `4e1a3acc31c36499efbb3a71100927fa3480fff1`, the latest supplied immutable staging Preview and Supabase project, historical user-provided health/42 SQL configuration observations and user-reported admin login. Direct current requests reach Vercel SSO with noindex; protected app health and comprehensive hosted acceptance remain unavailable to this checkout. Three isolated Preview configuration tests and documentation validation passed again on 2 December. Postgres/Adminer are running locally; the ordinary app server was stopped when inspected. These checks do not establish customer/admin transactions, mail, provider or multi-session acceptance.
+
+This follow-up publishes the nonsecret handoff and enables build/storefront CI on release/** pushes and manual dispatch, retaining main/main-target PR behavior and guarded public/integration boundaries. Record new remote job outcomes and any new deployment URL/revision independently after pushing; the existing protected Preview cannot certify the later repository commit. Private preparation files remain ignored, manual RTM fields are preserved by the requirements tooling, and unresolved gaps remain open.
 
 ## Preview configuration follow-up — 1 December 2026
 

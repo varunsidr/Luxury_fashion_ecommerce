@@ -7,6 +7,7 @@ For implementation boundaries and runtime setup, read [architecture.md](../archi
 The BRD maps 144 requirements across 20 modules and records 26 source-level gaps separately from implemented behavior.
 
 - [QA_TESTING_GUIDE.md](QA_TESTING_GUIDE.md): fixture catalog, coverage checklist, test-case format, scenario seeds and a ready-to-use test-generation prompt.
+- [TEST_FRAMEWORK_HANDOFF.md](TEST_FRAMEWORK_HANDOFF.md): current immutable staging target, recorded deployment revision, attributed setup observations, Vercel access blocker, external framework commands and remaining integration inputs. Updated 2 December 2026; setup evidence is separate from hosted acceptance.
 - [LIVE_ACCEPTANCE.md](LIVE_ACCEPTANCE.md): deployed-site preflight, 17 integration scenario families, real-account/cart/order/stock/permission/mail/scheduler checks, evidence format and a framework prompt. Added 8 November 2026; specification only, with execution pending. Public smoke remains separate from configured integration acceptance.
 - [REQUIREMENTS_TRACEABILITY.csv](REQUIREMENTS_TRACEABILITY.csv): spreadsheet-friendly requirement matrix with editable test IDs, execution status, defects, owner and notes. Synchronization preserves manual evidence and archives affected history.
 

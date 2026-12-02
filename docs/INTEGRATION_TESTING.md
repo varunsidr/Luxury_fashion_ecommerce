@@ -31,7 +31,7 @@ With read-only staging inspection authorized, `npm run integration:manifest` wri
 
 ## Staging setup checklist
 
-As of 1 December 2026, the user has supplied Supabase project reference `dawpwzflpqdfbcfvqykx`; its hosted migration/permission state is unverified and a matching app deployment has not been supplied. Hosted checklist steps remain pending until supported evidence is recorded. Use the latest local candidate commit, including OPS-18 Preview configuration support, rather than the superseded initial candidate `f9f74b4`.
+As of 2 December 2026, the latest supplied Preview is `https://zeouf-luxury-fashion-ecommerce-r8n1yr9zk.vercel.app`, associated with candidate `4e1a3acc31c36499efbb3a71100927fa3480fff1` and Supabase project `dawpwzflpqdfbcfvqykx`. Read the [framework handoff](TEST_FRAMEWORK_HANDOFF.md) for evidence attribution: historical user-provided health/42 SQL configuration checks/admin login and current direct HTTP 302 Vercel SSO observations. These supersede the initial no-deployment note. Checklist boxes below still require the complete stated evidence; the observed setup subset does not establish full inspector, dedicated accounts, manifest or integration execution. Verify a new immutable URL and health revision after a later push; the older URL must not stand in for a new commit.
 
 - [ ] Record the candidate's full `git rev-parse HEAD` and confirm `git status --short` is empty. Use that exact revision for the deployment and runner; do not substitute a branch name.
 - [ ] Create an isolated Supabase project and a separate immutable HTTPS staging deployment. Record their nonsecret project reference and origin. Keep ordinary customer data and production credentials out of this environment.

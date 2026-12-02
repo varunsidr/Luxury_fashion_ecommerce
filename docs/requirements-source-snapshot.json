@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-01T14:37:03.422Z",
+  "reviewed_at": "2026-12-02T11:09:16.580Z",
   "files": {
     ".env.example": "a75402a6e02f09e33224cac11e9d997cdcbc5011871ec805a66f1fa8bead90c7",
-    ".github/workflows/ci-local.yml": "0ae734491a456b71d8f432a50e4604d4a2484fc075853243b26267fead13ddea",
+    ".github/workflows/ci-local.yml": "e9decfce13adba372d337918579011f93bc30ed2c9c3c827dd0dea842cf83a4c",
     ".github/workflows/requirements.yml": "80a3022c47f706384fb1af39c49ce5718daa2b5edacd76c1b5d2549d428ece06",
-    ".github/workflows/storefront.yml": "11d902227aef6001787e32a66e2c1449a1ddd50375bea537e94a9c795a1734d3",
-    "README.md": "880f6c27a0dd024d0fc2dea77981709c0420df9cf6798baf641b7183d3767262",
+    ".github/workflows/storefront.yml": "c92b91109b41364840e57c905419e3ed73a1e4fcb15c10e73728fd77931a56a7",
+    "README.md": "ba7480fb38f9ec6951c7f2f0ba4b77398b916b3e58030d52a73232012b0ef7c2",
     "SECURITY.md": "ba8ca5a090efb3a46359b1d1c19ba807fd5b3ff304e7cb1b6368f67d0f55d28d",
     "architecture.md": "b576238fe869120a52e98eb2b3ecfa3d4f51762af629b999f280044d635ba7b0",
     "docker-compose.yml": "c5e3ebfed805864afa927a7e213056ff3b484a21434c63b8118680b9dc286657",

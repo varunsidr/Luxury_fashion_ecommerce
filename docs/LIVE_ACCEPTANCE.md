@@ -35,6 +35,8 @@ Apply the migration order in BRD section 11 to the approved environment before t
 
 ## Existing commands and framework boundaries
 
+For the current candidate's explicit target/revision, Vercel access blocker and attributed setup evidence, begin with [TEST_FRAMEWORK_HANDOFF.md](TEST_FRAMEWORK_HANDOFF.md). A protected Preview returning SSO redirects blocks application assertions until runner hosting access is configured. Keep the framework checkout revision separate from the application deployment revision, and reverify identity when a push creates a newer deployment.
+
 For public browsing, set PLAYWRIGHT_BASE_URL in the runner environment to the recorded HTTP(S) origin, install Chromium and run:
 
 ```sh
@@ -99,7 +101,9 @@ Summarize counts and outstanding blockers by evidence level and requirement. Dem
 ## Prompt for the separate testing framework
 
 ```text
-Read docs/BRD.md, docs/QA_TESTING_GUIDE.md, docs/LIVE_ACCEPTANCE.md
+Read docs/TEST_FRAMEWORK_HANDOFF.md for the current explicit target, recorded
+deployment revision, hosting access and remaining prerequisites. Then read
+docs/BRD.md, docs/QA_TESTING_GUIDE.md, docs/LIVE_ACCEPTANCE.md
 and docs/REQUIREMENTS_TRACEABILITY.csv from the intended application revision.
 Generate a deployment-specific coverage plan for LIVE_CASE_01 through LIVE_CASE_17,
 splitting each scenario family into independently reported cases mapped to
