@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02T18:20:52.328Z",
+  "status": "blocked",
+  "hostedAcceptance": "not-assessed",
+  "writesAuthorized": false,
+  "probeRequested": false,
+  "checks": [
+    {
+      "id": "deployment.origin",
+      "status": "configured",
+      "reason": "Separate credential-free HTTPS origin configured"
+    },
+    {
+      "id": "deployment.build",
+      "status": "missing",
+      "reason": "Build must match reviewed source baseline; review source changes before updating it"
+    },
+    {
+      "id": "deployment.id",
+      "status": "configured",
+      "reason": "Deployment ID configured"
+    },
+    {
+      "id": "database.isolation",
+      "status": "missing",
+      "reason": "Supply distinct staging and production Supabase project references"
+    },
+    {
+      "id": "database.origin",
+      "status": "configured",
+      "reason": "Supabase origin must match the declared staging project reference"
+    },
+    {
+      "id": "identities.customer",
+      "status": "missing",
+      "reason": "Referenced email/password environment variables must be populated"
+    },
+    {
+      "id": "identities.otherCustomer",
+      "status": "missing",
+      "reason": "Referenced email/password environment variables must be populated"
+    },
+    {
+      "id": "identities.admin",
+      "status": "missing",
+      "reason": "Referenced email/password environment variables must be populated"
+    },
+    {
+      "id": "identities.distinct",
+      "status": "missing",
+      "reason": "Customer, other customer and admin must be distinct identities"
+    },
+    {
+      "id": "inbox",
+      "status": "missing",
+      "reason": "Controlled inbox origin and referenced credential must be configured; delivery is not inferred"
+    },
+    {
+      "id": "fixtures.namespace",
+      "status": "missing",
+      "reason": "Supply a run-owned zeouf-staging namespace"
+    },
+    {
+      "id": "operator.confirmation",
+      "status": "missing",
+      "reason": "Supply explicit reviewer confirmation and a valid review timestamp"
+    },
+    {
+      "id": "evidence.databaseIsolation",
+      "status": "missing",
+      "reason": "Supply a hash-bound evidence file"
+    },
+    {
+      "id": "evidence.migrations",
+      "status": "missing",
+      "reason": "Supply a hash-bound evidence file"
+    },
+    {
+      "id": "evidence.permissions",
+      "status": "missing",
+      "reason": "Supply a hash-bound evidence file"
+    },
+    {
+      "id": "evidence.inboxDelivery",
+      "status": "missing",
+      "reason": "Supply a hash-bound evidence file"
+    },
+    {
+      "id": "evidence.fixtures",
+      "status": "missing",
+      "reason": "Supply a hash-bound evidence file"
+    },
+    {
+      "id": "evidence.cleanup",
+      "status": "missing",
+      "reason": "Supply a hash-bound evidence file"
+    },
+    {
+      "id": "deployment.identity",
+      "status": "missing",
+      "reason": "Run with --probe to verify the deployment identity and health"
+    }
+  ],
+  "blockers": [
+    "deployment.build: Build must match reviewed source baseline; review source changes before updating it",
+    "database.isolation: Supply distinct staging and production Supabase project references",
+    "identities.customer: Referenced email/password environment variables must be populated",
+    "identities.otherCustomer: Referenced email/password environment variables must be populated",
+    "identities.admin: Referenced email/password environment variables must be populated",
+    "identities.distinct: Customer, other customer and admin must be distinct identities",
+    "inbox: Controlled inbox origin and referenced credential must be configured; delivery is not inferred",
+    "fixtures.namespace: Supply a run-owned zeouf-staging namespace",
+    "operator.confirmation: Supply explicit reviewer confirmation and a valid review timestamp",
+    "evidence.databaseIsolation: Supply a hash-bound evidence file",
+    "evidence.migrations: Supply a hash-bound evidence file",
+    "evidence.permissions: Supply a hash-bound evidence file",
+    "evidence.inboxDelivery: Supply a hash-bound evidence file",
+    "evidence.fixtures: Supply a hash-bound evidence file",
+    "evidence.cleanup: Supply a hash-bound evidence file",
+    "deployment.identity: Run with --probe to verify the deployment identity and health"
+  ],
+  "configurationSha256": "d021e5228f9ba7a550b4ecaa2b470f16028b48507103c6a92240137214bd7818",
+  "target": {
+    "origin": "https://zeouf-luxury-fashion-ecommerce-r8n1yr9zk.vercel.app",
+    "websiteRevision": "4e1a3acc31c36499efbb3a71100927fa3480fff1"
+  }
+}

@@ -1,0 +1,602 @@
+{
+  "frameworkBaseline": "df94db96826c3226abc77422d2234c7d3db92ea1",
+  "deploymentRevision": "4e1a3acc31c36499efbb3a71100927fa3480fff1",
+  "changes": [
+    {
+      "status": "M",
+      "path": ".env.example"
+    },
+    {
+      "status": "M",
+      "path": ".github/workflows/ci-local.yml"
+    },
+    {
+      "status": "M",
+      "path": ".github/workflows/requirements.yml"
+    },
+    {
+      "status": "M",
+      "path": ".github/workflows/storefront.yml"
+    },
+    {
+      "status": "M",
+      "path": "README.md"
+    },
+    {
+      "status": "M",
+      "path": "architecture.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/BRD.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/ENGINEERING_CASE_STUDY.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/INTEGRATION_TESTING.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/LIVE_ACCEPTANCE.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/OPERATIONS.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/QA_TESTING_GUIDE.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/README.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/REQUIREMENTS_TRACEABILITY.csv"
+    },
+    {
+      "status": "A",
+      "path": "docs/V1_BASELINE.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/V1_COMPLETION_PLAN.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/V1_RELEASE_REPORT.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/requirements-history.json"
+    },
+    {
+      "status": "M",
+      "path": "docs/requirements-reviews.json"
+    },
+    {
+      "status": "M",
+      "path": "docs/requirements-source-snapshot.json"
+    },
+    {
+      "status": "M",
+      "path": "migrate-products.js"
+    },
+    {
+      "status": "M",
+      "path": "next.config.ts"
+    },
+    {
+      "status": "M",
+      "path": "package-lock.json"
+    },
+    {
+      "status": "M",
+      "path": "package.json"
+    },
+    {
+      "status": "M",
+      "path": "playwright.config.ts"
+    },
+    {
+      "status": "A",
+      "path": "playwright.preview.config.ts"
+    },
+    {
+      "status": "A",
+      "path": "playwright.quality.config.ts"
+    },
+    {
+      "status": "A",
+      "path": "screenshots/v1/assistant-desktop.png"
+    },
+    {
+      "status": "A",
+      "path": "screenshots/v1/assistant-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "screenshots/v1/collection-desktop.png"
+    },
+    {
+      "status": "A",
+      "path": "screenshots/v1/home-desktop.png"
+    },
+    {
+      "status": "A",
+      "path": "screenshots/v1/home-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "screenshots/v1/lab-observations.json"
+    },
+    {
+      "status": "A",
+      "path": "screenshots/v1/manifest.json"
+    },
+    {
+      "status": "A",
+      "path": "screenshots/v1/product-mobile.png"
+    },
+    {
+      "status": "A",
+      "path": "scripts/admin-fixtures.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/audit-storefront.mjs"
+    },
+    {
+      "status": "A",
+      "path": "scripts/catalog-seed.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/ci_products_schema.sql"
+    },
+    {
+      "status": "A",
+      "path": "scripts/integration/harness.test.mjs"
+    },
+    {
+      "status": "A",
+      "path": "scripts/integration/manifest.mjs"
+    },
+    {
+      "status": "A",
+      "path": "scripts/integration/run.mjs"
+    },
+    {
+      "status": "A",
+      "path": "scripts/integration/scenarios.mjs"
+    },
+    {
+      "status": "A",
+      "path": "scripts/integration/scope.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/purchase.test.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/requirements.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/requirements.test.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/seed_admin_data.js"
+    },
+    {
+      "status": "M",
+      "path": "scripts/seed_orders.js"
+    },
+    {
+      "status": "M",
+      "path": "scripts/seed_postgres.js"
+    },
+    {
+      "status": "A",
+      "path": "src/app/aksesuar/[slug]/error.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/aksesuar/[slug]/loading.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/aksesuar/[slug]/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/aksesuar/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/api/admin/orders/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/app/api/admin/stock/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/app/api/admin/users/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/app/api/checkout/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/app/api/dev/create-user/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/app/api/health/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/app/api/restock-notifications/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/app/api/restock-notifications/unsubscribe/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/app/api/reviews/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/app/api/reviews/upload/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/app/api/test/reset/route.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/app/api/test/seed-user/route.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/app/ayakkabi/[slug]/error.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/ayakkabi/[slug]/loading.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/ayakkabi/[slug]/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/ayakkabi/page.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/canta/[slug]/error.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/canta/[slug]/loading.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/canta/[slug]/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/canta/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/checkout/page.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/erkek/[slug]/error.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/erkek/[slug]/loading.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/erkek/[slug]/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/erkek/page.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/kadin/[slug]/error.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/kadin/[slug]/loading.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/kadin/[slug]/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/kadin/page.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/kullanim-kosullari/layout.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/kullanim-kosullari/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/layout.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/makyaj/[slug]/error.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/makyaj/[slug]/loading.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/makyaj/[slug]/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/makyaj/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/page.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/parfum/[slug]/error.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/parfum/[slug]/loading.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/parfum/[slug]/page.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/app/parfum/page.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/privacy/layout.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/app/robots.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/app/sitemap.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/components/AdminApp.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/components/AdminDialog.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/components/Footer.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/Home.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/ModalDialog.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/components/Navbar.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/components/ProductDetailView.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/components/ProductListing.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/ProductRouteError.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/ProductRouteLoading.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/ProductStructuredData.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/admin/AdminSidebar.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/admin/Analytics.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/admin/Customers.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/admin/Dashboard.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/admin/Inventory.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/admin/Orders.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/admin/ProductForm.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/admin/Products.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/admin/Reviews.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/admin/Settings.tsx"
+    },
+    {
+      "status": "A",
+      "path": "src/components/admin/useAdminController.tsx"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/adminCatalog.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/lib/adminRead.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/adminReviews.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/assistant/confirm.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/assistant/handler.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/categories.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/lib/diagnostics.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/lib/discovery.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/lib/discoveryCatalog.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/processRestockAlerts.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/lib/productLookup.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/productMetadata.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/rateLimit.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/restockDelivery.ts"
+    },
+    {
+      "status": "M",
+      "path": "src/lib/supabase.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/lib/supabaseConfig.ts"
+    },
+    {
+      "status": "A",
+      "path": "src/lib/supabaseServerConfig.ts"
+    },
+    {
+      "status": "M",
+      "path": "supabase_purchase_safeguards_migration.sql"
+    },
+    {
+      "status": "M",
+      "path": "tests/admin.spec.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/catalog.spec.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/diagnostics.spec.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/discovery.spec.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/functional-gaps.spec.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/helpers/publicRequestGuard.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/live.spec.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/preview-config.spec.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/quality.spec.ts"
+    },
+    {
+      "status": "M",
+      "path": "tests/storefront.spec.ts"
+    },
+    {
+      "status": "A",
+      "path": "tests/supabase-config.spec.ts"
+    }
+  ]
+}

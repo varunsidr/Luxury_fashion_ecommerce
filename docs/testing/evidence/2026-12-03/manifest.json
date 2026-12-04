@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-03T11:51:08.690Z",
+  "scope": "Historical 3 December staging evidence; never proof of a later deployment",
+  "deploymentRevision": "4e1a3acc31c36499efbb3a71100927fa3480fff1",
+  "project": "dawpwzflpqdfbcfvqykx",
+  "origin": "https://zeouf-luxury-fashion-ecommerce-r8n1yr9zk.vercel.app",
+  "credentialsIncluded": false,
+  "integrationAccepted": false,
+  "files": [
+    {
+      "file": "postseed/execution.json",
+      "sha256": "975cd125ebbbb56ec6b2535229026120b90ec61b771dc131045f00b7a665a395",
+      "bytes": 729
+    },
+    {
+      "file": "postseed/readback.json",
+      "sha256": "aa0d06cc76ee3178e384e4647f823c42934ca8ae81db517ef02c1182e1ce49c9",
+      "bytes": 575
+    },
+    {
+      "file": "postseed/database-inspection.json",
+      "sha256": "873ea15a82a552e294b558f99a441ace74f089c185b7e18487fd512ff6c8ac14",
+      "bytes": 6965
+    },
+    {
+      "file": "postseed/installed-functions.json",
+      "sha256": "2813ac8d4dbe90f8e7875fa43b67328fb3f9b15f5c41160b6ce3d07f6fa45034",
+      "bytes": 22449
+    },
+    {
+      "file": "postseed/public-smoke-summary.json",
+      "sha256": "215da3ab43317c553714c3e0fd2c919228f0a2a779841fa16ac2cf276baf6422",
+      "bytes": 3389
+    },
+    {
+      "file": "preparation/public-smoke-summary.json",
+      "sha256": "a0591cab50c3b3b14f0b6a1facab9831f30d5c41bc078913436d02b35bdcc84a",
+      "bytes": 15623
+    },
+    {
+      "file": "preparation/admin-catalog-probe.json",
+      "sha256": "f2732a88e59c5e06bc792ee8d6f1b8dd2915e4bc7c43cec4ac7947f319ec31a9",
+      "bytes": 606
+    },
+    {
+      "file": "preparation/seed-local-validation.json",
+      "sha256": "0f83ec34e6bbb75c77f714a897577ced433731e882e992b6be43b5a39aaf3c73",
+      "bytes": 237
+    },
+    {
+      "file": "preparation/readiness-offline.json",
+      "sha256": "d8f4e23a5601cc4c1f645209849f26f4d095d97c5368ae36be8b976fcc347766",
+      "bytes": 4580
+    },
+    {
+      "file": "source-change-inventory.json",
+      "sha256": "49ea0e10f4098425cebfa614608e91e27c2b9daad01060be701cacb72adb8456",
+      "bytes": 11937
+    }
+  ]
+}

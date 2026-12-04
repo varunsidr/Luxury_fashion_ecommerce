@@ -1,0 +1,275 @@
+{
+  "checkedAt": "2026-12-03T11:47:38.250Z",
+  "project": "dawpwzflpqdfbcfvqykx",
+  "transport": "Supabase CLI db query --remote=<exact-project> --read-only, one request per SELECT",
+  "implementation": "Unchanged check_security_db.mjs assertion logic and imported inspectAdminCatalog; pg.Client transport replaced only for this isolated operational probe",
+  "inspectorSourceSha256": "a2460bf6a57f8d66646f211c57293c6dd428ca521b8e73fd2d4fe55f0459924f",
+  "directPostgresConnectionUsed": false,
+  "independentTransactionAcceptance": false,
+  "status": "passed",
+  "findings": [
+    {
+      "label": "reviews has RLS",
+      "passed": true
+    },
+    {
+      "label": "orders has RLS",
+      "passed": true
+    },
+    {
+      "label": "order_items has RLS",
+      "passed": true
+    },
+    {
+      "label": "api_rate_limits has RLS",
+      "passed": true
+    },
+    {
+      "label": "checkout_attempts has RLS",
+      "passed": true
+    },
+    {
+      "label": "products has RLS",
+      "passed": true
+    },
+    {
+      "label": "product_size_stock has RLS",
+      "passed": true
+    },
+    {
+      "label": "review-images bucket is private",
+      "passed": true
+    },
+    {
+      "label": "reviews has only the approved-or-author SELECT policy",
+      "passed": true
+    },
+    {
+      "label": "orders has no customer INSERT policy",
+      "passed": true
+    },
+    {
+      "label": "order_items has no customer INSERT policy",
+      "passed": true
+    },
+    {
+      "label": "anon_review_insert denied",
+      "passed": true
+    },
+    {
+      "label": "customer_review_insert denied",
+      "passed": true
+    },
+    {
+      "label": "customer_review_update denied",
+      "passed": true
+    },
+    {
+      "label": "customer_review_delete denied",
+      "passed": true
+    },
+    {
+      "label": "anon_limit_read denied",
+      "passed": true
+    },
+    {
+      "label": "customer_limit_read denied",
+      "passed": true
+    },
+    {
+      "label": "anon_attempt_read denied",
+      "passed": true
+    },
+    {
+      "label": "customer_attempt_read denied",
+      "passed": true
+    },
+    {
+      "label": "customer_limit_rpc denied",
+      "passed": true
+    },
+    {
+      "label": "service_limit_rpc allowed",
+      "passed": true
+    },
+    {
+      "label": "legacy checkout RPC is removed",
+      "passed": true
+    },
+    {
+      "label": "public.create_checkout_order(uuid,jsonb,jsonb,text,uuid) exists and is service-only",
+      "passed": true
+    },
+    {
+      "label": "public.set_product_stock(uuid,text,integer) exists and is service-only",
+      "passed": true
+    },
+    {
+      "label": "public.save_admin_product(uuid,jsonb) exists and is service-only",
+      "passed": true
+    },
+    {
+      "label": "anon products INSERT denied",
+      "passed": true
+    },
+    {
+      "label": "anon products UPDATE denied",
+      "passed": true
+    },
+    {
+      "label": "anon products DELETE denied",
+      "passed": true
+    },
+    {
+      "label": "authenticated products INSERT denied",
+      "passed": true
+    },
+    {
+      "label": "authenticated products UPDATE denied",
+      "passed": true
+    },
+    {
+      "label": "authenticated products DELETE denied",
+      "passed": true
+    },
+    {
+      "label": "anon product_size_stock INSERT denied",
+      "passed": true
+    },
+    {
+      "label": "anon product_size_stock UPDATE denied",
+      "passed": true
+    },
+    {
+      "label": "anon product_size_stock DELETE denied",
+      "passed": true
+    },
+    {
+      "label": "authenticated product_size_stock INSERT denied",
+      "passed": true
+    },
+    {
+      "label": "authenticated product_size_stock UPDATE denied",
+      "passed": true
+    },
+    {
+      "label": "authenticated product_size_stock DELETE denied",
+      "passed": true
+    },
+    {
+      "label": "product-images is public with a 2 MiB JPEG/PNG/WebP limit",
+      "passed": true
+    },
+    {
+      "label": "product-image INSERT browser guard",
+      "passed": true
+    },
+    {
+      "label": "product-image UPDATE browser guard",
+      "passed": true
+    },
+    {
+      "label": "product-image DELETE browser guard",
+      "passed": true
+    },
+    {
+      "label": "no legacy invalid product price/stock rows",
+      "passed": true
+    }
+  ],
+  "queryCount": 23,
+  "statements": [
+    {
+      "sqlSha256": "8637df51c7af7bed588a26177c9beb5765ce507ac0e201300172d80ab1b2909c",
+      "rows": 7
+    },
+    {
+      "sqlSha256": "9a2207cc4ffa0bca43ae5b4abb9e50fd165d7954cc16d47b9dfcfb44b1fe2c18",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "473590c7a31a2a986bbae0810b0615ec45b0e6ed1ba703b8a9802fdcd9a8328c",
+      "rows": 3
+    },
+    {
+      "sqlSha256": "62524d79bcb99b60700dfe78b4fefe66d39df8c49689e722b3b4b46a1a690447",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "f34060a34701096a80ed0689a0351dd0b695839eec83dece27847a1e809e15e7",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "3f596617e0b6ca8313caa1e6e22ecf2ed61874e6357f01690ddf7ab73f7f264f",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "38f6b8b515a13053edd40d91799736cf9bdea4520f60f6ffb32bf8320582e4b7",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "d2781c0adf986d4eb06aa7a079e02a3b81249d91c1794c28f414f26225f825ce",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "9ea5830dad28007f05ae89b27009f6b62e23dfa3d6ee3c430a6f1d6695e7652b",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "eaf63ca5431f3b817b37804bfdcd2501add154828e55125bf00c756c19b0e489",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "ec2c6fad1d00f7357f1ff54683e90d16f0d0c518ec3f5e38c5fc1e0af420f54a",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "3f9b9d45e01278923ec399a352b6150c6b64fa4a8699117f7130ff3b56f8273d",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "c3013435f4139d1abf30e927a6f601c3585bbe8cf46ef32c6448378f27fb5d7b",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "7a32f42ba96490c81a1b94791bdaeaa7ca06a0b4a6f2f346e34e660c28802e17",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "02ec6b722769bb905cd6cd3476a9813508d27c5950f7d2d7dd71ed73dcc33f73",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "685a1fba253e8f492b02751e50d2a36e197ce8d8a92d94f9c0478957c88b0707",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "76e5ed9ad16f3becd4533d874691056da2fb3d274f5ba985a0c92639f965ddfe",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "a21f0654666709e740d734fd4e1ee80c13f098a47b9e51b3935e8fc6fc6b6931",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "9798a452b2ce40b4a74580f26e711baea1e9d9d6366a19239a584193a91daf9b",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "7f281de03dd15cbdf941c6e08b08f5e67eefc20cbac87899c968f9cfea04751a",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "2f01f78b2b81952417c3c1bd44899b55e1b1ac387cc5933c92f457be520f2478",
+      "rows": 1
+    },
+    {
+      "sqlSha256": "2daf9cd1667d97e4d4955b219eca924df548b8ac62bb316afab0d010883ad372",
+      "rows": 3
+    },
+    {
+      "sqlSha256": "7820206b5535248fe458b5fe17f264cdef520d373fcfffa553c192dd44855e5b",
+      "rows": 1
+    }
+  ]
+}

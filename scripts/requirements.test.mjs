@@ -145,6 +145,25 @@ test('fingerprints normalize line endings, track deletions, and exclude secrets 
   assert.deepEqual(changedSources(sourceFingerprints(root), before), ['src/page.ts']);
 });
 
+test('Supabase CLI caches do not bind source review to a local project', (t) => {
+  const root = fixture(t);
+  mkdirSync(join(root, 'supabase/migrations'), { recursive: true });
+  writeFileSync(join(root, 'supabase/config.toml'), 'project_id = "fixture"\n');
+  writeFileSync(join(root, 'supabase/migrations/001.sql'), 'select 1;\n');
+  review(root, { summary: 'Review portable Supabase source.', impacted: ['OPS-01'], now });
+  const before = sourceFingerprints(root);
+  for (const directory of ['.temp', '.branches']) {
+    mkdirSync(join(root, 'supabase', directory));
+    writeFileSync(join(root, 'supabase', directory, 'linked-project.json'), '{"project":"local-only"}\n');
+  }
+  assert.deepEqual(sourceFingerprints(root), before);
+  assert.doesNotThrow(() => check(root));
+  assert.ok(before['supabase/config.toml']);
+  assert.ok(before['supabase/migrations/001.sql']);
+  writeFileSync(join(root, 'supabase/config.toml'), 'project_id = "changed"\n');
+  assert.throws(() => check(root), /Website source changed/);
+});
+
 test('sync is idempotent and archives manual evidence only once after a requirement edit', (t) => {
   const root = fixture(t);
   writeFileSync(join(root, 'docs/REQUIREMENTS_TRACEABILITY.csv'),

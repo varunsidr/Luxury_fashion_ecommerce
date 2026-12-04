@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-03T11:48:42.914Z",
+  "project": "dawpwzflpqdfbcfvqykx",
+  "products": 408,
+  "categories": {
+    "Makeup": 31,
+    "Women's Skirt": 30,
+    "Perfume": 30,
+    "Women's Dress": 29,
+    "Women's Trousers": 29,
+    "Women's Jacket": 29,
+    "Shoes": 29,
+    "Men's Shirt": 26,
+    "Women's Blouse & Shirt": 27,
+    "Bags": 30,
+    "Men's Jacket": 29,
+    "Accessories": 31,
+    "Men's Trousers": 29,
+    "Men's Suit": 29
+  },
+  "sizeRows": 9,
+  "expectedUniqueNames": 408,
+  "sourceEntries": 410,
+  "metadataAndStockMismatches": [],
+  "passed": true
+}

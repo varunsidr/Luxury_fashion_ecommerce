@@ -1,0 +1,196 @@
+{
+  "scope": "Initial protected public smoke before catalog population; first failures retained",
+  "stats": {
+    "startTime": "2026-12-02T17:57:51.299Z",
+    "duration": 204623.32700000002,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 10,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "deployed homepage and collection links load",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 4260,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed women collection shows live products",
+      "status": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "durationMs": 16282,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('product-listing-grid')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('product-listing-grid') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('product-listing-grid')\u001b[22m\n\n\n  24 |   const response = await page.goto(path);\n  25 |   expect(response?.ok()).toBe(true);\n> 26 |   await expect(page.getByTestId(\"product-listing-grid\")).toBeVisible();\n     |                                                          ^\n  27 |   await expect(page.locator(\"article\").first()).toBeVisible();\n  28 |   await expect(page.getByTestId(\"product-listing-loading\")).toHaveCount(0);\n  29 |   await expect(page.getByTestId(\"product-listing-empty\")).toHaveCount(0);\n    at collection (C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:26:58)\n    at C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:48:5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "deployed men collection shows live products",
+      "status": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "durationMs": 16591,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('product-listing-grid')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('product-listing-grid') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('product-listing-grid')\u001b[22m\n\n\n  24 |   const response = await page.goto(path);\n  25 |   expect(response?.ok()).toBe(true);\n> 26 |   await expect(page.getByTestId(\"product-listing-grid\")).toBeVisible();\n     |                                                          ^\n  27 |   await expect(page.locator(\"article\").first()).toBeVisible();\n  28 |   await expect(page.getByTestId(\"product-listing-loading\")).toHaveCount(0);\n  29 |   await expect(page.getByTestId(\"product-listing-empty\")).toHaveCount(0);\n    at collection (C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:26:58)\n    at C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:48:5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "deployed perfume collection shows live products",
+      "status": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "durationMs": 16422,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('product-listing-grid')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('product-listing-grid') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('product-listing-grid')\u001b[22m\n\n\n  24 |   const response = await page.goto(path);\n  25 |   expect(response?.ok()).toBe(true);\n> 26 |   await expect(page.getByTestId(\"product-listing-grid\")).toBeVisible();\n     |                                                          ^\n  27 |   await expect(page.locator(\"article\").first()).toBeVisible();\n  28 |   await expect(page.getByTestId(\"product-listing-loading\")).toHaveCount(0);\n  29 |   await expect(page.getByTestId(\"product-listing-empty\")).toHaveCount(0);\n    at collection (C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:26:58)\n    at C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:48:5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "deployed shoes collection shows live products",
+      "status": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "durationMs": 16456,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('product-listing-grid')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('product-listing-grid') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('product-listing-grid')\u001b[22m\n\n\n  24 |   const response = await page.goto(path);\n  25 |   expect(response?.ok()).toBe(true);\n> 26 |   await expect(page.getByTestId(\"product-listing-grid\")).toBeVisible();\n     |                                                          ^\n  27 |   await expect(page.locator(\"article\").first()).toBeVisible();\n  28 |   await expect(page.getByTestId(\"product-listing-loading\")).toHaveCount(0);\n  29 |   await expect(page.getByTestId(\"product-listing-empty\")).toHaveCount(0);\n    at collection (C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:26:58)\n    at C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:48:5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "deployed accessories collection shows live products",
+      "status": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "durationMs": 16406,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('product-listing-grid')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('product-listing-grid') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('product-listing-grid')\u001b[22m\n\n\n  24 |   const response = await page.goto(path);\n  25 |   expect(response?.ok()).toBe(true);\n> 26 |   await expect(page.getByTestId(\"product-listing-grid\")).toBeVisible();\n     |                                                          ^\n  27 |   await expect(page.locator(\"article\").first()).toBeVisible();\n  28 |   await expect(page.getByTestId(\"product-listing-loading\")).toHaveCount(0);\n  29 |   await expect(page.getByTestId(\"product-listing-empty\")).toHaveCount(0);\n    at collection (C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:26:58)\n    at C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:48:5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "deployed bags collection shows live products",
+      "status": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "durationMs": 16418,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('product-listing-grid')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('product-listing-grid') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('product-listing-grid')\u001b[22m\n\n\n  24 |   const response = await page.goto(path);\n  25 |   expect(response?.ok()).toBe(true);\n> 26 |   await expect(page.getByTestId(\"product-listing-grid\")).toBeVisible();\n     |                                                          ^\n  27 |   await expect(page.locator(\"article\").first()).toBeVisible();\n  28 |   await expect(page.getByTestId(\"product-listing-loading\")).toHaveCount(0);\n  29 |   await expect(page.getByTestId(\"product-listing-empty\")).toHaveCount(0);\n    at collection (C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:26:58)\n    at C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:48:5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "deployed makeup collection shows live products",
+      "status": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "durationMs": 16440,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('product-listing-grid')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('product-listing-grid') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('product-listing-grid')\u001b[22m\n\n\n  24 |   const response = await page.goto(path);\n  25 |   expect(response?.ok()).toBe(true);\n> 26 |   await expect(page.getByTestId(\"product-listing-grid\")).toBeVisible();\n     |                                                          ^\n  27 |   await expect(page.locator(\"article\").first()).toBeVisible();\n  28 |   await expect(page.getByTestId(\"product-listing-loading\")).toHaveCount(0);\n  29 |   await expect(page.getByTestId(\"product-listing-empty\")).toHaveCount(0);\n    at collection (C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:26:58)\n    at C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:48:5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "deployed search returns products",
+      "status": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "durationMs": 17449,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('article').first()\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('article').first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('article').first()\u001b[22m\n\n\n  57 |   await page.getByTestId(\"navbar-search-input\").press(\"Enter\");\n  58 |   await expect(page).toHaveURL(/\\/search\\?q=perfume$/);\n> 59 |   await expect(page.locator(\"article\").first()).toBeVisible();\n     |                                                 ^\n  60 |   await expect(page.getByText(\"No results found.\", { exact: true })).toHaveCount(0);\n  61 | });\n  62 |\n    at C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:59:49"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "deployed product card opens the matching product detail",
+      "status": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "durationMs": 15886,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('product-listing-grid')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('product-listing-grid') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('product-listing-grid')\u001b[22m\n\n\n  24 |   const response = await page.goto(path);\n  25 |   expect(response?.ok()).toBe(true);\n> 26 |   await expect(page.getByTestId(\"product-listing-grid\")).toBeVisible();\n     |                                                          ^\n  27 |   await expect(page.locator(\"article\").first()).toBeVisible();\n  28 |   await expect(page.getByTestId(\"product-listing-loading\")).toHaveCount(0);\n  29 |   await expect(page.getByTestId(\"product-listing-empty\")).toHaveCount(0);\n    at collection (C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:26:58)\n    at C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:64:3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "deployed mobile navigation opens a clothing collection",
+      "status": "unexpected",
+      "attempts": [
+        {
+          "status": "failed",
+          "durationMs": 17149,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('product-listing-grid')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('product-listing-grid') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('product-listing-grid')\u001b[22m\n\n\n  78 |   await menu.getByRole(\"link\", { name: \"Dress\", exact: true }).click();\n  79 |   await expect(page).toHaveURL(/\\/women\\/dress$/);\n> 80 |   await expect(page.getByTestId(\"product-listing-grid\")).toBeVisible();\n     |                                                          ^\n  81 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);\n  82 | });\n  83 |\n    at C:\\Users\\varun\\Desktop\\Personal Projects\\els-ecommerce-git-main\\els-ecommerce-git-main\\tests\\live.spec.ts:80:58"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "deployed public information pages are accessible",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2786,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed admin login renders without submitting credentials",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1109,
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

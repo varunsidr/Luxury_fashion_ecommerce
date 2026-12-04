@@ -1972,5 +1972,88 @@
     ],
     "source_digest": "ae6aec57008d7030d681482a1ed78e22beed45c2a4d6e76ae93acb040187dc59",
     "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-12-02T18:03:10.072Z",
+    "summary": "Record authorized Vercel Preview access, independently verified staging health identity, 3 passing and 10 failing guarded public smoke cases, zero public catalog visibility, and credential/evidence limits; no application behavior or hosted data changed",
+    "requirement_ids": [
+      "OPS-01",
+      "OPS-08",
+      "OPS-18"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [],
+    "source_digest": "ae6aec57008d7030d681482a1ed78e22beed45c2a4d6e76ae93acb040187dc59",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-12-02T18:30:46.195Z",
+    "summary": "Prepare schema-validated framework inputs and copyable task, verify GitHub and privileged empty staging catalog, record approved canonical 408-product seed local validation and pending Supabase login, and retain old-baseline, hosting, public-guard and integration prerequisite limits",
+    "requirement_ids": [
+      "OPS-01",
+      "OPS-08",
+      "OPS-12",
+      "OPS-16",
+      "OPS-18",
+      "ADM-01",
+      "PRD-02"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [],
+    "source_digest": "ae6aec57008d7030d681482a1ed78e22beed45c2a4d6e76ae93acb040187dc59",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-12-03T11:50:16.914Z",
+    "summary": "Complete approved staging catalog seed with 408 canonical products and nine size rows, verify all metadata/stock, record 13 passing unchanged public cases and 42 inspector assertions via read-only management transport, retain earlier failures and direct-Postgres/integration limits",
+    "requirement_ids": [
+      "OPS-08",
+      "OPS-09",
+      "OPS-12",
+      "OPS-16",
+      "OPS-18",
+      "NFR-01"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      "supabase/.temp/linked-project.json"
+    ],
+    "source_digest": "6741d0aeed164db27f2dc1c4612127b783d0a931717e555902ad65bead01c285",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-12-04T07:59:11.893Z",
+    "summary": "Publish the seeded staging handoff and checksum-verified nonsecret evidence, distinguish hosted Preview from disposable local framework startup, and preserve deployment identity, credential and integration-acceptance limits",
+    "requirement_ids": [
+      "OPS-08",
+      "OPS-09",
+      "OPS-12",
+      "OPS-13",
+      "OPS-16",
+      "OPS-18"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [],
+    "source_digest": "6741d0aeed164db27f2dc1c4612127b783d0a931717e555902ad65bead01c285",
+    "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-12-04T08:00:22.595Z",
+    "summary": "Publish tracked staging evidence and local-versus-hosted startup instructions; fix source-review portability by excluding ignored Supabase CLI caches while retaining config/migration drift checks",
+    "requirement_ids": [
+      "OPS-06",
+      "OPS-08",
+      "OPS-09",
+      "OPS-12",
+      "OPS-13",
+      "OPS-16",
+      "OPS-18"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      "supabase/.temp/linked-project.json"
+    ],
+    "source_digest": "ae6aec57008d7030d681482a1ed78e22beed45c2a4d6e76ae93acb040187dc59",
+    "evidence": "Documentation/source review; not test execution"
   }
 ]

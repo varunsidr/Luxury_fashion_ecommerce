@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-02T18:25:52.942Z",
+  "mode": "isolated-minimal-postgresql-schema",
+  "counts": {
+    "products": 408,
+    "categories": 14,
+    "size_rows": 9
+  },
+  "existingCatalogRefused": true,
+  "hostedExecution": false
+}

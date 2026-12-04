@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "status": "catalog-seeded-public-smoke-passed-integration-pending",
+  "application": {
+    "repository": "varunsidr/Luxury_fashion_ecommerce",
+    "branch": "release/v1-candidate-2026-12-01",
+    "deploymentRevision": "4e1a3acc31c36499efbb3a71100927fa3480fff1",
+    "origin": "https://zeouf-luxury-fashion-ecommerce-r8n1yr9zk.vercel.app",
+    "environment": "staging",
+    "githubDeploymentId": 8201335762,
+    "githubDeploymentStatusId": 23626906478,
+    "vercelDeploymentId": "dpl_J25SDfPDmfyLaCHyyidKCQriUTFS",
+    "supabaseProjectRef": "dawpwzflpqdfbcfvqykx",
+    "supabaseOrigin": "https://dawpwzflpqdfbcfvqykx.supabase.co",
+    "requirementsCount": 144
+  },
+  "framework": {
+    "directoryName": "Playwright_framework_agentMCP_SelfHealing/pw-mcp-demo",
+    "checkoutRevision": "77945fa6c517ba9cd19741a16004a156bf3a7740",
+    "reviewedApplicationRevision": "df94db96826c3226abc77422d2234c7d3db92ea1",
+    "baselineReviewRequired": true,
+    "publicCommand": "npm run test:ecommerce:read-only -- --retries=0 --workers=1",
+    "offlineReadinessCommand": "npm run staging:ecommerce:readiness -- <staging-config.json> <new-report-directory>",
+    "localIntegrationCommandScope": "test:ecommerce:integration creates disposable loopback Supabase; it does not target the hosted Preview"
+  },
+  "verified": {
+    "health": {
+      "checkedAt": "2026-12-02T18:11:18.571Z",
+      "status": 200,
+      "identityMatched": true
+    },
+    "adminInspection": {
+      "checkedAt": "2026-12-02T18:11:18.571Z",
+      "loginStatus": 200,
+      "catalogStatus": 200,
+      "privilegedProductCount": 0,
+      "sizeRowCount": 0,
+      "conclusion": "Staging catalog is empty even through the server service-role catalog read",
+      "historicalPreSeedObservation": true
+    },
+    "publicSmoke": {
+      "passed": 13,
+      "failed": 0,
+      "retried": 0,
+      "durationMs": 33747.981,
+      "startedAt": "2026-12-03T11:45:25.648Z",
+      "scope": "Existing unchanged 13-case protected public suite; no app authentication; traces disabled"
+    },
+    "initialPublicSmoke": {
+      "passed": 3,
+      "failed": 10,
+      "retried": 0,
+      "scope": "Existing application 13-case Chromium public suite with hosting-only access; no customer/admin app authentication",
+      "failedPrerequisite": "Populated staging catalog"
+    },
+    "catalogSeed": {
+      "committedAt": "2026-12-03T11:44:38.991Z",
+      "products": 408,
+      "categories": 14,
+      "sizeRows": 9,
+      "metadataAndStockMismatches": 0,
+      "sqlSha256": "f8cec0c002e45b24efe480f80f35e6473f6d2b90049f98104dfa0d0faa991b20"
+    },
+    "databaseInspection": {
+      "checkedAt": "2026-12-03T11:47:38.250Z",
+      "assertions": 42,
+      "passed": 42,
+      "transport": "Supabase CLI db query --remote=<exact-project> --read-only, one request per SELECT",
+      "directPostgresConnectionUsed": false,
+      "independentTransactionAcceptance": false
+    },
+    "installedFunctionDefinitions": {
+      "count": 8,
+      "localMigrationHashes": 5,
+      "semanticsReviewed": false,
+      "manifestApproved": false
+    }
+  },
+  "handoffDocuments": [
+    "docs/TEST_FRAMEWORK_HANDOFF.md",
+    "docs/BRD.md",
+    "docs/QA_TESTING_GUIDE.md",
+    "docs/LIVE_ACCEPTANCE.md",
+    "docs/INTEGRATION_TESTING.md",
+    "docs/REQUIREMENTS_TRACEABILITY.csv",
+    "docs/testing/staging-preview.example.json"
+  ],
+  "remaining": [
+    {
+      "id": "catalog",
+      "status": "completed",
+      "action": "Verify existing counts; do not reseed or reset stock. Initial failures retained and public rerun passed 13/13.",
+      "sourceEntries": 410,
+      "expectedInsertedProducts": 408,
+      "expectedSizeRows": 9,
+      "skippedDuplicateNames": 2,
+      "databaseCategories": 14,
+      "localValidation": "Passed in isolated minimal PostgreSQL, including nonempty refusal",
+      "hostedExecution": true
+    },
+    {
+      "id": "baseline",
+      "status": "blocked",
+      "action": "Review application changes from the framework baseline to the deployed revision, then update framework baseline, hashes and mappings together"
+    },
+    {
+      "id": "hosting",
+      "status": "blocked-in-framework",
+      "action": "Supply exact-host Vercel hosting access to framework browser/API/health paths without logging credentials or recording them in traces; CLI login alone is insufficient"
+    },
+    {
+      "id": "public-guards",
+      "status": "needs-framework-review",
+      "action": "Preserve method guards and reject helper/logout/unsubscribe GET paths before external public runs"
+    },
+    {
+      "id": "database",
+      "status": "missing-private-input",
+      "action": "Supply explicit staging PostgreSQL connection for independent sessions, verify production isolation and review retained installed functions; all 42 inspector assertions already passed through read-only CLI transport"
+    },
+    {
+      "id": "identities",
+      "status": "partially-available",
+      "action": "Staging admin login is verified; provision dedicated confirmed A/B customers and transfer their credentials privately to the runner"
+    },
+    {
+      "id": "fixtures",
+      "status": "missing",
+      "action": "Create unique run namespace, reviewed run-owned UUID manifest, function hashes and cleanup evidence before enabling scoped writes"
+    },
+    {
+      "id": "mail-provider",
+      "status": "missing-optional-service-inputs",
+      "action": "Controlled inbox, scheduler evidence and bounded provider authorization are required for their cases; do not fabricate passing evidence"
+    }
+  ],
+  "credentialTransfer": {
+    "valuesIncluded": false,
+    "localStagingAdminSource": "test-results/staging-setup/admin-login.json (ignored/private; load in memory only)",
+    "applicationRunner": "Use the INTEGRATION_* contract in docs/INTEGRATION_TESTING.md; do not rename it to the external framework's ECOMMERCE_* contract",
+    "attestationIncluded": false,
+    "writeAuthorizationIncluded": false,
+    "catalogSeedApproval": "User approved the existing 410 demo entries and size stock in staging dawpwzflpqdfbcfvqykx only; existing name deduplication yields 408 inserts. Integration writes and schema migrations are not included."
+  },
+  "versionedEvidence": {
+    "manifest": "docs/testing/evidence/2026-12-03/manifest.json",
+    "portable": true,
+    "credentialsIncluded": false,
+    "scope": "Recorded deployment and 3 December configuration only; initial failures retained"
+  }
+}

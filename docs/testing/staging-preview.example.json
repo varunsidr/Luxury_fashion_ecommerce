@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "projectId": "zeouf",
+  "deployment": {
+    "origin": "https://zeouf-luxury-fashion-ecommerce-r8n1yr9zk.vercel.app",
+    "websiteRevision": "4e1a3acc31c36499efbb3a71100927fa3480fff1",
+    "deploymentId": 8201335762,
+    "environment": "Preview"
+  },
+  "database": {
+    "projectRef": "dawpwzflpqdfbcfvqykx",
+    "productionProjectRef": null,
+    "origin": "https://dawpwzflpqdfbcfvqykx.supabase.co"
+  },
+  "identities": {
+    "customer": {
+      "emailEnv": "ECOMMERCE_TEST_USER_EMAIL",
+      "passwordEnv": "ECOMMERCE_TEST_USER_PASSWORD"
+    },
+    "otherCustomer": {
+      "emailEnv": "ECOMMERCE_SECOND_USER_EMAIL",
+      "passwordEnv": "ECOMMERCE_SECOND_USER_PASSWORD"
+    },
+    "admin": {
+      "emailEnv": "ECOMMERCE_ADMIN_USERNAME",
+      "passwordEnv": "ECOMMERCE_ADMIN_PASSWORD"
+    }
+  },
+  "inbox": {
+    "origin": null,
+    "tokenEnv": "ECOMMERCE_INBOX_TOKEN"
+  },
+  "runNamespace": null,
+  "evidence": {
+    "databaseIsolation": null,
+    "migrations": null,
+    "permissions": null,
+    "inboxDelivery": null,
+    "fixtures": null,
+    "cleanup": null
+  },
+  "attestation": {
+    "confirmed": false,
+    "reviewer": null,
+    "reviewedAt": null
+  }
+}

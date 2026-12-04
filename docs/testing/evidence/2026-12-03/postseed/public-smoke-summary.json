@@ -1,0 +1,156 @@
+{
+  "scope": "Unchanged 13-case public smoke after approved staging seed; no app authentication; zero retries",
+  "stats": {
+    "startTime": "2026-12-03T11:45:25.648Z",
+    "duration": 33747.981,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "deployed homepage and collection links load",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 8279,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed women collection shows live products",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2517,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed men collection shows live products",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1193,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed perfume collection shows live products",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1779,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed shoes collection shows live products",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1805,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed accessories collection shows live products",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1766,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed bags collection shows live products",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2179,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed makeup collection shows live products",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1767,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed search returns products",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1722,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed product card opens the matching product detail",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 3470,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed mobile navigation opens a clothing collection",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1928,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed public information pages are accessible",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1561,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "deployed admin login renders without submitting credentials",
+      "status": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1434,
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

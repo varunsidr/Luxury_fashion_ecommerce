@@ -228,6 +228,9 @@ export function sourceFingerprints(root) {
     if (!existsSync(join(root, dir))) return;
     for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
       const path = `${dir}/${entry.name}`;
+      // Supabase ignores these machine-local CLI caches; a clean CI checkout
+      // must review the same configuration and migrations without them.
+      if (path === 'supabase/.temp' || path === 'supabase/.branches') continue;
       if (entry.isDirectory()) walk(path);
       else if (entry.isFile() && extension.test(path) && !/^scripts\/requirements(?:\.test)?\.mjs$/.test(path)) files.push(path);
     }

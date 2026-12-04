@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-02T18:11:18.571Z",
+  "origin": "https://zeouf-luxury-fashion-ecommerce-r8n1yr9zk.vercel.app",
+  "healthStatus": 200,
+  "health": {
+    "status": "ok",
+    "time": "2026-12-02T18:11:16.104Z",
+    "revision": "4e1a3acc31c36499efbb3a71100927fa3480fff1",
+    "environment": "staging",
+    "catalogProject": "dawpwzflpqdfbcfvqykx"
+  },
+  "loginStatus": 200,
+  "catalogStatus": 200,
+  "privilegedProductCount": 0,
+  "sizeRowCount": 0,
+  "categoryCounts": {},
+  "writes": "Only the explicit admin login and its rate-limit counters; no catalog, stock, account or fixture data modified"
+}

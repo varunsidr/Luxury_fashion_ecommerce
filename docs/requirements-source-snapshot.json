@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-02T11:09:16.580Z",
+  "reviewed_at": "2026-12-04T08:00:22.595Z",
   "files": {
     ".env.example": "a75402a6e02f09e33224cac11e9d997cdcbc5011871ec805a66f1fa8bead90c7",
     ".github/workflows/ci-local.yml": "e9decfce13adba372d337918579011f93bc30ed2c9c3c827dd0dea842cf83a4c",
