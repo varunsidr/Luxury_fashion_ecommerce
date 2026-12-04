@@ -17252,5 +17252,65 @@
       "owner": "",
       "notes": ""
     }
+  },
+  {
+    "archived_at": "2026-12-04T08:02:12.294Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-06",
+      "module": "Content and operational utilities",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "Requirements CI shall run the checked-in synchronization regression tests. Build and lint shall reject stale derived documentation, unreviewed tracked website source, or a mismatched review snapshot/log. All four browser configurations, including playwright.assistant.config.ts, require source review. Supabase's ignored .temp and .branches CLI caches shall be excluded from fingerprints so clean CI does not depend on local project state; configuration and migrations remain reviewed inputs. Synchronization preserves manual fields and archives changed/retired rows; affected executed results become Needs retest. An explicit descriptive review shall never mark tests Passed.",
+      "source_codes": "REQTOOLS",
+      "qa_focus": "Missing snapshot, source drift, assistant config coverage, CSV manual evidence, retired IDs, repeated sync, review assertions, ignored Supabase cache versus reviewed config/migrations",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-04T08:02:12.294Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-08",
+      "module": "Content and operational utilities",
+      "priority": "P1",
+      "implementation_state": "I",
+      "requirement_and_acceptance": "npm run test:live shall run optional Chromium public-browsing checks against the deployed Vercel origin, with PLAYWRIGHT_BASE_URL accepting another HTTP(S) origin without credentials/path/query/fragment. No local server is launched or authenticated storage reused. The suite checks homepage, seven populated collections without fallback warnings, search, product detail, mobile navigation, information pages and admin login rendering. It blocks mutating HTTP methods and known helper/logout paths, and fails attempted writes. It does not authenticate, submit commerce/customer/admin changes or establish their acceptance. Artifacts use test-results/live; live checks remain separate from deployment-racing push CI. The live-acceptance runbook separately specifies configured-service, permission, mail and independent-session concurrency cases with revision/configuration evidence; it is a specification, not an implemented integration runner or passing result. Public smoke blocks data-changing GET unsubscribe links as well as mutating methods and helper/logout paths.",
+      "source_codes": "LIVETEST, LIVEACCEPT, REQTOOLS",
+      "qa_focus": "Correct target, no local startup, public data available, state-changing requests blocked, separate artifacts, runbook coverage and acceptance limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
+  },
+  {
+    "archived_at": "2026-12-04T08:02:12.294Z",
+    "reason": "source_change_review",
+    "changed_fields": [],
+    "row": {
+      "requirement_id": "OPS-16",
+      "module": "Nonfunctional requirements",
+      "priority": "P1",
+      "implementation_state": "P",
+      "requirement_and_acceptance": "A separate opt-in staging runner shall require an explicit HTTPS origin, immutable revision, project/database identity, dedicated accounts, run-owned UUIDs, local migration checksums and reviewed installed-function hashes before writes. Cases report independent Passed/Failed/Blocked outcomes in unique retained directories; missing mail/provider inputs block only dependent cases. Cleanup verifies exact fixture/order ownership and never resets shared data. Direct SQL checkout shall use the current user/items/address/payment/attempt-key signature; isolated migration tests verify persisted snapshots and account-scoped replay through the same helper. Local checks establish guard/SQL contract behavior only; configured execution and remaining runbook coverage are pending.",
+      "source_codes": "INTEGRATION, PURCHASEMIG",
+      "qa_focus": "No default production target, mismatched identity/scope denial, current checkout SQL signature and per-account replay, independent DB sessions, redacted incremental reports, cleanup failure, explicit external authorization; see runbook coverage limits",
+      "known_gap_ids": "",
+      "test_case_ids": "",
+      "execution_status": "Not executed",
+      "defect_ids": "",
+      "owner": "",
+      "notes": ""
+    }
   }
 ]

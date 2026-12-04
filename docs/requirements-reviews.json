@@ -2055,5 +2055,20 @@
     ],
     "source_digest": "ae6aec57008d7030d681482a1ed78e22beed45c2a4d6e76ae93acb040187dc59",
     "evidence": "Documentation/source review; not test execution"
+  },
+  {
+    "reviewed_at": "2026-12-04T08:02:12.294Z",
+    "summary": "Keep published evidence hashes identical across Windows/Linux with reviewed LF attributes, retaining ignored-cache exclusions and configuration/migration review",
+    "requirement_ids": [
+      "OPS-06",
+      "OPS-08",
+      "OPS-16"
+    ],
+    "no_functional_change": false,
+    "changed_sources": [
+      ".gitattributes"
+    ],
+    "source_digest": "9fc1d264acf77e69cf3f081d4edf532e7702ad70d125d59ce15bf046a260fb41",
+    "evidence": "Documentation/source review; not test execution"
   }
 ]

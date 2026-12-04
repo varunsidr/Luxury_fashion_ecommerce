@@ -143,6 +143,8 @@ test('fingerprints normalize line endings, track deletions, and exclude secrets 
   assert.deepEqual(sourceFingerprints(root), before);
   rmSync(join(root, 'src/page.ts'));
   assert.deepEqual(changedSources(sourceFingerprints(root), before), ['src/page.ts']);
+  writeFileSync(join(root, '.gitattributes'), 'docs/testing/evidence/**/*.json text eol=lf\n');
+  assert.ok(sourceFingerprints(root)['.gitattributes']);
 });
 
 test('Supabase CLI caches do not bind source review to a local project', (t) => {

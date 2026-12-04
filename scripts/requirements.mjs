@@ -240,7 +240,7 @@ export function sourceFingerprints(root) {
     if (entry.isFile() && (/\.sql$/.test(entry.name) || [
       'package.json', 'package-lock.json', 'next.config.ts', 'middleware.ts', 'tsconfig.json', 'playwright.config.ts', 'playwright.catalog.config.ts', 'playwright.live.config.ts', 'playwright.assistant.config.ts', 'playwright.quality.config.ts', 'playwright.preview.config.ts',
       'postcss.config.mjs', 'migrate-products.js', 'upload-images.js',
-      '.env.example', 'docker-compose.yml', 'README.md', 'architecture.md', 'SECURITY.md',
+      '.env.example', '.gitattributes', 'docker-compose.yml', 'README.md', 'architecture.md', 'SECURITY.md',
     ].includes(entry.name))) files.push(entry.name);
   }
   return Object.fromEntries(files.sort().map((path) => [path, hash(read(root, path))]));

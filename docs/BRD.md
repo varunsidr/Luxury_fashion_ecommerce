@@ -632,6 +632,8 @@ Staging completion follow-up, 3 December: the approved empty-catalog transaction
 
 Handoff publication review, 4 December: versioned nonsecret 3 December evidence is now linked by checksums under `docs/testing/evidence/2026-12-03/`, alongside framework inputs and the readiness example. The handoff distinguishes the existing hosted Vercel/Supabase target from the framework's disposable Docker/Supabase integration and mocked local fixture commands. Publication does not execute those startup commands, transfer credentials, grant fixture writes or certify a new deployment. A release-branch push can trigger CI/Preview creation; new results must identify the new immutable origin and actual health revision. The existing verified Preview and historical failures/results remain intact.
 
+Evidence JSON has enforced LF checkout line endings through reviewed `.gitattributes`, preserving exact manifest hashes across Windows/Linux. Ignored Supabase CLI caches are excluded from source fingerprints while actual config/migrations and Git attributes remain reviewed inputs.
+
 ## 13. Testing and acceptance
 
 Use [QA_TESTING_GUIDE.md](QA_TESTING_GUIDE.md) for fixture definitions, coverage dimensions, Given/When/Then seeds, and a test-generation prompt. Use [REQUIREMENTS_TRACEABILITY.csv](REQUIREMENTS_TRACEABILITY.csv) as the editable requirement-to-test matrix. Test cases must link to one or more exact requirement IDs; defects should link to requirement and gap IDs.

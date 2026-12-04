@@ -1,0 +1,2 @@
+# Evidence hashes must survive Windows and Linux checkouts unchanged.
+docs/testing/evidence/**/*.json text eol=lf
